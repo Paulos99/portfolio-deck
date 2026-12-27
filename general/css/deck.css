@@ -569,3 +569,103 @@ html.fs-ios #rotate .ios-hint{display:block}
 #stage:has(.merch.is-active, .merch.is-entering) #chrome #toc-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .merch .top-meta { right: 414px; }
 @media (max-height:520px){ .merch .top-meta { right: 530px; } }
+
+/* ================= Общее портфолио v4: обложка по резюме ================= */
+.cover .name{top:84px;font-size:184px}
+.cover .role{position:absolute;left:120px;top:424px;font-size:40px;line-height:1.1;font-weight:700;letter-spacing:-.015em;color:var(--accent)}
+.cover .about{position:absolute;left:120px;top:482px;width:720px;font-size:23px;line-height:1.34;font-weight:500;color:var(--muted)}
+.cover .about p+p{margin-top:8px}
+.cover .cover-tree{top:724px;left:120px;width:740px;display:grid;grid-template-columns:1.25fr 1fr;column-gap:44px;align-items:start}
+.cover .cover-group-head .cover-sec{font-size:25px;font-weight:700;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+.cover .cover-sub{list-style:none;margin:0;padding:0 0 4px}
+.cover .cover-sub .cover-sec{font-size:21px;font-weight:500;padding:5px 0 5px 18px;border-top:0;color:color-mix(in srgb,var(--ink) 82%,transparent);position:relative}
+.cover .cover-sub .cover-sec::before{content:"";position:absolute;left:0;top:50%;width:8px;height:1px;background:color-mix(in srgb,var(--ink) 40%,transparent)}
+.cover .cover-sub .cover-sec .cover-sec-arrow{width:20px;height:20px;opacity:.7}
+.cover .cover-tree .cover-sec small{font-size:18px}
+.cover .cover-tree .cover-group:last-child .cover-sub .cover-sec:last-child{border-bottom:0}
+.cover .cover-tree .cover-sec:last-child{border-bottom:0}
+
+/* ================= Слайды приложений для демо-стендов: планшет ================= */
+.case.stand .title{font-size:var(--titleSize,84px)}
+.case.stand .title span{width:auto;max-width:700px}
+.stand-visual{position:absolute;left:830px;top:118px;width:1010px;bottom:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px}
+.tablet{position:relative;width:1000px;padding:22px;border-radius:46px;
+  background:linear-gradient(155deg,#2b3331 0%,#121716 55%,#0a0d0c 100%);
+  box-shadow:0 0 0 2px rgba(255,255,255,.09) inset,0 0 0 1px rgba(0,0,0,.5),0 70px 120px -36px rgba(0,0,0,.62),0 26px 46px -18px rgba(0,0,0,.42)}
+.tablet::before{content:"";position:absolute;left:50%;top:9px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#2c3835;box-shadow:0 0 0 1.5px rgba(255,255,255,.08) inset}
+[data-frame=light] .tablet{background:linear-gradient(155deg,#3d4346 0%,#1e2224 60%,#141719 100%);
+  box-shadow:0 0 0 2px rgba(255,255,255,.12) inset,0 60px 100px -34px rgba(20,30,28,.42),0 22px 40px -18px rgba(20,30,28,.3)}
+.tablet-screen{position:relative;aspect-ratio:16/10;border-radius:26px;overflow:hidden;background:var(--screenBg,#111)}
+.tablet-screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,0) 30%);z-index:2}
+.tb-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;opacity:0;
+  transition:opacity .9s var(--e-move)}
+.tb-shot.is-on{opacity:1}
+.tb-pick{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:1000px}
+.tb-dot{appearance:none;cursor:pointer;border:1.5px solid color-mix(in srgb,var(--ink) 28%,transparent);background:transparent;color:var(--ink);
+  font:600 20px/1 var(--fontText,'Golos Text'),sans-serif;padding:12px 20px;border-radius:999px;min-height:46px;
+  transition:background-color .2s var(--e-out),border-color .2s var(--e-out),color .2s var(--e-out),transform .12s var(--e-out)}
+.tb-dot:hover{border-color:color-mix(in srgb,var(--ink) 60%,transparent)}
+.tb-dot:active{transform:scale(.97)}
+.tb-dot.is-on{background:var(--accent);border-color:var(--accent);color:var(--bgC)}
+.tb-dot:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+[data-frame=light] .tb-dot.is-on{color:#ffffff}
+#s-aerocell-stand .tb-dot.is-on{color:#0b0b0b}
+#s-aerocell-stand .glow{background:radial-gradient(900px 700px at 78% 48%,rgba(255,26,26,.22) 0%,rgba(255,26,26,0) 70%)}
+@media (prefers-reduced-motion:reduce){.tb-shot{transition:none}}
+
+/* ================= Заглушки кейсов без материалов ================= */
+.ph-visual{position:absolute;left:850px;top:150px;width:960px;height:780px}
+.ph-frame{position:absolute;inset:0;border:3px dashed color-mix(in srgb,var(--ink) 34%,transparent);border-radius:36px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:60px;
+  background:color-mix(in srgb,var(--ink) 4%,transparent);color:var(--muted)}
+.ph-frame svg{width:120px;height:120px;margin-bottom:14px;color:var(--accent);opacity:.85}
+.ph-title{font-family:var(--fontTitle);font-weight:800;font-size:52px;line-height:1.05;letter-spacing:-.025em;color:var(--ink)}
+.ph-note{font-size:26px;line-height:1.3;font-weight:500;color:var(--muted)}
+.case.placeholder .title{font-size:var(--titleSize,96px)}
+.case.placeholder .what{margin-top:34px;width:640px}
+.case.placeholder .copy{width:700px}
+.cover .cover-tree{grid-template-columns:1.15fr 1fr;column-gap:48px;width:760px;top:700px}
+.cover .cover-tree .cover-group:nth-child(1){grid-column:1;grid-row:1 / span 2}
+.cover .cover-tree .cover-group:nth-child(2){grid-column:2;grid-row:1}
+.cover .cover-tree .cover-group:nth-child(3){grid-column:2;grid-row:2;margin-top:14px}
+.case.placeholder .title{width:700px;font-size:var(--titleSize,88px)}
+.case.placeholder .title span{width:auto;max-width:700px}
+.cover .foot{left:auto;right:64px;bottom:36px}
+.cover .cover-tree .cover-group-head .cover-sec{padding:6px 0;font-size:24px}
+.cover .cover-tree .cover-sub .cover-sec{padding:3px 0 3px 18px;font-size:20px}
+
+/* ================= Правки по ревью: обложка, стенды, заглушки ================= */
+/* Обложка: коллаж уходит правее, слева сплошная подложка под весь текст и навигацию */
+.cover .wall{left:1180px}
+.cover .veil{background:linear-gradient(90deg,var(--bgA) 0%,var(--bgA) 52%,color-mix(in srgb,var(--bgA) 82%,transparent) 60%,color-mix(in srgb,var(--bgA) 30%,transparent) 70%,transparent 80%),
+  linear-gradient(180deg,color-mix(in srgb,var(--bgB) 70%,transparent) 0%,transparent 16%,transparent 84%,color-mix(in srgb,var(--bgC) 80%,transparent) 100%)}
+.cover .about{top:486px;width:820px;font-size:25px;line-height:1.32}
+.cover .cover-tree{top:640px;left:120px;width:900px;grid-template-columns:1.35fr .95fr;column-gap:56px}
+.cover .cover-tree .cover-group:nth-child(2){padding-top:0}
+.cover .cover-tree .cover-group:nth-child(3){margin-top:18px}
+.cover .cover-tree .cover-sec span{white-space:nowrap}
+.cover .cover-tree .cover-group-head .cover-sec{padding:8px 0;font-size:26px}
+.cover .cover-tree .cover-sub .cover-sec{padding:5px 0 5px 18px;font-size:22px}
+.cover .cover-tree .cover-group:not(:first-child) .cover-group-head .cover-sec{border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+
+/* Стенды: без строки-подписи внизу, кнопки экранов в один ряд */
+.case.stand .copy{bottom:64px}
+.tb-pick{flex-wrap:nowrap}
+#s-aerocell-stand .brand{height:132px}
+#s-aerocell-stand .title{margin-top:22px}
+
+/* Заглушки: заголовок не подходит вплотную к рамке */
+.case.placeholder .copy{width:660px}
+.case.placeholder .title{width:660px}
+.case.placeholder .title span{max-width:660px}
+.case.placeholder .what{width:620px}
+#s-ai-automation .title{font-size:80px}
+.ph-visual{left:880px}
+
+/* Содержание: остальные проекты StP отделены от инструментов продаж MultiFrame */
+.toc-sec h4.toc-separated{margin-top:20px;padding-top:18px;border-top:1px solid rgba(20,20,20,.28)}
+
+/* Обложка: СП Комплект и личные проекты стоят рядом вверху правой колонки */
+.cover .cover-tree{grid-template-rows:auto 1fr;align-content:start}
+.cover .cover-tree .cover-group:nth-child(3){margin-top:0}
+.toc-sec .toc-list:has(+ h4.toc-separated) li:last-child .toc-item{border-bottom-color:transparent}

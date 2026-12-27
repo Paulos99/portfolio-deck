@@ -37,6 +37,44 @@
       const tiles = c.map(g => `<div class="tile"><img src="../assets/glimpse/${g}.jpg" alt="" decoding="async"></div>`).join('');
       return `<div class="col"><div class="track">${tiles}${tiles}</div></div>`; }).join('')}</div><div class="veil"></div>`;
 
+  /* Слайд приложения для демо-стенда: та же структура кейса, справа планшет с экранами приложения. */
+  function tabletCase(s) {
+    const logo = `<img src="${s.logo.src}" alt="${esc(s.logo.alt)}" style="height:${s.logo.height}px">${s.logo.text ? `<span>${esc(s.logo.text)}</span>` : ''}`;
+    const scr = s.tablet.screens;
+    const imgs = scr.map((m, i) => `<img class="tb-shot${i === 0 ? ' is-on' : ''}" src="${m.src}" alt="${esc(m.alt || m.label)}" decoding="async"${i ? ' loading="lazy"' : ''}>`).join('');
+    const picks = scr.length > 1 ? `<div class="tb-pick el" style="--i:3" role="tablist" aria-label="Экраны приложения">${scr.map((m, i) =>
+      `<button type="button" class="tb-dot${i === 0 ? ' is-on' : ''}" role="tab" aria-selected="${i === 0}" data-i="${i}"><span>${esc(m.label)}</span></button>`).join('')}</div>` : '';
+    return { bg: `<div class="glow"></div>`, body: `
+        <div class="copy">
+          <div class="brand el" style="--i:0">${logo}</div>
+          <h2 class="title el" style="--i:1">${s.title.map(t => `<span>${esc(t)}</span>`).join('')}</h2>
+          <p class="what el" style="--i:2">${esc(s.what)}</p>
+          <dl class="story el" style="--i:3">${s.rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+          ${s.who ? `<p class="who el" style="--i:4">${esc(s.who)}</p>` : ''}
+        </div>
+        <div class="stand-visual">
+          <div class="tablet el" style="--i:2"><div class="tablet-screen">${imgs}</div></div>
+          ${picks}
+        </div>` };
+  }
+
+  /* Заглушка кейса без материалов: та же структура кейса, справа отмеченное место под будущий визуал. */
+  function placeholderCase(s, logo) {
+    return { bg: `<div class="glow"></div>`, body: `
+        <div class="copy">
+          <div class="brand el" style="--i:0">${logo}</div>
+          <h2 class="title el" style="--i:1">${s.title.map(t => `<span>${esc(t)}</span>`).join('')}</h2>
+          <p class="what el" style="--i:2">${esc(s.what)}</p>
+        </div>
+        <div class="ph-visual el" style="--i:2" role="img" aria-label="Место для материалов кейса">
+          <div class="ph-frame">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="12" width="48" height="40" rx="5"/><circle cx="23" cy="26" r="4.5"/><path d="M12 46l14-13 9 8 7-6 10 11"/></svg>
+            <p class="ph-title">Материалы скоро появятся</p>
+            <p class="ph-note">${esc(s.placeholderNote || '')}</p>
+          </div>
+        </div>` };
+  }
+
   const builders = {
     merch(s) {
       // Постер мерча: разметка повторяет утверждённый moodboard-v5.html.
@@ -69,19 +107,37 @@
       </div>` };
     },
     cover(s) {
+      const visible = id => D.slides.some(x => x.id === id);
+      const arrow = `<svg class="cover-sec-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+      const link = (id, label, cls, count) => `<button type="button" class="cover-sec ${cls}" data-goto="${id}"><span>${esc(label)}</span>${count != null ? `<small>${count}</small>` : ''}${arrow}</button>`;
+      const nav = !D.sections ? '' : `<nav class="cover-sections cover-tree el" style="--i:4" aria-label="Разделы портфолио">${D.sections.map(sec => {
+        const groups = sec.groups
+          ? sec.groups.map(g => ({ title: g.title, ids: g.slides.filter(visible) })).filter(g => g.ids.length)
+          : null;
+        const own = (sec.slides || []).filter(visible);
+        const total = groups ? groups.reduce((n, g) => n + g.ids.length, 0) : own.length;
+        if (!total) return '';
+        const first = groups ? groups[0].ids[0] : own[0];
+        let html = `<div class="cover-group"><div class="cover-group-head">${link(first, sec.title, 'is-head', total)}</div>`;
+        /* На обложке подразделы показываем только у StP. У остальных разделов остаётся ссылка на раздел и число слайдов. */
+        if (groups && sec.title === 'StP') html += `<ul class="cover-sub">${groups.map(g => `<li>${link(g.ids[0], g.title, 'is-sub', g.ids.length)}</li>`).join('')}</ul>`;
+        return html + '</div>';
+      }).join('')}</nav>`;
+      const about = s.about ? `<div class="about el" style="--i:3">${s.about.map(p => `<p>${esc(p)}</p>`).join('')}</div>`
+        : `<p class="sub el" style="--i:2">${esc(s.sub)}</p>`;
       return { bg: wall(s.columns), body: `
         <h1 class="name"><span class="el" style="--i:0">${esc(s.name[0])}</span><span class="el" style="--i:1">${esc(s.name[1])}</span></h1>
-        <p class="sub el" style="--i:2">${esc(s.sub)}</p>
+        ${s.role ? `<p class="role el" style="--i:2">${esc(s.role)}</p>` : ''}
+        ${about}
         <div class="foot el" style="--i:3">${s.link ? `<a href="${s.link.href}" target="_blank" rel="noopener">${esc(s.link.text)}</a>` : ''}<button type="button" class="fs-cta" data-fs><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>На весь экран</span></button><span class="ios-hint">Полный экран: «Поделиться» → «На экран „Домой“»</span></div>
         <p class="hint el" style="--i:3">${esc(s.hint)}</p>
-        ${D.sections ? `<nav class="cover-sections el" style="--i:3" aria-label="Разделы портфолио">${D.sections.map(sec => {
-          const ids = (sec.groups ? sec.groups.flatMap(g => g.slides) : sec.slides).filter(id => D.slides.some(x => x.id === id));
-          return ids.length ? `<button type="button" class="cover-sec" data-goto="${ids[0]}"><span>${esc(sec.title)}</span><small>${ids.length}</small><svg class="cover-sec-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>` : '';
-        }).join('')}</nav>` : ''}` };
+        ${nav}` };
     },
     case(s) {
       const d = s.device || {};
-      const logo = `<img src="${s.logo.src}" alt="${esc(s.logo.alt)}" style="height:${s.logo.height}px">${s.logo.text ? `<span>${esc(s.logo.text)}</span>` : ''}`;
+      if (s.tablet) return tabletCase(s);
+      const logo = `${s.logo.src ? `<img src="${s.logo.src}" alt="${esc(s.logo.alt)}" style="height:${s.logo.height}px">` : ''}${s.logo.text ? `<span>${esc(s.logo.text)}</span>` : ''}`;
+      if (s.placeholder) return placeholderCase(s, logo);
       const tape = s.decor === 'tape' ? (() => {
         const words = s.tape.map(w => `<b>${esc(w)}</b><i></i>`).join('');
         return `${s.tapeRows === 1 ? '' : `<div class="tape t2" aria-hidden="true"><div class="run">${words.repeat(6)}</div></div>`}<div class="tape t1" aria-hidden="true"><div class="run">${words.repeat(6)}</div></div>`; })() : '';
@@ -92,7 +148,7 @@
           <p class="what el" style="--i:2">${esc(s.what)}</p>
           <dl class="story el" style="--i:3">${s.rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
           ${s.who ? `<p class="who el" style="--i:4">${esc(s.who)}</p>` : ''}
-          <a class="url el" style="--i:4" href="https://${s.url}" target="_blank" rel="noopener">${esc(s.url)}</a>
+          ${s.url ? `<a class="url el" style="--i:4" href="https://${s.url}" target="_blank" rel="noopener">${esc(s.url)}</a>` : ''}
         </div>
         <div class="device el ${d.phone ? 'has-phone' : ''}" style="--i:2"><div class="cam"><div class="tilt">
           ${d.laptop ? laptop(d.laptop) : ''}${d.phone ? phone(d.phone) : ''}
@@ -109,8 +165,12 @@
     }
   };
 
+  // Скрытые слайды (например, без готовых скриншотов) не попадают в презентацию, содержание и ссылки.
+  D.slides = D.slides.filter(s => !s.hidden);
+  const anchorOf = s => s.anchor || s.id;
+
   const S = D.slides.map((s, idx) => {
-    const sec = el('section', `slide ${s.type}`);
+    const sec = el('section', `slide ${s.type}${s.stand ? ' stand' : ''}${s.placeholder ? ' placeholder' : ''}`);
     sec.id = 's-' + s.id;
     sec.setAttribute('aria-roledescription', 'слайд');
     sec.setAttribute('aria-label', s.label ? `${idx + 1} из ${D.slides.length}. ${s.label}` : `${idx + 1} из ${D.slides.length}`);
@@ -202,7 +262,7 @@
     progress.style.width = `${((to + 1) / N) * 100}%`;
     btnPrev.disabled = to === 0; btnNext.disabled = to === N - 1;
     live.textContent = `Слайд ${to + 1} из ${N}`;
-    if (!opts.fromHash) history.replaceState(null, '', '#' + (to + 1));
+    if (!opts.fromHash) history.replaceState(null, '', '#' + anchorOf(next.data));
   }
   const next = () => go(cur + 1), prev = () => go(cur - 1);
 
@@ -277,7 +337,17 @@
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) { dx < 0 ? next() : prev(); return; }
     if (Math.abs(dx) < 8 && Math.abs(dy) < 8 && performance.now() - start.t < 600) { e.clientX < innerWidth * 0.3 ? prev() : next(); }
   });
-  addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1), 10); if (n >= 1 && n <= N) go(n - 1, { fromHash: true }); });
+  /* Адрес слайда: постоянное имя (#merch) или старый номер (#3). Имя не зависит от порядка слайдов. */
+  function resolveHash(h = location.hash) {
+    let key = h.replace(/^#/, '');
+    try { key = decodeURIComponent(key); } catch (e) {}
+    key = key.trim();
+    if (!key) return 0;
+    if (/^\d+$/.test(key)) { const n = parseInt(key, 10); return n >= 1 && n <= N ? n - 1 : -1; }
+    const k = key.toLowerCase();
+    return S.findIndex(sl => anchorOf(sl.data).toLowerCase() === k || sl.data.id.toLowerCase() === k);
+  }
+  addEventListener('hashchange', () => { const i = resolveHash(); if (i >= 0) go(i, { fromHash: true }); });
 
   /* ----- содержание ----- */
   const toc = document.getElementById('toc');
@@ -300,12 +370,18 @@
     if (!toc) return;
     let html = `<ul class="toc-list toc-plain">${tocItem('cover')}</ul>`;
     for (const sec of D.sections || []) {
+      const secIds = (sec.groups ? sec.groups.flatMap(g => g.slides) : (sec.slides || [])).filter(id => indexOf(id) >= 0);
+      if (!secIds.length) continue;
       html += `<section class="toc-sec"><h3>${esc(sec.title)}</h3>`;
       if (sec.groups) {
         for (const g of sec.groups) {
           const ids = g.slides.filter(id => indexOf(id) >= 0);
           if (!ids.length) continue;
-          html += `<h4>${esc(g.title)}</h4><ul class="toc-list">${ids.map(tocItem).join('')}</ul>`;
+          /* Если в подразделе один слайд с тем же названием, заголовок подраздела не повторяем. */
+          const only = ids.length === 1 ? slideTitle(S[indexOf(ids[0])]).trim() : '';
+          if (g.tocHeading) html += '<h4 class="toc-separated">' + esc(g.tocHeading) + '</h4>';
+          else if (only !== g.title.trim()) html += `<h4>${esc(g.title)}</h4>`;
+          html += `<ul class="toc-list">${ids.map(tocItem).join('')}</ul>`;
         }
       } else {
         const ids = (sec.slides || []).filter(id => indexOf(id) >= 0);
@@ -374,9 +450,44 @@
     if (b) { e.stopPropagation(); go(indexOf(b.dataset.goto)); }
   });
 
+  /* ----- экраны планшета на слайдах стендов ----- */
+  (() => {
+    const DELAY = 4200;
+    const tabs = S.filter(sl => sl.data.tablet).map(sl => {
+      const shots = [...sl.node.querySelectorAll('.tb-shot')];
+      const dots = [...sl.node.querySelectorAll('.tb-dot')];
+      return { sl, shots, dots, i: 0, timer: 0 };
+    });
+    if (!tabs.length) return;
+    const show = (t, n) => {
+      t.i = (n + t.shots.length) % t.shots.length;
+      t.shots.forEach((im, k) => im.classList.toggle('is-on', k === t.i));
+      t.dots.forEach((b, k) => { b.classList.toggle('is-on', k === t.i); b.setAttribute('aria-selected', String(k === t.i)); });
+    };
+    const stop = t => { clearTimeout(t.timer); t.timer = 0; };
+    const plan = t => {
+      stop(t);
+      if (RM.matches || t.shots.length < 2 || document.hidden || S[cur] !== t.sl) return;
+      t.timer = setTimeout(() => { show(t, t.i + 1); plan(t); }, DELAY);
+    };
+    tabs.forEach(t => {
+      t.dots.forEach(b => b.addEventListener('click', e => {
+        e.stopPropagation();
+        show(t, parseInt(b.dataset.i, 10));
+        plan(t);
+      }));
+    });
+    const sync = () => tabs.forEach(t => { if (S[cur] === t.sl) plan(t); else stop(t); });
+    document.addEventListener('deck:settled', sync);
+    document.addEventListener('visibilitychange', sync);
+    RM.addEventListener?.('change', sync);
+    sync();
+  })();
+
   /* ----- старт ----- */
   const params = new URLSearchParams(location.search);
-  const startAt = Math.max(0, Math.min(N - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+  const startHash = resolveHash();
+  const startAt = startHash >= 0 ? startHash : 0;
   const ready = Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]);
   ready.then(() => {
     document.documentElement.classList.remove('booting');
