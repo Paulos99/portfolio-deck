@@ -519,3 +519,43 @@ html.fs-ios #rotate .ios-hint{display:block}
   .toc-head h2{font-size:32px}
   .toc-item{font-size:20px;padding:8px 10px}
 }
+
+/* ================= Правки общего портфолио: кнопка содержания, обложка, панель ================= */
+/* Кнопка «Содержание»: общая сетка #chrome button сжимала её до круга 52px, значок вставал над подписью */
+#chrome #toc-btn{width:auto;height:52px;border-radius:999px;display:inline-flex;flex-direction:row;align-items:center;justify-content:center;
+  gap:10px;padding:0 20px 0 16px;white-space:nowrap;line-height:1}
+#chrome #toc-btn svg{flex:none;display:block}
+#chrome #toc-btn span{display:block;line-height:1}
+
+/* Обложка: подсказку убираем, ссылки на разделы отходят от подзаголовка и получают стрелку */
+.cover .hint{display:none}
+.cover .sub{top:636px}
+.cover .cover-sections{top:838px;gap:0;width:580px}
+.cover .cover-sec{display:grid;grid-template-columns:1fr auto 28px;align-items:center;column-gap:22px;padding:10px 4px 10px 0}
+.cover .cover-sec small{text-align:right;min-width:20px}
+.cover .cover-sec-arrow{width:26px;height:26px;color:var(--accent);transition:transform .2s var(--e-out)}
+.cover .cover-sec:hover{padding-left:0}
+.cover .cover-sec:hover .cover-sec-arrow{transform:translateX(6px)}
+.cover .cover-sec:focus-visible{outline-offset:2px}
+
+/* Содержание: «Контакты» отделены так же, как «Обложка» */
+.toc-end{margin-top:34px;padding-top:22px;border-top:1px solid rgba(20,20,20,.16)}
+
+/* Панель содержания: шапка и крестик остаются на месте, прокручивается только список */
+.toc-panel{display:flex;flex-direction:column;overflow:hidden;padding:0}
+.toc-head{flex:none;margin-bottom:0;padding:44px 48px 18px;background:#f4f2ee;position:relative;z-index:1}
+.toc-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 48px 40px;-webkit-overflow-scrolling:touch}
+
+@media (max-height:520px){
+  /* На маленьком горизонтальном экране кнопка только со значком (подпись остаётся в aria-label) */
+  #chrome #toc-btn{width:52px;padding:0;gap:0}
+  #chrome #toc-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .toc-head{padding:18px 32px 10px}
+  .toc-body{padding:0 32px 22px}
+  .toc-end{margin-top:22px;padding-top:14px}
+}
+
+/* Логотип StP на слайде мерча: плашка стала шире из-за кнопки «Содержание», сдвигаем логотип левее */
+.merch .top-meta { right: 580px; }
+
+@media (max-height:520px){ .merch .top-meta { right: 530px; } }

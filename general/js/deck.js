@@ -76,7 +76,7 @@
         <p class="hint el" style="--i:3">${esc(s.hint)}</p>
         ${D.sections ? `<nav class="cover-sections el" style="--i:3" aria-label="Разделы портфолио">${D.sections.map(sec => {
           const ids = (sec.groups ? sec.groups.flatMap(g => g.slides) : sec.slides).filter(id => D.slides.some(x => x.id === id));
-          return ids.length ? `<button type="button" class="cover-sec" data-goto="${ids[0]}"><span>${esc(sec.title)}</span><small>${ids.length}</small></button>` : '';
+          return ids.length ? `<button type="button" class="cover-sec" data-goto="${ids[0]}"><span>${esc(sec.title)}</span><small>${ids.length}</small><svg class="cover-sec-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>` : '';
         }).join('')}</nav>` : ''}` };
     },
     case(s) {
@@ -313,7 +313,7 @@
       }
       html += '</section>';
     }
-    if (indexOf('contacts') >= 0) html += `<ul class="toc-list toc-plain">${tocItem('contacts')}</ul>`;
+    if (indexOf('contacts') >= 0) html += `<ul class="toc-list toc-plain toc-end">${tocItem('contacts')}</ul>`;
     toc.querySelector('.toc-body').innerHTML = html;
   }
   let tocReturn = null;
