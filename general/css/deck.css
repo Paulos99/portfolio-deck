@@ -633,3 +633,31 @@ html.fs-ios #rotate .ios-hint{display:block}
 .cover .foot{left:auto;right:64px;bottom:36px}
 .cover .cover-tree .cover-group-head .cover-sec{padding:6px 0;font-size:24px}
 .cover .cover-tree .cover-sub .cover-sec{padding:3px 0 3px 18px;font-size:20px}
+
+/* ================= Правки по ревью: обложка, стенды, заглушки ================= */
+/* Обложка: коллаж уходит правее, слева сплошная подложка под весь текст и навигацию */
+.cover .wall{left:1180px}
+.cover .veil{background:linear-gradient(90deg,var(--bgA) 0%,var(--bgA) 52%,color-mix(in srgb,var(--bgA) 82%,transparent) 60%,color-mix(in srgb,var(--bgA) 30%,transparent) 70%,transparent 80%),
+  linear-gradient(180deg,color-mix(in srgb,var(--bgB) 70%,transparent) 0%,transparent 16%,transparent 84%,color-mix(in srgb,var(--bgC) 80%,transparent) 100%)}
+.cover .about{top:486px;width:820px;font-size:25px;line-height:1.32}
+.cover .cover-tree{top:640px;left:120px;width:900px;grid-template-columns:1.35fr .95fr;column-gap:56px}
+.cover .cover-tree .cover-group:nth-child(2){padding-top:0}
+.cover .cover-tree .cover-group:nth-child(3){margin-top:18px}
+.cover .cover-tree .cover-sec span{white-space:nowrap}
+.cover .cover-tree .cover-group-head .cover-sec{padding:8px 0;font-size:26px}
+.cover .cover-tree .cover-sub .cover-sec{padding:5px 0 5px 18px;font-size:22px}
+.cover .cover-tree .cover-group:not(:first-child) .cover-group-head .cover-sec{border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+
+/* Стенды: без строки-подписи внизу, кнопки экранов в один ряд */
+.case.stand .copy{bottom:64px}
+.tb-pick{flex-wrap:nowrap}
+#s-aerocell-stand .brand{height:132px}
+#s-aerocell-stand .title{margin-top:22px}
+
+/* Заглушки: заголовок не подходит вплотную к рамке */
+.case.placeholder .copy{width:660px}
+.case.placeholder .title{width:660px}
+.case.placeholder .title span{max-width:660px}
+.case.placeholder .what{width:620px}
+#s-ai-automation .title{font-size:80px}
+.ph-visual{left:880px}

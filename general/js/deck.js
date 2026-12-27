@@ -119,8 +119,8 @@
         if (!total) return '';
         const first = groups ? groups[0].ids[0] : own[0];
         let html = `<div class="cover-group"><div class="cover-group-head">${link(first, sec.title, 'is-head', total)}</div>`;
-        if (groups) html += `<ul class="cover-sub">${groups.map(g => `<li>${link(g.ids[0], g.title, 'is-sub', g.ids.length)}</li>`).join('')}</ul>`;
-        else html += `<ul class="cover-sub">${own.map(id => { const sl = D.slides.find(x => x.id === id); return `<li>${link(id, Array.isArray(sl.title) ? sl.title.join(' ') : sl.title, 'is-sub')}</li>`; }).join('')}</ul>`;
+        /* На обложке подразделы показываем только у StP. У остальных разделов остаётся ссылка на раздел и число слайдов. */
+        if (groups && sec.title === 'StP') html += `<ul class="cover-sub">${groups.map(g => `<li>${link(g.ids[0], g.title, 'is-sub', g.ids.length)}</li>`).join('')}</ul>`;
         return html + '</div>';
       }).join('')}</nav>`;
       const about = s.about ? `<div class="about el" style="--i:3">${s.about.map(p => `<p>${esc(p)}</p>`).join('')}</div>`
@@ -377,7 +377,10 @@
         for (const g of sec.groups) {
           const ids = g.slides.filter(id => indexOf(id) >= 0);
           if (!ids.length) continue;
-          html += `<h4>${esc(g.title)}</h4><ul class="toc-list">${ids.map(tocItem).join('')}</ul>`;
+          /* Если в подразделе один слайд с тем же названием, заголовок подраздела не повторяем. */
+          const only = ids.length === 1 ? slideTitle(S[indexOf(ids[0])]).trim() : '';
+          if (only !== g.title.trim()) html += `<h4>${esc(g.title)}</h4>`;
+          html += `<ul class="toc-list">${ids.map(tocItem).join('')}</ul>`;
         }
       } else {
         const ids = (sec.slides || []).filter(id => indexOf(id) >= 0);

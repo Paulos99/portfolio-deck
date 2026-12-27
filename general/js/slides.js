@@ -14,8 +14,7 @@ window.DECK = {
       name: ['Павел', 'Анцибор'],
       role: 'Маркетолог технологических продуктов',
       about: [
-        'Маркетолог производственной компании StP. Упаковываю сложные инженерные продукты для B2B-клиентов и дилеров: от позиционирования, выставок и мерча до цифровых инструментов демонстрации и подбора на стендах и сайтах.',
-        'Техническую точность всегда согласовываю напрямую с инженерами.'
+        'В StP упаковываю инженерные продукты для B2B-клиентов и дилеров: выставки, мерч и цифровые инструменты.'
       ],
       hint: 'Листайте стрелками, кликом или свайпом',
       columns: [
@@ -28,7 +27,7 @@ window.DECK = {
       type: 'case', id: 'exhibitions', anchor: 'exhibitions', placeholder: true,
       theme: { bgA: '#f0f2ef', bgB: '#e5e9e5', bgC: '#dde3de', ink: '#0f1d18', muted: '#4f5e58', accent: '#01644f', band: '#0f1d18',
                chrome: '#0f1d18', chromeBg: 'rgba(240,242,239,.82)', fontTitle: "'Golos Text'", fontText: "'Golos Text'", titleWeight: 800 },
-      logo: { src: 'assets/img/logo-stp.png', alt: 'StP', height: 64, text: 'Standartplast' },
+      logo: { src: 'assets/img/logo-stp-dark.png', alt: 'StP', height: 64, text: 'Standartplast' },
       title: ['Выставки', 'в России и Узбекистане'],
       what: 'Подготовка участия в UzBuild, Automechanika Tashkent и отраслевых форумах: концепция и застройка стендов, выставочные интерактивы, работа на стенде и выступления',
       rows: [],
@@ -67,22 +66,19 @@ window.DECK = {
                chrome: '#111111', chromeBg: 'rgba(255,255,255,.8)', screenBg: '#f4f7f6',
                fontTitle: "'Manrope'", fontText: "'Manrope'", titleWeight: 800, frame: 'light' },
       logo: { src: '../assets/img/logo-multiframe-green.png', alt: 'MultiFrame', height: 44 },
-      title: ['Стенд MultiFrame', 'с микрофоном и динамиком'],
-      what: 'Приложение для планшета на демо-стенде MultiFrame',
+      title: ['Демо-стенд MultiFrame'],
+      what: 'Приложение для планшета на демо-стенде MultiFrame с микрофоном и динамиком',
       rows: [
         ['Задача', 'Посетителю стенда нужно самому посмотреть систему MultiFrame: посчитать панели, сравнить шум до и после шумоизоляции, увидеть объекты, видео и документы'],
         ['Решение', 'На планшете одно меню с шестью разделами: шумомер, калькулятор, презентации, видео, фото на объекте и сертификаты'],
-        ['Результат', 'Калькулятор, шумомер, галерея фото материала и объектов, видео и сертификаты собраны в одном приложении для планшета']
+        ['Результат', 'Посетитель сам изучает систему на стенде: слушает разницу в шуме, считает панели и смотрит фото объектов']
       ],
-      who: 'Для демо-стенда MultiFrame с микрофоном и динамиком',
       tablet: { label: 'с микрофоном и динамиком', screens: [
           { src: 'assets/stands/mf-stand-01-menu.webp', label: 'Меню', alt: 'Главное меню приложения стенда MultiFrame' },
           { src: 'assets/stands/mf-stand-02-noisemeter.webp', label: 'Шумомер', alt: 'Шумомер: сравнение до и после шумоизоляции' },
           { src: 'assets/stands/mf-stand-03-calculator.webp', label: 'Калькулятор', alt: 'Калькулятор MultiFrame' },
           { src: 'assets/stands/mf-stand-04-photos.webp', label: 'Фото', alt: 'Галерея «Фото MultiFrame на объекте»' },
-          { src: 'assets/stands/mf-stand-05-presentation.webp', label: 'Презентация', alt: 'Презентация о MultiFrame' },
-          { src: 'assets/stands/mf-stand-07-videos.webp', label: 'Видео', alt: 'Список «Видео о MultiFrame»' },
-          { src: 'assets/stands/mf-stand-06-certificates.webp', label: 'Сертификаты', alt: 'Список «Сертификаты MultiFrame»' }
+          { src: 'assets/stands/mf-stand-07-videos.webp', label: 'Видео', alt: 'Список «Видео о MultiFrame»' }
       ] }
     },
     {
@@ -98,7 +94,6 @@ window.DECK = {
         ['Решение', 'Видео о MultiFrame останавливается, и на экране появляются интерактивные блоки и мини-игры'],
         ['Результат', 'Посетитель отмечает знакомые источники шума, слушает разные частоты и собирает капсулу тишины из потолка и стен']
       ],
-      who: 'Для планшета в кабине тишины MultiFrame',
       tablet: { label: 'MultiFrame', screens: [
           { src: 'assets/stands/mf-cabin-01-start.webp', label: 'Старт', alt: 'Стартовый экран с кнопкой «Запустить»' },
           { src: 'assets/stands/mf-cabin-02-video.webp', label: 'Видео', alt: 'Кадр видео о MultiFrame' },
@@ -120,7 +115,6 @@ window.DECK = {
         ['Решение', 'К планшету по Bluetooth подключены два шумомера: один внутри лабиринта, другой снаружи'],
         ['Результат', 'На экране два столбца уровня шума, «Снаружи» и «Внутри», и разница между ними']
       ],
-      who: 'Для планшета в «Лабиринте тишины» MultiFrame',
       tablet: { label: 'MultiFrame', screens: [
           { src: 'assets/stands/labyrinth-01.webp', label: 'Уровни шума', alt: 'Главный экран: столбцы «Снаружи» и «Внутри» и строка снижения, значения примерные из деморежима' }
       ] }
@@ -130,15 +124,14 @@ window.DECK = {
       theme: { bgA: '#1c1c1c', bgB: '#111111', bgC: '#070707', ink: '#ffffff', muted: '#c4c4c4', accent: '#ff3b3b', band: '#ff1a1a',
                chrome: '#f2f2f2', chromeBg: 'rgba(7,7,7,.6)', screenBg: '#0b0b0b',
                fontTitle: "'Golos Text'", fontText: "'Golos Text'", titleWeight: 800 },
-      logo: { src: 'assets/img/logo-aerocell.webp', alt: 'AEROCELL QP', height: 76 },
+      logo: { src: 'assets/img/logo-aerocell.webp', alt: 'AEROCELL QP', height: 132 },
       title: ['Стенд Car Audio', 'AEROCELL'],
       what: 'Приложение для планшета на стенде AEROCELL в точках продаж',
       rows: [
         ['Задача', 'В точке продаж покупателю нужно услышать, как звучит короб после обработки шумоизоляцией AEROCELL'],
         ['Решение', 'На планшете сравниваются обработанный короб и необработанный, трек выбирается из жанров. Ещё есть калькулятор AEROCELL и каталог продуктов'],
-        ['Результат', 'Продавец включает сравнение и переключает звук между коробами. Новые заставки для стенда загружаются удалённо через кабинет обновления']
+        ['Результат', 'Сравнение включается с планшета, и звук переключается между коробами. Новые заставки для стенда загружаются удалённо через кабинет обновления']
       ],
-      who: 'Для стендов Car Audio AEROCELL в точках продаж',
       tablet: { label: 'AEROCELL', screens: [
           { src: 'assets/stands/aero-01-menu.webp', label: 'Меню', alt: 'Главное меню стенда AEROCELL, версия 1.10.5' },
           { src: 'assets/stands/aero-02-comparison.webp', label: 'Сравнение', alt: 'Сравнение короба с обработкой AEROCELL и короба без обработки' },
@@ -231,7 +224,7 @@ window.DECK = {
       type: 'case', id: 'ai-automation', anchor: 'ai-automation', placeholder: true,
       theme: { bgA: '#f0f2ef', bgB: '#e5e9e5', bgC: '#dde3de', ink: '#0f1d18', muted: '#4f5e58', accent: '#01644f', band: '#0f1d18',
                chrome: '#0f1d18', chromeBg: 'rgba(240,242,239,.82)', fontTitle: "'Golos Text'", fontText: "'Golos Text'", titleWeight: 800 },
-      logo: { src: 'assets/img/logo-stp.png', alt: 'StP', height: 64, text: 'Standartplast' },
+      logo: { src: 'assets/img/logo-stp-dark.png', alt: 'StP', height: 64, text: 'Standartplast' },
       title: ['Автоматизация', 'обращений и ИИ'],
       what: 'Единый контур приёма обращений в Битрикс24: чат-боты VK и Telegram и AI-агент разбора почты, подготовлено к запуску в начале 2027 года. Официальный «Амбассадор нейросетей» в отделе маркетинга',
       rows: [],
@@ -243,7 +236,7 @@ window.DECK = {
                chrome: '#f0f2ef', chromeBg: 'rgba(10,21,18,.6)', fontTitle: "'Golos Text'", fontText: "'Golos Text'", titleWeight: 800 },
       logo: { text: 'СП Комплект', height: 64 },
       title: ['Запуск ковриков', 'на Wildberries'],
-      what: 'За 4 месяца с нуля вывел новое производственное направление, защитные пластиковые коврики на стол, на Wildberries: от юнит-экономики и упаковки до запуска нового цеха',
+      what: 'За 4 месяца с нуля вывел на Wildberries защитные пластиковые коврики на стол: от юнит-экономики и упаковки до запуска нового цеха. Результат: более 4 000 шт. и 2 700 000 ₽ в месяц.',
       rows: [],
       placeholderNote: 'Здесь будут материалы запуска на Wildberries'
     },
