@@ -379,7 +379,8 @@
           if (!ids.length) continue;
           /* Если в подразделе один слайд с тем же названием, заголовок подраздела не повторяем. */
           const only = ids.length === 1 ? slideTitle(S[indexOf(ids[0])]).trim() : '';
-          if (only !== g.title.trim()) html += `<h4>${esc(g.title)}</h4>`;
+          if (g.tocHeading) html += '<h4 class="toc-separated">' + esc(g.tocHeading) + '</h4>';
+          else if (only !== g.title.trim()) html += `<h4>${esc(g.title)}</h4>`;
           html += `<ul class="toc-list">${ids.map(tocItem).join('')}</ul>`;
         }
       } else {

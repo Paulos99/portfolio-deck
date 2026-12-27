@@ -661,3 +661,11 @@ html.fs-ios #rotate .ios-hint{display:block}
 .case.placeholder .what{width:620px}
 #s-ai-automation .title{font-size:80px}
 .ph-visual{left:880px}
+
+/* Содержание: остальные проекты StP отделены от инструментов продаж MultiFrame */
+.toc-sec h4.toc-separated{margin-top:20px;padding-top:18px;border-top:1px solid rgba(20,20,20,.28)}
+
+/* Обложка: СП Комплект и личные проекты стоят рядом вверху правой колонки */
+.cover .cover-tree{grid-template-rows:auto 1fr;align-content:start}
+.cover .cover-tree .cover-group:nth-child(3){margin-top:0}
+.toc-sec .toc-list:has(+ h4.toc-separated) li:last-child .toc-item{border-bottom-color:transparent}
