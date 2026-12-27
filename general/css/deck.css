@@ -559,3 +559,7 @@ html.fs-ios #rotate .ios-hint{display:block}
 .merch .top-meta { right: 580px; }
 
 @media (max-height:520px){ .merch .top-meta { right: 530px; } }
+
+/* Лендинг для дизайнеров: заголовок не пересекается с ноутбуком */
+#s-design .title{font-size:94px}
+#s-design .device{left:832px;top:412px}
