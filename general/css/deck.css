@@ -129,7 +129,7 @@ html.booting #stage{opacity:0}
 .cover .name{position:absolute;left:110px;top:214px;font-weight:800;font-size:212px;line-height:.86;letter-spacing:-.05em}
 .cover .name span{display:block}
 .cover .sub{position:absolute;left:120px;top:672px;width:640px;font-size:var(--t-m);line-height:1.26;font-weight:500;color:var(--muted);text-wrap:balance}
-.cover .foot{position:absolute;left:120px;bottom:84px;display:flex;gap:56px;align-items:baseline;font-size:var(--t-xs);font-weight:500;color:var(--muted)}
+.cover .foot{position:absolute;left:120px;bottom:40px;display:flex;gap:56px;align-items:baseline;font-size:var(--t-xs);font-weight:500;color:var(--muted)}
 .foot a,.rows a{color:var(--ink);text-decoration:none;border-bottom:2px solid color-mix(in srgb,var(--accent) 65%,transparent);padding-bottom:3px;transition:border-color .15s}
 .foot a:hover,.rows a:hover{border-color:var(--accent)}
 
@@ -466,7 +466,8 @@ html.fs-ios #rotate .ios-hint{display:block}
 .merch .hero-wave { height: 297.6667px; }
 
 /* Логотип StP сдвинут влево, чтобы не попадать под плашку навигации (было right: 76px) */
-.merch .top-meta { right: 358px; }
+.merch .top-meta { right: 414px; }
+@media (max-height:520px){ .merch .top-meta { right: 530px; } }
 
 /* Светлая навигация под постер */
 #stage.merch-active #chrome { box-shadow: 0 0 0 1px rgba(20, 20, 20, 0.10), 0 10px 26px -14px rgba(20, 18, 15, 0.30); }
@@ -474,4 +475,47 @@ html.fs-ios #rotate .ios-hint{display:block}
 
 @media (prefers-reduced-motion: reduce) {
   .merch .item, .merch .item.is-lift { transition-duration: 1ms; }
+}
+
+/* ================= Общее портфолио: разделы на обложке и содержание ================= */
+.cover .cover-sections{position:absolute;left:120px;top:824px;display:flex;flex-direction:column;gap:10px;width:560px}
+.cover .cover-sec{appearance:none;display:flex;align-items:baseline;justify-content:space-between;gap:20px;width:100%;
+  padding:7px 0;border:0;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);background:transparent;cursor:pointer;
+  font:600 25px/1.2 'Golos Text',system-ui,sans-serif;color:var(--ink);text-align:left;transition:color .15s,padding-left .2s var(--e-out)}
+.cover .cover-sections .cover-sec:last-child{border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.cover .cover-sec small{font-size:20px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.cover .cover-sec:hover{color:var(--accent);padding-left:10px}
+.cover .hint{bottom:auto;top:984px;font-size:20px}
+
+#toc-btn{appearance:none;border:0;background:transparent;color:inherit;height:52px;padding:0 20px 0 16px;border-radius:999px;display:flex;align-items:center;gap:10px;
+  cursor:pointer;font:500 var(--t-xs)/1 'Golos Text',system-ui,sans-serif;transition:background-color .15s}
+#toc-btn svg{width:22px;height:22px}
+#toc-btn:hover,#toc-btn[aria-expanded=true]{background:color-mix(in srgb,currentColor 13%,transparent)}
+
+#toc{position:fixed;inset:0;z-index:40;display:grid;justify-items:end;background:rgba(12,14,13,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#toc[hidden]{display:none}
+.toc-panel{width:620px;max-width:92vw;height:100%;overflow:auto;background:#f4f2ee;color:#141414;padding:44px 48px 40px;
+  box-shadow:-30px 0 80px -30px rgba(0,0,0,.45);font-family:'Golos Text',system-ui,sans-serif}
+.toc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.toc-head h2{font-family:'Geometria',sans-serif;font-weight:800;font-size:44px;letter-spacing:-.02em}
+.toc-close{appearance:none;border:0;background:transparent;color:inherit;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.toc-close:hover{background:rgba(20,20,20,.08)}
+.toc-close svg{width:24px;height:24px}
+.toc-sec{margin-top:22px}
+.toc-sec h3{font-family:'Geometria',sans-serif;font-weight:800;font-size:26px;letter-spacing:-.01em;margin-bottom:6px}
+.toc-sec h4{font-size:18px;font-weight:600;color:#6b6660;margin:12px 0 2px}
+.toc-list{list-style:none}
+.toc-item{appearance:none;border:0;border-bottom:1px solid rgba(20,20,20,.10);background:transparent;width:100%;display:grid;grid-template-columns:52px 1fr;
+  align-items:baseline;gap:8px;padding:11px 10px;cursor:pointer;text-align:left;font:500 23px/1.25 'Golos Text',system-ui,sans-serif;color:#141414;border-radius:8px}
+.toc-item:hover{background:rgba(20,20,20,.05)}
+.toc-num{font-variant-numeric:tabular-nums;color:#8a847d;font-size:19px}
+.toc-item.is-current{background:#141414;color:#f4f2ee}
+.toc-item.is-current .toc-num{color:#f4f2ee}
+.toc-plain{margin-top:4px}
+#toc :focus-visible{outline:3px solid #d92b24;outline-offset:2px}
+@media (max-height:520px){
+  #chrome{transform:scale(1.35)}
+  .toc-panel{padding:22px 32px;width:560px}
+  .toc-head h2{font-size:32px}
+  .toc-item{font-size:20px;padding:8px 10px}
 }

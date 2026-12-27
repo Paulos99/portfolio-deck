@@ -73,7 +73,11 @@
         <h1 class="name"><span class="el" style="--i:0">${esc(s.name[0])}</span><span class="el" style="--i:1">${esc(s.name[1])}</span></h1>
         <p class="sub el" style="--i:2">${esc(s.sub)}</p>
         <div class="foot el" style="--i:3">${s.link ? `<a href="${s.link.href}" target="_blank" rel="noopener">${esc(s.link.text)}</a>` : ''}<button type="button" class="fs-cta" data-fs><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>На весь экран</span></button><span class="ios-hint">Полный экран: «Поделиться» → «На экран „Домой“»</span></div>
-        <p class="hint el" style="--i:3">${esc(s.hint)}</p>` };
+        <p class="hint el" style="--i:3">${esc(s.hint)}</p>
+        ${D.sections ? `<nav class="cover-sections el" style="--i:3" aria-label="Разделы портфолио">${D.sections.map(sec => {
+          const ids = (sec.groups ? sec.groups.flatMap(g => g.slides) : sec.slides).filter(id => D.slides.some(x => x.id === id));
+          return ids.length ? `<button type="button" class="cover-sec" data-goto="${ids[0]}"><span>${esc(sec.title)}</span><small>${ids.length}</small></button>` : '';
+        }).join('')}</nav>` : ''}` };
     },
     case(s) {
       const d = s.device || {};
@@ -246,6 +250,7 @@
   /* ----- управление ----- */
   addEventListener('keydown', e => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (tocOpen()) return;
     const k = e.key;
     if (k === 'f' || k === 'F' || k === 'а' || k === 'А') { e.preventDefault(); FS.toggle(); return; }
     if (k !== 'Escape' && k !== 'Tab' && !e.target.closest('a,button,[tabindex]') && FS.firstGesture()) { e.preventDefault(); return; }  // первое нажатие только разворачивает
@@ -261,7 +266,8 @@
   const vp = document.getElementById('viewport');
   vp.addEventListener('pointerdown', e => { p0 = { x: e.clientX, y: e.clientY, t: performance.now() }; });
   vp.addEventListener('pointerup', e => {
-    if (!p0) return; const dx = e.clientX - p0.x, dy = e.clientY - p0.y; const start = p0; p0 = null;
+    if (!p0) return;
+    if (tocOpen() || e.target.closest('#toc, #toc-btn, .cover-sec')) { p0 = null; return; } const dx = e.clientX - p0.x, dy = e.clientY - p0.y; const start = p0; p0 = null;
     if (e.target.closest('a,button')) return;
     // Интерактивные слайды (мерч) сами решают, что делать с касанием или кликом по предмету.
     const M = window.DECK_MERCH;
@@ -272,6 +278,101 @@
     if (Math.abs(dx) < 8 && Math.abs(dy) < 8 && performance.now() - start.t < 600) { e.clientX < innerWidth * 0.3 ? prev() : next(); }
   });
   addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1), 10); if (n >= 1 && n <= N) go(n - 1, { fromHash: true }); });
+
+  /* ----- содержание ----- */
+  const toc = document.getElementById('toc');
+  const tocBtn = document.getElementById('toc-btn');
+  const slideTitle = sl => {
+    const d = sl.data;
+    if (d.type === 'cover') return 'Обложка';
+    if (d.type === 'contacts') return 'Контакты';
+    if (d.toc) return d.toc;
+    if (d.title) return Array.isArray(d.title) ? d.title.join(' ') : String(d.title).replace(/<[^>]+>/g, '');
+    return d.id;
+  };
+  const indexOf = id => D.slides.findIndex(x => x.id === id);
+  function tocItem(id) {
+    const i = indexOf(id);
+    if (i < 0) return '';
+    return `<li><button type="button" class="toc-item" data-goto="${id}"><span class="toc-num">${pad(i + 1)}</span><span class="toc-name">${esc(slideTitle(S[i]))}</span></button></li>`;
+  }
+  function buildToc() {
+    if (!toc) return;
+    let html = `<ul class="toc-list toc-plain">${tocItem('cover')}</ul>`;
+    for (const sec of D.sections || []) {
+      html += `<section class="toc-sec"><h3>${esc(sec.title)}</h3>`;
+      if (sec.groups) {
+        for (const g of sec.groups) {
+          const ids = g.slides.filter(id => indexOf(id) >= 0);
+          if (!ids.length) continue;
+          html += `<h4>${esc(g.title)}</h4><ul class="toc-list">${ids.map(tocItem).join('')}</ul>`;
+        }
+      } else {
+        const ids = (sec.slides || []).filter(id => indexOf(id) >= 0);
+        if (ids.length) html += `<ul class="toc-list">${ids.map(tocItem).join('')}</ul>`;
+      }
+      html += '</section>';
+    }
+    if (indexOf('contacts') >= 0) html += `<ul class="toc-list toc-plain">${tocItem('contacts')}</ul>`;
+    toc.querySelector('.toc-body').innerHTML = html;
+  }
+  let tocReturn = null;
+  function markToc() {
+    toc.querySelectorAll('.toc-item').forEach(b => {
+      const on = indexOf(b.dataset.goto) === cur;
+      b.classList.toggle('is-current', on);
+      if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    });
+  }
+  const tocOpen = () => !!toc && !toc.hidden;
+  function openToc() {
+    if (!toc) return;
+    tocReturn = document.activeElement;
+    toc.hidden = false;
+    markToc();
+    tocBtn.setAttribute('aria-expanded', 'true');
+    const c = toc.querySelector('.toc-item.is-current') || toc.querySelector('.toc-item');
+    if (c) c.focus({ preventScroll: true });
+  }
+  function closeToc(restore = true) {
+    if (!tocOpen()) return;
+    toc.hidden = true;
+    tocBtn.setAttribute('aria-expanded', 'false');
+    if (restore) (tocReturn && tocReturn.focus ? tocReturn : tocBtn).focus({ preventScroll: true });
+  }
+  if (toc) {
+    buildToc();
+    tocBtn.addEventListener('click', e => { e.stopPropagation(); tocOpen() ? closeToc() : openToc(); });
+    toc.addEventListener('click', e => {
+      const b = e.target.closest('[data-goto]');
+      if (b) { closeToc(false); go(indexOf(b.dataset.goto)); return; }
+      if (e.target.closest('.toc-close') || !e.target.closest('.toc-panel')) closeToc();
+    });
+    addEventListener('keydown', e => {
+      if (!tocOpen()) return;
+      if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); closeToc(); return; }
+      if (e.key === 'Tab') {
+        const f = [...toc.querySelectorAll('button')];
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        return;
+      }
+      if (['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End'].includes(e.key)) {
+        if (['ArrowDown', 'ArrowUp'].includes(e.key)) {
+          const f = [...toc.querySelectorAll('.toc-item')];
+          const i = f.indexOf(document.activeElement);
+          const n = e.key === 'ArrowDown' ? Math.min(f.length - 1, i + 1) : Math.max(0, i - 1);
+          if (f[n]) f[n].focus();
+        }
+        e.preventDefault(); e.stopImmediatePropagation();
+      }
+    }, true);
+  }
+  stage.addEventListener('click', e => {
+    const b = e.target.closest('.cover-sec');
+    if (b) { e.stopPropagation(); go(indexOf(b.dataset.goto)); }
+  });
 
   /* ----- старт ----- */
   const params = new URLSearchParams(location.search);

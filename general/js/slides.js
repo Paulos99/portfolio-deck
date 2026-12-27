@@ -12,7 +12,7 @@ window.DECK = {
       theme: { bgA: '#f0f2ef', bgB: '#e5e9e5', bgC: '#dde3de', ink: '#0f1d18', muted: '#4f5e58', accent: '#01644f', band: '#0f1d18',
                chrome: '#0f1d18', chromeBg: 'rgba(240,242,239,.82)' },
       name: ['Павел', 'Анцибор'],
-      sub: 'Маркетинг и онлайн-сервисы для бизнеса. Здесь восемь моих проектов',
+      sub: 'Маркетинг и онлайн-сервисы для бизнеса. Здесь десять моих проектов',
       hint: 'Листайте стрелками, кликом или свайпом',
       columns: [
         ['problemomer', 'eslavia-site', 'crm', 'calculator'],
@@ -73,6 +73,50 @@ window.DECK = {
       who: 'Для партнёров StP и их команд',
       url: 'partner.stp-multiframe.ru/cabinet',                             // projects.md, стр. 14
       device: { laptop: { video: '../assets/video/partner.mp4', poster: '../assets/video/partner.jpg', label: 'Кабинет партнёра, демо-данные' } }
+    },
+    {
+      type: 'case', id: 'design',
+      theme: { bgA: '#26201c', bgB: '#1a1512', bgC: '#120f0c', ink: '#f5f0ed', muted: '#cfc4bc', accent: '#3fbf95', band: '#00644f',
+               chrome: '#f5f0ed', chromeBg: 'rgba(18,15,12,.6)', screenBg: '#161615',
+               fontTitle: "'Manrope'", fontText: "'Manrope'", titleWeight: 800 },
+      logo: { src: 'assets/img/logo-multiframe-white.svg', alt: 'StP MultiFRAME', height: 40 },
+      title: ['Лендинг MultiFRAME', 'для дизайнеров'],
+      what: 'Партнёрская страница StP MultiFRAME для дизайнеров интерьеров',
+      rows: [
+        ['Задача', 'Дизайнеру нужны условия сотрудничества, вид системы в комнате и файлы для проекта, и всё это должно быть под рукой'],
+        ['Решение', 'На одной странице условия партнёрства, 3D-просмотр панелей на стене и потолке, галерея проектов и раздел с материалами'],
+        ['Результат', 'Дизайнер сам скачивает чертежи, 3D-модели и видеоинструкцию, считает панели в калькуляторе и проверяет задачу в Проблемомере']
+      ],
+      who: 'Для дизайнеров интерьеров',
+      url: 'stp-multiframe.ru/design',
+      device: { laptop: { video: 'assets/video/design.mp4', poster: 'assets/video/design.jpg', label: 'Лендинг MultiFRAME для дизайнеров' } }
+    },
+    {
+      type: 'merch', id: 'stp-conf25',
+      theme: { bgA: '#f6f5f1', bgB: '#eceae4', bgC: '#dfddd6', ink: '#141414', muted: '#57544f', accent: '#d92b24', band: '#d92b24',
+               chrome: '#141414', chromeBg: 'rgba(255,255,255,.62)', fontTitle: "'Geometria'", fontText: "'Golos Text'" },
+      label: 'STP.CONF25. Комплект мерча для федеральных офлайн-конференций StP',
+      logo: { src: 'assets/img/logo-stp.png', alt: 'StP', brand: 'Standartplast' },
+      title: 'STP<span class="dot">.</span>CONF25',
+      heading: 'Комплект мерча для федеральных<br>офлайн-конференций StP',
+      slogan: '«Вдохновляем на новые высоты!»',
+      rows: [
+        ['Название и&nbsp;логотип', 'Серия конференций StP 2025 года. Жирное начертание, красная точечная звуковая волна и&nbsp;технические уголки.'],
+        ['Материалы', 'Игра современных фактур: прозрачный пластик и&nbsp;оргстекло, матовый полупрозрачный софт-тач, чёрный матовый и&nbsp;серебристый.'],
+        ['Содержание', 'Футболка, бутылка 0,6&nbsp;л с&nbsp;DTF-печатью, блокнот A6, бумажная ручка, брелок из&nbsp;оргстекла с&nbsp;карабином, два зип-лока и&nbsp;общий пакет.'],
+        ['Реализация', '500&nbsp;комплектов. Сделан вместе с&nbsp;дизайнером.']
+      ],
+      // Порядок в DOM и z задают исходное наложение, как на утверждённом постере.
+      items: [
+        { key: 'tshirt', src: 'assets/merch/item-tshirt.webp', alt: 'Белая футболка STP.CONF25', rot: 2 },
+        { key: 'bag', src: 'assets/merch/item-bag.webp', alt: 'Софт-тач пакет STP.CONF25', rot: -5 },
+        { key: 'notebook', src: 'assets/merch/item-notebook.webp', alt: 'Блокнот A6', rot: -4 },
+        { key: 'bottle', src: 'assets/merch/item-bottle.webp', alt: 'Бутылка 0,6 л с DTF-печатью', rot: 4 },
+        { key: 'pen', src: 'assets/merch/item-pen.webp', alt: 'Бумажная ручка', rot: 3.5 },
+        { key: 'zip-silver', src: 'assets/merch/item-zip-silver.webp', alt: 'Серебристый зип-лок', rot: 4.5 },
+        { key: 'zip-black', src: 'assets/merch/item-zip-black.webp', alt: 'Чёрный матовый зип-лок', rot: -6 },
+        { key: 'keychain', src: 'assets/merch/item-keychain.webp', alt: 'Брелок из оргстекла с карабином', rot: -13 }
+      ]
     },
     {
       type: 'case', id: 'eslavia',
@@ -148,31 +192,21 @@ window.DECK = {
       device: { laptop: { video: '../assets/video/crm.mp4', poster: '../assets/video/crm.jpg', label: 'Контент-план в CRM' } }
     },
     {
-      type: 'merch', id: 'stp-conf25',
-      theme: { bgA: '#f6f5f1', bgB: '#eceae4', bgC: '#dfddd6', ink: '#141414', muted: '#57544f', accent: '#d92b24', band: '#d92b24',
-               chrome: '#141414', chromeBg: 'rgba(255,255,255,.62)', fontTitle: "'Geometria'", fontText: "'Golos Text'" },
-      label: 'STP.CONF25. Комплект мерча для федеральных офлайн-конференций StP',
-      logo: { src: 'assets/img/logo-stp.png', alt: 'StP', brand: 'Standartplast' },
-      title: 'STP<span class="dot">.</span>CONF25',
-      heading: 'Комплект мерча для федеральных<br>офлайн-конференций StP',
-      slogan: '«Вдохновляем на новые высоты!»',
+      type: 'case', id: 'aktuality',
+      theme: { bgA: '#36302f', bgB: '#2b2526', bgC: '#221d1e', ink: '#fbfaf8', muted: '#cfc6c2', accent: '#f06151', band: '#f06151',
+               chrome: '#fbfaf8', chromeBg: 'rgba(34,29,30,.6)', screenBg: '#f5f2ef',
+               fontTitle: "'Onest'", fontText: "'Onest'", titleWeight: 700 },
+      logo: { src: 'assets/img/logo-aktuality.svg', alt: 'Актуалити', height: 52, text: 'Актуалити' },
+      title: ['Актуалити'],
+      what: 'Сайт студии, которая делает малому бизнесу сайты с кабинетом администратора',
       rows: [
-        ['Название и&nbsp;логотип', 'Серия конференций StP 2025 года. Жирное начертание, красная точечная звуковая волна и&nbsp;технические уголки.'],
-        ['Материалы', 'Игра современных фактур: прозрачный пластик и&nbsp;оргстекло, матовый полупрозрачный софт-тач, чёрный матовый и&nbsp;серебристый.'],
-        ['Содержание', 'Футболка, бутылка 0,6&nbsp;л с&nbsp;DTF-печатью, блокнот A6, бумажная ручка, брелок из&nbsp;оргстекла с&nbsp;карабином, два зип-лока и&nbsp;общий пакет.'],
-        ['Реализация', '500&nbsp;комплектов. Сделан вместе с&nbsp;дизайнером.']
+        ['Задача', 'Рассказать о студии и дать владельцу бизнеса самому попробовать, как устроен кабинет'],
+        ['Решение', 'На странице демо кабинета, модули на выбор, разборы проектов «Эславия» и StP MultiFRAME, порядок работы и цены'],
+        ['Результат', 'Посетитель меняет данные в демо и сразу видит их на сайте, а заявку оставляет через форму']
       ],
-      // Порядок в DOM и z задают исходное наложение, как на утверждённом постере.
-      items: [
-        { key: 'tshirt', src: 'assets/merch/item-tshirt.webp', alt: 'Белая футболка STP.CONF25', rot: 2 },
-        { key: 'bag', src: 'assets/merch/item-bag.webp', alt: 'Софт-тач пакет STP.CONF25', rot: -5 },
-        { key: 'notebook', src: 'assets/merch/item-notebook.webp', alt: 'Блокнот A6', rot: -4 },
-        { key: 'bottle', src: 'assets/merch/item-bottle.webp', alt: 'Бутылка 0,6 л с DTF-печатью', rot: 4 },
-        { key: 'pen', src: 'assets/merch/item-pen.webp', alt: 'Бумажная ручка', rot: 3.5 },
-        { key: 'zip-silver', src: 'assets/merch/item-zip-silver.webp', alt: 'Серебристый зип-лок', rot: 4.5 },
-        { key: 'zip-black', src: 'assets/merch/item-zip-black.webp', alt: 'Чёрный матовый зип-лок', rot: -6 },
-        { key: 'keychain', src: 'assets/merch/item-keychain.webp', alt: 'Брелок из оргстекла с карабином', rot: -13 }
-      ]
+      who: 'Личный проект. Над студией работают Павел, Алина и Дима',
+      url: 'aktuality.ru',
+      device: { laptop: { video: 'assets/video/aktuality.mp4', poster: 'assets/video/aktuality.jpg', label: 'Сайт студии Актуалити' } }
     },
     {
       type: 'contacts', id: 'contacts',
@@ -191,5 +225,15 @@ window.DECK = {
         ['eslavia-app', 'partner', 'sfera', 'orbita']
       ]
     }
+  ],
+  /* Разделы общего портфолио. Подраздел без слайдов (например, «Выставки») в содержании не показывается. */
+  sections: [
+    { title: 'StP', groups: [
+      { title: 'Веб-сайты и приложения', slides: ['problemomer', 'calculator', 'partner', 'design'] },
+      { title: 'Мерч', slides: ['stp-conf25'] },
+      { title: 'Выставки', slides: [] }
+    ] },
+    { title: 'Прочие веб-проекты', slides: ['eslavia', 'sfera', 'orbita', 'crm'] },
+    { title: 'Актуалити (личный проект)', slides: ['aktuality'] }
   ]
 };
