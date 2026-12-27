@@ -563,3 +563,9 @@ html.fs-ios #rotate .ios-hint{display:block}
 /* Лендинг для дизайнеров: заголовок не пересекается с ноутбуком */
 #s-design .title{font-size:94px}
 #s-design .device{left:832px;top:412px}
+
+/* На слайде мерча кнопка «Содержание» только со значком, чтобы логотип StP не наезжал на уголок */
+#stage:has(.merch.is-active, .merch.is-entering) #chrome #toc-btn{width:52px;padding:0;gap:0}
+#stage:has(.merch.is-active, .merch.is-entering) #chrome #toc-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.merch .top-meta { right: 414px; }
+@media (max-height:520px){ .merch .top-meta { right: 530px; } }
