@@ -89,7 +89,7 @@ window.DECK = {
       ],
       who: 'Для дизайнеров интерьеров',
       url: 'stp-multiframe.ru/design',
-      device: { laptop: { video: 'assets/video/design.mp4', poster: 'assets/video/design.jpg', label: 'Лендинг MultiFrame для дизайнеров' } }
+      device: { laptop: { video: 'assets/video/design.mp4?v=2', poster: 'assets/video/design.jpg?v=2', label: 'Лендинг MultiFrame для дизайнеров' } }
     },
     {
       type: 'merch', id: 'stp-conf25',

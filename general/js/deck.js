@@ -50,7 +50,7 @@
         <div class="hero-print">
           <div class="tick-top el" style="--i:0"></div>
           <div class="giant-word el" style="--i:0">${s.title}</div>
-          <canvas class="hero-wave" aria-hidden="true"></canvas>
+          <canvas class="hero-wave el" style="--i:0" aria-hidden="true"></canvas>
           <div class="bracket-bl el" style="--i:1"></div>
         </div>
         <div class="badge-spec el" style="--i:2">
