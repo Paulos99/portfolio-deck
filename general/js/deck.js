@@ -60,7 +60,7 @@
   function renderCopy(s) {
     return `<div class="copy">
       <div class="brand el" style="--i:0">${renderBrand(s)}</div>
-      <h2 class="title el" style="--i:1">${s.title.map(t => `<span>${esc(t)}</span>`).join('')}</h2>
+      <h2 class="title el" style="--i:1">${s.title.map(t => `<span>${esc(t)}</span>`).join('')}${s.titleSub ? `<span class="title-sub">${esc(s.titleSub)}</span>` : ''}</h2>
       <p class="what el" style="--i:2">${esc(s.what)}</p>
       ${s.rows && s.rows.length ? `<dl class="story el" style="--i:3">${s.rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
       ${s.who ? `<p class="who el" style="--i:4">${esc(s.who)}</p>` : ''}
@@ -89,7 +89,7 @@
   /* Выставки и конференции: слот под живое фото + сетка логотипов 3×2. */
   function exhibitionsCase(s) {
     const ex = s.exhibitions;
-    const tiles = ex.logos.map(l => `<div class="ex-tile${l.label ? ' has-label' : ''}"><img src="${l.src}" alt="${esc(l.alt)}" decoding="async">${l.label ? `<span>${esc(l.label)}</span>` : ''}</div>`).join('');
+    const tiles = ex.logos.map(l => `<div class="ex-tile${l.label ? ' has-label' : ''}${l.big ? ' is-big' : ''}"><img src="${l.src}" alt="${esc(l.alt)}" decoding="async">${l.label ? `<span>${esc(l.label)}</span>` : ''}</div>`).join('');
     return { bg: `<div class="glow"></div>`, body: `
         ${renderCopy(s)}
         <div class="ex-visual">
@@ -116,7 +116,23 @@
         </div>` };
   }
 
-  /* Чат-бот StP: переключаемые схемы SmartBot Pro + два слота под скриншоты VK и Telegram. */
+  /* Чат-бот StP: схема SmartBot Pro слева, справа два вертикальных телефона (9:19) под скриншоты VK и Telegram. */
+  function phoneSlot(slot, kind, name) {
+    const label = (slot && slot.label) || '';
+    const screen = slot && slot.src
+      ? `<img src="${slot.src}" alt="${esc(slot.alt || name)}" decoding="async">`
+      : `<div class="ph-empty" role="img" aria-label="${esc((slot && slot.alt) || name)}">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="4"/><circle cx="18" cy="21" r="3.5"/><path d="M9 34l10-9 7 6 5-4 8 7"/></svg>
+          <span class="ph-empty-title">Скриншот<br>скоро появится</span>
+        </div>`;
+    return `<figure class="cb-device">
+      <div class="cb-device-body">
+        <div class="cb-screen"><i class="cb-speaker" aria-hidden="true"></i>${screen}</div>
+      </div>
+      <figcaption class="cb-device-cap"><span class="cb-badge is-${kind}">${kind === 'vk' ? 'VK' : 'TG'}</span><span>${esc(name)}</span>${label ? `<small>${esc(label)}</small>` : ''}</figcaption>
+    </figure>`;
+  }
+
   function chatbotCase(s) {
     const sl = s.chatbot.slots;
     const scr = s.chatbot.screens || [];
@@ -134,22 +150,53 @@
             ${picks}
           </div>
           <div class="cb-phones el" style="--i:3">
-            <div class="cb-phone"><div class="cb-phone-head"><span class="cb-badge is-vk">VK</span><span>ВКонтакте</span></div>${renderPhotoSlot(sl.vk, 'slot-phone', 'vk.me/stp_russia')}</div>
-            <div class="cb-phone"><div class="cb-phone-head"><span class="cb-badge is-tg">TG</span><span>Telegram</span></div>${renderPhotoSlot(sl.tg, 'slot-phone', '@StP_russia_bot')}</div>
+            ${phoneSlot(sl.vk, 'vk', 'ВКонтакте')}
+            ${phoneSlot(sl.tg, 'tg', 'Telegram')}
           </div>
         </div>` };
   }
 
-  /* Блок-схема единого контура Битрикс24. */
+  /* Блок-схема единого контура Битрикс24: узлы и связи со стрелками, обратный путь ответа в каналы клиента. */
   function flowchartCase(s) {
     const f = s.flowchart;
-    const arrow = `<div class="fc-arrow" aria-hidden="true"><svg viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v16M6 12l6 6 6-6"/></svg></div>`;
+    const [mail, chat] = f.sources;
+    const [agent, b24, robots, reply] = f.steps;
+    const node = (n, cls, extra) => `<div class="fg-node is-${n.status} ${cls}"><div class="fc-top"><strong>${esc(n.title)}</strong><em class="fc-pill is-${n.status}">${esc(n.badge)}</em></div><p>${esc(n.sub)}</p>${extra || ''}</div>`;
     const legend = `<div class="fc-legend el" style="--i:2">${f.legend.map(l => `<span class="fc-leg is-${l.kind}"><i></i>${esc(l.label)}</span>`).join('')}</div>`;
-    const sources = `<div class="fc-sources el" style="--i:2">${f.sources.map(src => `<div class="fc-node is-${src.status}"><div class="fc-top"><strong>${esc(src.title)}</strong><em class="fc-pill is-${src.status}">${esc(src.badge)}</em></div><p>${esc(src.sub)}</p></div>`).join('')}</div>`;
-    const steps = f.steps.map((st, i) => `${arrow}<div class="fc-node is-${st.status} el" style="--i:${Math.min(4, 2 + Math.floor((i + 1) / 2))}"><div class="fc-top"><strong>${esc(st.title)}</strong><em class="fc-pill is-${st.status}">${esc(st.badge)}</em></div><p>${esc(st.sub)}</p></div>`).join('');
+    // Координаты в системе 1024×880.
+    const links = `<svg class="fg-links" viewBox="0 0 1024 880" aria-hidden="true">
+      <defs>
+        <marker id="fg-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b7390"/></marker>
+        <marker id="fg-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#129456"/></marker>
+        <marker id="fg-ad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c27a08"/></marker>
+        <marker id="fg-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#007bc7"/></marker>
+      </defs>
+      <path class="fg-l" d="M239 182V234" marker-end="url(#fg-a)"/>
+      <path class="fg-l is-live" d="M755 182V484H722" marker-end="url(#fg-ag)"/>
+      <path class="fg-l is-test is-dash" d="M540 126H506V302H476" marker-end="url(#fg-ad)"/>
+      <path class="fg-l" d="M249 368V400H485V428" marker-end="url(#fg-a)"/>
+      <path class="fg-l" d="M485 548V582" marker-end="url(#fg-a)"/>
+      <path class="fg-l" d="M485 684V718" marker-end="url(#fg-a)"/>
+      <path class="fg-l is-return" d="M720 776H990V36H755V68" marker-end="url(#fg-ar)"/>
+      <path class="fg-l is-return" d="M990 36H239V68" marker-end="url(#fg-ar)"/>
+    </svg>`;
     return { bg: `<div class="glow"></div>`, body: `
         ${renderCopy(s)}
-        <div class="fc-visual">${legend}${sources}${steps}</div>` };
+        <div class="fg-visual el" style="--i:2">
+          ${legend}
+          <div class="fg-canvas">
+            ${links}
+            ${node(mail, 'fg-mail')}
+            ${node(chat, 'fg-chat')}
+            ${node(agent, 'fg-agent')}
+            ${node(b24, 'fg-b24')}
+            ${node(robots, 'fg-robots')}
+            ${node(reply, 'fg-reply')}
+            <span class="fg-tag is-live fg-tag-direct">сейчас напрямую</span>
+            <span class="fg-tag is-test fg-tag-test">через агента: в&nbsp;тесте</span>
+            <span class="fg-tag is-return fg-tag-return">ответ возвращается в канал клиента</span>
+          </div>
+        </div>` };
   }
 
   /* Амбассадор нейросетей: крупная типографическая композиция 10 → 90%. */
@@ -206,7 +253,7 @@
     return { bg: `<div class="glow"></div>`, body: `
         <div class="copy">
           <div class="brand el" style="--i:0">${logo}</div>
-          <h2 class="title el" style="--i:1">${s.title.map(t => `<span>${esc(t)}</span>`).join('')}</h2>
+          <h2 class="title el" style="--i:1">${s.title.map(t => `<span>${esc(t)}</span>`).join('')}${s.titleSub ? `<span class="title-sub">${esc(s.titleSub)}</span>` : ''}</h2>
           <p class="what el" style="--i:2">${esc(s.what)}</p>
         </div>
         <div class="ph-visual el" style="--i:2" role="img" aria-label="Место для материалов кейса">
@@ -293,7 +340,7 @@
       return { bg: `<div class="glow"></div>${tape}`, body: `
         <div class="copy">
           <div class="brand el" style="--i:0">${logo}</div>
-          <h2 class="title el" style="--i:1">${s.title.map(t => `<span>${esc(t)}</span>`).join('')}</h2>
+          <h2 class="title el" style="--i:1">${s.title.map(t => `<span>${esc(t)}</span>`).join('')}${s.titleSub ? `<span class="title-sub">${esc(s.titleSub)}</span>` : ''}</h2>
           <p class="what el" style="--i:2">${esc(s.what)}</p>
           <dl class="story el" style="--i:3">${s.rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
           ${s.who ? `<p class="who el" style="--i:4">${esc(s.who)}</p>` : ''}

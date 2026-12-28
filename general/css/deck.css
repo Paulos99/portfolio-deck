@@ -856,3 +856,108 @@ html.fs-ios #rotate .ios-hint{display:block}
 #s-cia .what{margin-top:20px;font-size:28px}
 #s-cia .story{margin-top:22px}
 #s-cia .story div{padding:11px 0}
+
+/* ===== Правки v5: ЦИА, чат-бот, блок-схема, логотип «Стыковка Медиа» ===== */
+/* ЦИА: крупное «ЦИА» и расшифровка в скобках мельче */
+#s-cia .title{--titleSize:124px}
+#s-cia .title .title-sub{margin-top:14px;font-size:38px;line-height:1.12;font-weight:600;letter-spacing:-.015em;color:#b9c9e4;width:auto;max-width:640px}
+
+/* Стыковка Медиа: логотип занимает почти всю плитку */
+.ex-tile.is-big{padding:6px 18px}
+.ex-tile.is-big img{max-height:110px;max-width:100%}
+
+/* Чат-бот: схема + два телефона 9:19 */
+.chatbot-visual{left:790px;top:112px;width:1046px;bottom:52px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center}
+.cb-scheme-wrap{align-self:center}
+.cb-scheme-screen{height:auto;aspect-ratio:1440/804}
+.cb-phones{display:flex;flex-direction:row;align-items:flex-start;gap:22px;flex:none}
+.cb-device{margin:0;display:flex;flex-direction:column;align-items:center;gap:16px}
+.cb-device-body{position:relative;width:236px;aspect-ratio:9/19;padding:9px;border-radius:42px;
+  background:linear-gradient(155deg,#3a4570 0%,#1a2140 38%,#0b1024 100%);
+  box-shadow:0 0 0 1.5px rgba(160,178,255,.38),inset 0 0 0 2px rgba(0,0,0,.55),0 40px 70px -26px rgba(0,0,0,.8),0 0 50px -20px rgba(68,98,255,.45)}
+.cb-device-body::before,.cb-device-body::after{content:"";position:absolute;width:3px;border-radius:3px;background:#2b345c}
+.cb-device-body::before{left:-3px;top:96px;height:54px;box-shadow:0 70px 0 #2b345c}
+.cb-device-body::after{right:-3px;top:130px;height:80px}
+.cb-screen{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#0e1430}
+.cb-screen>img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.cb-speaker{position:absolute;left:50%;top:11px;transform:translateX(-50%);width:62px;height:17px;border-radius:999px;background:#05070f;z-index:2}
+.cb-device .ph-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:40px 18px 18px;
+  color:#a3b0d1;background:radial-gradient(160px 220px at 50% 40%,rgba(107,134,255,.16) 0%,rgba(107,134,255,0) 75%),#0e1430}
+.cb-device .ph-empty svg{width:40px;height:40px;color:#6b86ff;opacity:.9}
+.ph-empty-title{font-size:18px;line-height:1.2;font-weight:700;color:#f2f5ff}
+.cb-device-cap{display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;column-gap:9px;row-gap:3px;font-size:19px;font-weight:700;color:#f2f5ff}
+.cb-device-cap small{grid-column:1 / -1;text-align:center;font-size:15px;font-weight:500;color:#a3b0d1}
+
+/* Блок-схема контура Битрикс24 */
+.fg-visual{position:absolute;left:800px;top:92px;width:1024px;bottom:40px;display:flex;flex-direction:column;gap:6px}
+.fg-visual .fc-legend{margin:0 0 0 8px}
+.fg-canvas{position:relative;width:1024px;height:880px;flex:none}
+.fg-links{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fg-l{fill:none;stroke:#5b7390;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.fg-l.is-live{stroke:#129456}
+.fg-l.is-test{stroke:#c27a08}
+.fg-l.is-dash{stroke-dasharray:9 8}
+.fg-l.is-return{stroke:#007bc7;stroke-dasharray:2 0}
+.fg-node{position:absolute;background:#ffffff;border-radius:18px;padding:16px 20px;
+  border:1.5px solid rgba(13,27,42,.14);box-shadow:0 14px 30px -18px rgba(13,27,42,.35)}
+.fg-node::before{content:"";position:absolute;left:18px;right:18px;top:-1.5px;height:4px;border-radius:0 0 4px 4px;background:#007bc7}
+.fg-node.is-live::before{background:#129456}
+.fg-node.is-test::before{background:#d4820a}
+.fg-node .fc-top{align-items:flex-start}
+.fg-node .fc-top strong{font-size:22px}
+.fg-node p{font-size:18px}
+.fg-mail{left:40px;top:64px;width:420px;height:112px;border-radius:56px;padding:18px 40px}
+.fg-chat{left:564px;top:64px;width:420px;height:112px;border-radius:56px;padding:18px 40px}
+.fg-mail::before,.fg-chat::before{display:none}
+.fg-mail{border-left:5px solid #d4820a}
+.fg-chat{border-left:5px solid #129456}
+.fg-agent{left:40px;top:264px;width:460px;height:134px}
+.fg-b24{left:332px;top:414px;width:360px;height:134px}
+.fg-robots{left:332px;top:584px;width:360px;height:106px}
+.fg-reply{left:332px;top:726px;width:360px;height:128px}
+.fg-tag{position:absolute;padding:5px 12px;border-radius:999px;font-size:15px;font-weight:700;white-space:nowrap;background:#f6fbff;border:1.5px solid currentColor}
+.fg-tag.is-live{color:#0d7241;background:#eefaf3}
+.fg-tag.is-test{color:#a86200;background:#fff7ea}
+.fg-tag.is-return{color:#0063a3;background:#eef7fd}
+.fg-tag-direct{left:774px;top:300px;transform:translateX(-50%)}
+.fg-tag-test{left:524px;top:196px;transform:translateX(-50%)}
+.fg-tag-return{left:960px;top:560px;transform:translate(-50%,-50%) rotate(180deg);writing-mode:vertical-rl}
+/* Чат-бот: телефоны друг над другом справа, чтобы схема оставалась крупной */
+.chatbot-visual{left:786px;top:104px;width:1050px;bottom:44px;grid-template-columns:minmax(0,1fr) auto;gap:34px;align-items:center}
+.cb-phones{flex-direction:column;gap:18px;align-items:center}
+.cb-device{flex-direction:row;align-items:center;gap:18px}
+.cb-device-body{width:196px;border-radius:36px;padding:8px}
+.cb-screen{border-radius:29px}
+.cb-device-body::before{top:80px;height:46px;box-shadow:0 60px 0 #2b345c}
+.cb-device-body::after{top:110px;height:68px}
+.cb-device-cap{grid-template-columns:auto;justify-items:start;row-gap:6px;width:118px;font-size:20px}
+.cb-device-cap small{grid-column:auto;text-align:left}
+.cb-device .ph-empty{padding:34px 14px 14px;gap:10px}
+.cb-device .ph-empty svg{width:34px;height:34px}
+.ph-empty-title{font-size:16px}
+/* Блок-схема: разнос узлов, подписи без наложений */
+.fg-mail{left:24px;top:70px;width:430px;height:112px}
+.fg-chat{left:540px;top:70px;width:430px;height:112px}
+.fg-agent{left:24px;top:236px;width:450px;height:132px}
+.fg-b24{left:250px;top:430px;width:470px;height:118px}
+.fg-robots{left:250px;top:584px;width:470px;height:100px}
+.fg-reply{left:250px;top:720px;width:470px;height:112px}
+.fg-b24 .fc-top strong,.fg-robots .fc-top strong,.fg-reply .fc-top strong{white-space:nowrap}
+.fg-tag-direct{left:755px;top:330px}
+.fg-tag-test{left:506px;top:206px}
+.fg-tag-return{left:944px;top:560px;transform:translate(-50%,-50%);writing-mode:vertical-rl;padding:12px 5px}
+.cb-scheme-wrap{min-width:0;width:100%}
+.cb-scheme-wrap .tb-pick{flex-wrap:wrap;row-gap:10px}
+.fg-tag-test{top:190px}
+.cb-device{flex-direction:column;gap:10px}
+.cb-device-body{width:206px}
+.cb-device-cap{width:auto;grid-template-columns:auto auto;justify-items:center;column-gap:8px;row-gap:2px;font-size:18px}
+.cb-device-cap small{grid-column:1 / -1;text-align:center}
+.cb-phones{gap:16px}
+/* вернуть подписи справа от телефонов: так оба телефона помещаются по высоте */
+.cb-device{flex-direction:row;align-items:center;gap:16px}
+.cb-device-body{width:184px}
+.cb-device-cap{width:112px;grid-template-columns:auto;justify-items:start;row-gap:6px;font-size:19px}
+.cb-device-cap small{grid-column:auto;text-align:left;font-size:14px}
+.cb-phones{gap:22px}
+.fg-tag-test{left:640px;top:209px}
