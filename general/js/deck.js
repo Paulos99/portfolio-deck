@@ -244,7 +244,7 @@
         </div>` };
   }
 
-  /* Wildberries: интерактивная карусель 11 карточек + витрина магазина + метрики. */
+  /* Wildberries: интерактивная карусель 11 карточек + знак WB + метрики. */
   function wildberriesCase(s) {
     const wb = s.wildberries;
     const slides = wb.carousel.map((c, i) => `<img class="wb-shot${i === 0 ? ' is-on' : ''}" src="${c.src}" alt="${esc(c.alt)}" decoding="async"${i ? ' loading="lazy"' : ''}>`).join('');
@@ -263,12 +263,8 @@
             <div class="wb-dots" role="tablist" aria-label="Слайды карусели карточки">${dots}</div>
           </div>
           <div class="wb-side el" style="--i:3">
+            <div class="wb-brand"><img src="${wb.brand.src}" alt="${esc(wb.brand.alt)}" decoding="async"></div>
             <div class="wb-kpis">${metrics}</div>
-            <figure class="wb-store">
-              <div class="wb-store-bar" aria-hidden="true"><i></i><i></i><i></i><span>wildberries.ru · ПластикСтарс</span></div>
-              <img src="${wb.store.src}" alt="${esc(wb.store.alt)}" decoding="async">
-              <figcaption>${esc(wb.store.caption)}</figcaption>
-            </figure>
           </div>
         </div>` };
   }

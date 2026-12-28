@@ -405,11 +405,12 @@ window.DECK = {
       ],
       wildberries: {
         metrics: [
+          { value: '27', label: 'SKU в ассортименте' },
           { value: '4 000+', label: 'шт. в месяц' },
           { value: '2,7 млн ₽', label: 'оборот в месяц' },
           { value: '4 мес.', label: 'с нуля до результата' }
         ],
-        store: { src: 'assets/wildberries/store-seller.webp', alt: 'Магазин ПластикСтарс на Wildberries', caption: 'Магазин «ПластикСтарс» на Wildberries' },
+        brand: { src: 'assets/wildberries/wb-icon.svg', alt: 'WB' },
         carousel: [
           { src: 'assets/wildberries/card-01.webp', alt: 'Карточка коврика ПластикСтарс, слайд 1' },
           { src: 'assets/wildberries/card-02.webp', alt: 'Карточка коврика ПластикСтарс, слайд 2' },
