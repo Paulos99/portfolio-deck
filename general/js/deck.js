@@ -89,11 +89,17 @@
   /* Выставки и конференции: коллаж живых фото + сетка логотипов 3×2. */
   function exhibitionsCase(s) {
     const ex = s.exhibitions;
-    const tiles = ex.logos.map(l => `<div class="ex-tile${l.label ? ' has-label' : ''}${l.big ? ' is-big' : ''}"><img src="${l.src}" alt="${esc(l.alt)}" decoding="async">${l.label ? `<span>${esc(l.label)}</span>` : ''}</div>`).join('');
+    const tiles = ex.logos.map(l => {
+      const cls = `ex-tile${l.label ? ' has-label' : ''}${l.big ? ' is-big' : ''}`;
+      const inner = `<img src="${l.src}" alt="${esc(l.alt)}" decoding="async">${l.label ? `<span>${esc(l.label)}</span>` : ''}`;
+      return l.href
+        ? `<a class="${cls}" href="${esc(l.href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(l.label || l.alt)}: официальный сайт">${inner}</a>`
+        : `<div class="${cls}">${inner}</div>`;
+    }).join('');
     return { bg: `<div class="glow"></div>`, body: `
         ${renderCopy(s)}
         <div class="ex-visual">
-          <div class="ex-photo el" style="--i:2">${s.photos ? `<div class="ex-gallery">${s.photos.map(p => `<figure class="ex-shot ${p.cls || ''}"><img src="${p.src}" alt="${esc(p.alt || '')}" decoding="async"${p.pos ? ` style="object-position:${p.pos}"` : ''}></figure>`).join('')}</div>` : renderPhotoSlot(s.photo, 'slot-wide', 'Живое фото с выставок')}</div>
+          <div class="ex-photo el" style="--i:2">${s.photos ? `<div class="ex-gallery">${s.photos.map((p, i) => `<button type="button" class="ex-shot ${p.cls || ''}" data-ex-i="${i}" aria-label="Открыть фото: ${esc(p.alt || '')}"><img src="${p.src}" alt="${esc(p.alt || '')}" decoding="async"${p.full ? ` data-full="${p.full}"` : ''}${p.pos ? ` style="object-position:${p.pos}"` : ''}></button>`).join('')}</div>` : renderPhotoSlot(s.photo, 'slot-wide', 'Живое фото с выставок')}</div>
           <div class="ex-logos-head el" style="--i:3">Выставки в России и Узбекистане</div>
           <div class="ex-logos el" style="--i:3">${tiles}</div>
         </div>` };
@@ -543,7 +549,7 @@
   vp.addEventListener('pointerdown', e => { p0 = { x: e.clientX, y: e.clientY, t: performance.now() }; });
   vp.addEventListener('pointerup', e => {
     if (!p0) return;
-    if (tocOpen() || e.target.closest('#toc, #toc-btn, .cover-sec')) { p0 = null; return; } const dx = e.clientX - p0.x, dy = e.clientY - p0.y; const start = p0; p0 = null;
+    if (tocOpen() || e.target.closest('#toc, #toc-btn, .cover-sec, .ex-shot, .ex-lightbox')) { p0 = null; return; } const dx = e.clientX - p0.x, dy = e.clientY - p0.y; const start = p0; p0 = null;
     if (e.target.closest('a,button')) return;
     // Интерактивные слайды (мерч) сами решают, что делать с касанием или кликом по предмету.
     const M = window.DECK_MERCH;
@@ -736,6 +742,81 @@
     document.addEventListener('visibilitychange', sync);
     RM.addEventListener?.('change', sync);
     sync();
+  })();
+
+
+  /* ----- фото с выставок: просмотр крупно ----- */
+  (() => {
+    const shots = [...stage.querySelectorAll('.ex-shot')];
+    if (!shots.length) return;
+    const photos = shots.map(b => { const im = b.querySelector('img'); return { src: im.getAttribute('data-full') || im.getAttribute('src'), alt: im.getAttribute('alt') || '' }; });
+    const box = el('div', 'ex-lightbox');
+    box.hidden = true;
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', 'Фото с выставок');
+    const arrow = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d > 0 ? 'M9 5l7 7-7 7' : 'M15 5l-7 7 7 7'}"/></svg>`;
+    box.innerHTML = `<button type="button" class="ex-lb-close" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button type="button" class="ex-lb-nav ex-lb-prev" aria-label="Предыдущее фото">${arrow(-1)}</button>
+      <figure class="ex-lb-figure"><img alt="" decoding="async"></figure>
+      <button type="button" class="ex-lb-nav ex-lb-next" aria-label="Следующее фото">${arrow(1)}</button>
+      <div class="ex-lb-count" aria-live="polite"></div>`;
+    document.body.appendChild(box);
+    const img = box.querySelector('img');
+    const count = box.querySelector('.ex-lb-count');
+    let idx = 0, opener = null;
+    const isOpen = () => !box.hidden;
+    const show = n => {
+      idx = (n + photos.length) % photos.length;
+      img.src = photos[idx].src;
+      img.alt = photos[idx].alt;
+      count.textContent = `${idx + 1} / ${photos.length}`;
+    };
+    const open = (n, from) => {
+      opener = from || null;
+      show(n);
+      box.hidden = false;
+      requestAnimationFrame(() => box.classList.add('is-open'));
+      box.querySelector('.ex-lb-close').focus({ preventScroll: true });
+    };
+    const close = () => {
+      if (!isOpen()) return;
+      box.classList.remove('is-open');
+      box.hidden = true;
+      if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+    };
+    shots.forEach((b, i) => b.addEventListener('click', e => { e.stopPropagation(); open(i, b); }));
+    box.addEventListener('click', e => {
+      e.stopPropagation();
+      if (e.target.closest('.ex-lb-close')) { close(); return; }
+      if (e.target.closest('.ex-lb-prev')) { show(idx - 1); return; }
+      if (e.target.closest('.ex-lb-next')) { show(idx + 1); return; }
+      if (!e.target.closest('.ex-lb-figure img')) close();
+    });
+    // Пока открыт просмотр, стрелки, пробел и Esc управляют им, а не листают слайды.
+    addEventListener('keydown', e => {
+      if (!isOpen()) return;
+      const k = e.key;
+      if (k === 'Escape') { e.preventDefault(); close(); }
+      else if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); show(idx + 1); }
+      else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); show(idx - 1); }
+      else if (k === ' ' || k === 'Spacebar') {
+        e.preventDefault();
+        if (!(e.target instanceof Element && e.target.closest('.ex-lightbox button'))) show(idx + 1);
+      } else if (k === 'Home') { e.preventDefault(); show(0); }
+      else if (k === 'End') { e.preventDefault(); show(photos.length - 1); }
+      else if (k === 'Tab') {
+        const f = [...box.querySelectorAll('button')];
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        else if (!box.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+        e.stopImmediatePropagation();
+        return;
+      } else return;
+      e.stopImmediatePropagation();
+    }, true);
+    document.addEventListener('deck:settled', close);
   })();
 
   /* ----- старт ----- */

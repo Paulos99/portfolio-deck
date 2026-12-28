@@ -35,21 +35,22 @@ window.DECK = {
         ['Роль', 'Организация участия, монтаж и демонтаж стендов, презентации и печатные материалы, работа на стендах'],
         ['Выступления', 'В Ярославле выступил с презентацией продукта']
       ],
-      // Живые фото с выставок: слева и справа вертикальные кадры во всю высоту, в центре горизонтальный кадр и вертикальный под ним.
+      // Живые фото с выставок: слева во всю высоту «Экосистема», справа сверху крупно «Лабиринт тишины»,
+      // под ним компактно кабина тишины и стенд на Automechanika. В ячейках миниатюры, в просмотре полные файлы.
       photos: [
-        { src: 'assets/exhibitions/exhibition-1-ecosystem.webp', alt: 'Команда StP у стенда MultiFrame «Экосистема»', cls: 'is-left' },
-        { src: 'assets/exhibitions/exhibition-2-labyrinth.webp', alt: '«Лабиринт тишины» MultiFrame и команда у брендированного автомобиля', cls: 'is-top' },
-        { src: 'assets/exhibitions/exhibition-4-automechanika.webp', alt: 'Стенд StP «Автомобильная шумоизоляция Стандартпласт» на Automechanika Tashkent', cls: 'is-bottom' },
-        { src: 'assets/exhibitions/exhibition-3-cabin.webp', alt: 'Команда MultiFrame у кабины тишины «Открой дверь в тишину»', cls: 'is-right' }
+        { src: 'assets/exhibitions/exhibition-1-ecosystem-thumb.webp', full: 'assets/exhibitions/exhibition-1-ecosystem.webp', alt: 'Команда StP у стенда MultiFrame «Экосистема»', cls: 'is-left', pos: '50% 62%' },
+        { src: 'assets/exhibitions/exhibition-2-labyrinth-thumb.webp', full: 'assets/exhibitions/exhibition-2-labyrinth.webp', alt: '«Лабиринт тишины» MultiFrame и команда у брендированного автомобиля', cls: 'is-top', pos: '50% 55%' },
+        { src: 'assets/exhibitions/exhibition-3-cabin-thumb.webp', full: 'assets/exhibitions/exhibition-3-cabin.webp', alt: 'Команда MultiFrame у кабины тишины «Открой дверь в тишину»', cls: 'is-cabin', pos: '50% 30%' },
+        { src: 'assets/exhibitions/exhibition-4-automechanika-thumb.webp', full: 'assets/exhibitions/exhibition-4-automechanika.webp', alt: 'Стенд StP «Автомобильная шумоизоляция Стандартпласт» на Automechanika Tashkent', cls: 'is-auto', pos: '50% 32%' }
       ],
       exhibitions: {
         logos: [
-          { src: 'assets/exhibitions/uzbuild.webp', alt: 'UzBuild' },
-          { src: 'assets/exhibitions/automechanika.webp', alt: 'Automechanika Tashkent' },
-          { src: 'assets/exhibitions/stykovka.webp', alt: 'Стыковка Медиа', big: true },
-          { src: 'assets/exhibitions/stroiteli.webp', alt: 'Строители будущего' },
-          { src: 'assets/exhibitions/potolok-party.webp', alt: 'Потолок Party', label: 'Потолок Party' },
-          { src: 'assets/exhibitions/forum-xix.webp', alt: 'Форум потолочников' }
+          { src: 'assets/exhibitions/uzbuild.webp', alt: 'UzBuild', href: 'https://uzbuild.uz/ru' },
+          { src: 'assets/exhibitions/automechanika.webp', alt: 'Automechanika Tashkent', href: 'https://automechanika.uz/' },
+          { src: 'assets/exhibitions/stykovka.webp', alt: 'Стыковка Медиа', big: true, href: 'https://stykovka-media.ru/' },
+          { src: 'assets/exhibitions/stroiteli.webp', alt: 'Строители будущего', href: 'https://ds-fest.ru/' },
+          { src: 'assets/exhibitions/potolok-party.webp', alt: 'Потолок Party', label: 'Потолок Party', href: 'https://potolok-party.ru/' },
+          { src: 'assets/exhibitions/forum-xix.webp', alt: 'Форум потолочников', href: 'https://forum2026.naporpotolki.ru/' }
         ],
         cities: ['Москва', 'Санкт‑Петербург', 'Ярославль', 'Иваново', 'Кострома']
       }
@@ -96,7 +97,7 @@ window.DECK = {
         ['Решение', 'Приложение для планшета с шестью разделами: шумомер до и после, калькулятор панелей, презентации, видео, фото объектов и сертификаты'],
         ['Результат', 'Посетитель сам замеряет шум, считает панели и смотрит готовые объекты прямо у стенда']
       ],
-      photo: { src: '', alt: 'Внешний вид демо‑стенда MultiFrame', caption: 'Внешний вид стенда' },
+      photo: { src: 'assets/stands/stand-multiframe-iso.webp', alt: 'Внешний вид демо‑стенда MultiFrame', caption: 'Внешний вид стенда' },
       tablet: { label: 'с микрофоном и динамиком', screens: [
           { src: 'assets/stands/mf-stand-01-menu.webp', label: 'Меню', alt: 'Главное меню приложения стенда MultiFrame' },
           { src: 'assets/stands/mf-stand-02-noisemeter.webp', label: 'Шумомер', alt: 'Шумомер: сравнение до и после шумоизоляции' },
