@@ -966,3 +966,7 @@ html.fs-ios #rotate .ios-hint{display:block}
 .fg-mail{border-left-color:#129456}
 .fg-l.is-test{stroke:#5b7390}
 .fg-l.is-dash{stroke-dasharray:none}
+
+.fg-agent{left:250px;width:470px}
+.fg-node.is-live::before{background:#007bc7}
+.fg-mail,.fg-chat{border-left-color:#007bc7}

@@ -171,10 +171,9 @@
         <marker id="fg-ad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c27a08"/></marker>
         <marker id="fg-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#007bc7"/></marker>
       </defs>
-      <path class="fg-l" d="M239 182V234" marker-end="url(#fg-a)"/>
-      <path class="fg-l is-live" d="M755 182V484H722" marker-end="url(#fg-ag)"/>
-      <path class="fg-l is-test is-dash" d="M540 126H506V302H476" marker-end="url(#fg-a)"/>
-      <path class="fg-l" d="M249 368V400H485V428" marker-end="url(#fg-a)"/>
+      <path class="fg-l" d="M239 182V208H400V234" marker-end="url(#fg-a)"/>
+      <path class="fg-l" d="M755 182V208H570V234" marker-end="url(#fg-a)"/>
+      <path class="fg-l" d="M485 368V428" marker-end="url(#fg-a)"/>
       <path class="fg-l" d="M485 548V582" marker-end="url(#fg-a)"/>
       <path class="fg-l" d="M485 684V718" marker-end="url(#fg-a)"/>
       <path class="fg-l is-return" d="M720 776H990V36H755V68" marker-end="url(#fg-ar)"/>
