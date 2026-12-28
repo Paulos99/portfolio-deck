@@ -24,6 +24,15 @@ window.DECK = {
       ]
     },
     {
+      type: 'divider', id: 'div-exhibitions', anchor: 'div-exhibitions',
+      stp: true,
+      theme: { bgA: '#1c262e', bgB: '#12191f', bgC: '#0b1014', ink: '#f3f5f7', muted: '#a8b5bf', accent: '#ff5247', band: '#d92b24', chrome: '#f3f5f7', chromeBg: 'rgba(11,16,20,.68)', fontTitle: "'Golos Text'" },
+      num: '01',
+      title: 'Выставки и мерч',
+      toc: 'Выставки и мерч',
+      inside: 'Выставки и конференции, мерч STP.CONF25'
+    },
+    {
       type: 'case', id: 'exhibitions', anchor: 'exhibitions',
       theme: { bgA: '#1c262e', bgB: '#12191f', bgC: '#0b1014', ink: '#f3f5f7', muted: '#a8b5bf', accent: '#ff5247', band: '#d92b24',
                chrome: '#f3f5f7', chromeBg: 'rgba(11,16,20,.68)', fontTitle: "'Golos Text'", fontText: "'Golos Text'", titleWeight: 800, titleSize: 88 },
@@ -83,6 +92,15 @@ window.DECK = {
         { key: 'keychain-hex', src: 'assets/merch/item-keychain-stp-hex.webp', alt: 'Макет шестиугольного брелока StP из прозрачного оргстекла с чёрной печатью', rot: -7 },
         { key: 'keychain-aero', src: 'assets/merch/item-keychain-aerocell.webp', alt: 'Макет брелока aerocell QP «Больше чем шумоизоляция» из прозрачного оргстекла с чёрной печатью', rot: 3 }
       ]
+    },
+    {
+      type: 'divider', id: 'div-stands', anchor: 'div-stands',
+      stp: true,
+      theme: { bgA: '#01644f', bgB: '#032e25', bgC: '#021f19', ink: '#ffffff', muted: '#b7d6cb', accent: '#8be6c6', band: '#8be6c6', chrome: '#d8efe6', chromeBg: 'rgba(2,31,25,.55)', fontTitle: "'Geometria'" },
+      num: '02',
+      title: 'Стенды и приложения',
+      toc: 'Стенды и приложения',
+      inside: 'Демо-стенд MultiFrame, кабина тишины, лабиринт тишины, стенд Car Audio AEROCELL'
     },
     {
       type: 'case', id: 'stand-multiframe', anchor: 'stand-multiframe', stand: true,
@@ -170,6 +188,15 @@ window.DECK = {
           { src: 'assets/stands/aero-03-calculator.webp', label: 'Калькулятор', alt: 'Калькулятор AEROCELL' },
           { src: 'assets/stands/aero-04-catalog.webp', label: 'Каталог', alt: 'Каталог продуктов' }
       ] }
+    },
+    {
+      type: 'divider', id: 'div-sales', anchor: 'div-sales',
+      stp: true,
+      theme: { bgA: '#0f6b55', bgB: '#05382b', bgC: '#03241c', ink: '#ffffff', muted: '#b9d8cb', accent: '#8be6c6', band: '#2fd07f', chrome: '#e3f3ec', chromeBg: 'rgba(3,36,28,.55)', fontTitle: "'Geometria'" },
+      num: '03',
+      title: 'Инструменты продаж',
+      toc: 'Инструменты продаж',
+      inside: 'Калькулятор, проблемомер, кабинет партнёра, лендинг для дизайнеров, ЦИА'
     },
     {
       type: 'case', id: 'calculator', anchor: 'calculator', decor: 'grid',
@@ -265,6 +292,15 @@ window.DECK = {
       }
     },
     {
+      type: 'divider', id: 'div-ai', anchor: 'div-ai',
+      stp: true,
+      theme: { bgA: '#1d1918', bgB: '#121010', bgC: '#0a0909', ink: '#f6f4f0', muted: '#b3aba2', accent: '#ff483b', band: '#d92b24', chrome: '#f6f4f0', chromeBg: 'rgba(10,9,9,.7)', fontTitle: "'Unbounded', 'Golos Text'" },
+      num: '04',
+      title: 'Автоматизация и ИИ',
+      toc: 'Автоматизация и ИИ',
+      inside: 'Чат-бот StP, единый контур в Битрикс24, амбассадор нейросетей'
+    },
+    {
       type: 'case', id: 'chatbot-stp', anchor: 'chatbot-stp',
       theme: { bgA: '#141414', bgB: '#0a0a0a', bgC: '#050505', ink: '#f7f7f7', muted: '#b7b7b7', accent: '#ff2a2a', band: '#e10600',
                chrome: '#f7f7f7', chromeBg: 'rgba(8,8,8,.78)', fontTitle: "'Golos Text'", fontText: "'Golos Text'", titleWeight: 800, titleSize: 80 },
@@ -328,11 +364,31 @@ window.DECK = {
         ['Своя практика', 'Настраиваю ИИ‑агентов, автоматизации и оркестрацию, сам собираю с ними сайты, веб‑приложения и приложения для стендов']
       ],
       ambassador: {
-        from: '10%',
-        to: '90%',
-        caption: 'сотрудников отдела маркетинга используют ИИ в работе',
-        pillars: ['Обучение коллег', 'ИИ‑агенты и автоматизации', 'Оркестрация ИИ‑агентов']
+        tools: [
+          { name: 'ChatGPT', src: 'assets/ai/chatgpt.svg' },
+          { name: 'Grok', src: 'assets/ai/grok.svg' },
+          { name: 'Cursor', src: 'assets/ai/cursor.svg' },
+          { name: 'Figma', src: 'assets/ai/figma.svg' },
+          { name: 'ElevenLabs', src: 'assets/ai/elevenlabs.svg' }
+        ],
+        cloud: [
+          { text: 'агенты', size: 92, weight: 800, accent: true },
+          { text: 'сайты', size: 78, weight: 700 },
+          { text: 'чат-боты', size: 64, weight: 700, accent: true },
+          { text: 'приложения', size: 58, weight: 600 },
+          { text: 'видео', size: 52, weight: 600 },
+          { text: 'фото', size: 44, weight: 500 },
+          { text: 'текст', size: 40, weight: 500 }
+        ]
       }
+    },
+    {
+      type: 'divider', id: 'div-wildberries', anchor: 'div-wildberries',
+      theme: { bgA: '#4e0f54', bgB: '#2b0833', bgC: '#17041c', ink: '#ffffff', muted: '#dbc2e3', accent: '#ff5ce1', band: '#cb11ab', chrome: '#ffffff', chromeBg: 'rgba(23,4,28,.72)', fontTitle: "'Golos Text'" },
+      num: '05',
+      title: 'Wildberries',
+      toc: 'Wildberries',
+      inside: 'Запуск ковриков на Wildberries'
     },
     {
       type: 'case', id: 'wildberries', anchor: 'wildberries',
@@ -369,84 +425,28 @@ window.DECK = {
       }
     },
     {
+      type: 'divider', id: 'div-aktuality', anchor: 'div-aktuality',
+      theme: { bgA: '#36302f', bgB: '#2b2526', bgC: '#221d1e', ink: '#fbfaf8', muted: '#cfc6c2', accent: '#f06151', band: '#f06151', chrome: '#fbfaf8', chromeBg: 'rgba(34,29,30,.6)', fontTitle: "'Onest'" },
+      num: '06',
+      title: 'Актуалити',
+      toc: 'Актуалити',
+      inside: 'Студия интернет-решений'
+    },
+    {
       type: 'case', id: 'aktuality', anchor: 'aktuality',
       theme: { bgA: '#36302f', bgB: '#2b2526', bgC: '#221d1e', ink: '#fbfaf8', muted: '#cfc6c2', accent: '#f06151', band: '#f06151',
                chrome: '#fbfaf8', chromeBg: 'rgba(34,29,30,.6)', screenBg: '#f5f2ef',
                fontTitle: "'Onest'", fontText: "'Onest'", titleWeight: 700 },
-      logo: { src: 'assets/img/logo-aktuality-circle.svg', alt: 'Актуалити', height: 64, text: 'Личный проект' },
+      logo: { src: 'assets/img/logo-aktuality-circle.svg', alt: 'Актуалити', height: 64, text: 'Студия интернет-решений' },
       title: ['Актуалити'],
-      what: 'Сайт студии, которая делает малому бизнесу сайты с кабинетом администратора',
+      what: 'Разработчик и участник студии, которая делает сайты и веб-сервисы для бизнеса',
       rows: [
-        ['Задача', 'Рассказать о студии и дать владельцу бизнеса самому попробовать, как устроен кабинет'],
-        ['Решение', 'На сайте есть демо кабинета, модули на выбор, разборы проектов «Эславия» и StP MultiFrame, порядок работы и цены'],
-        ['Результат', 'Посетитель меняет данные в демо и сразу видит их на сайте, а заявку оставляет через форму']
+        ['Студия', 'Вместе с командой делаем малому бизнесу сайты с кабинетом администратора.'],
+        ['Моя роль', 'Веду разработку: проектирую сайты, собираю вёрстку, кабинет администратора и интеграции, выкладываю проекты в облако.'],
+        ['Проекты', 'Сайт студии aktuality.ru с демо кабинета администратора и каталог «Эславия».']
       ],
-      who: 'Делаем вместе с командой',
       url: 'aktuality.ru',
       device: { laptop: { video: 'assets/video/aktuality.mp4', poster: 'assets/video/aktuality.jpg', label: 'Сайт студии Актуалити' } }
-    },
-    /* Сторонние проекты: один слайд на несколько проектов. Новый проект добавляется объектом в projects. */
-    {
-      type: 'side', id: 'side-projects', anchor: 'side-projects',
-      aliases: ['eslavia', 'smm-sfera'],          // старые адреса отдельных слайдов ведут сюда
-      theme: { bgA: '#f0f2ef', bgB: '#e5e9e5', bgC: '#dde3de', ink: '#0f1d18', muted: '#4f5e58', accent: '#01644f', band: '#0f1d18',
-               chrome: '#0f1d18', chromeBg: 'rgba(240,242,239,.82)' },
-      title: 'Сторонние проекты',
-      projects: [
-        {
-          id: 'eslavia', name: 'Эславия',
-          logo: { src: '../assets/img/logo-eslavia.svg', alt: 'Эславия', height: 40 },
-          desc: 'Сайт-каталог женского трикотажа для оптовых и розничных покупателей',
-          url: 'eslavia.ru',
-          tone: { bg: '#f8efeb', ink: '#3d2f2c', muted: '#6f5b57', line: '#60413d', font: "'Cormorant Garamond'", weight: 600 },
-          frame: 'light',
-          laptop: { video: '../assets/video/eslavia-site.mp4', poster: '../assets/video/eslavia-site.jpg', label: 'Сайт eslavia.ru' },
-          phone:  { video: '../assets/video/eslavia-app.mp4', poster: '../assets/video/eslavia-app.jpg', label: 'Каталог на телефоне' }
-        },
-        {
-          id: 'sfera', name: 'СММ Сфера',
-          logo: { src: '../assets/img/logo-sfera.webp', alt: 'СММ Сфера', height: 76 },
-          desc: 'Сайт агентства, которое ведёт соцсети бизнеса',
-          url: 'smmsfera.ru',
-          tone: { bg: '#8f1d26', ink: '#ffffff', muted: '#f3c9cc', line: '#ffdc7e', font: "'Unbounded'", weight: 700 },
-          laptop: { video: '../assets/video/sfera.mp4', poster: '../assets/video/sfera.jpg', label: 'Сайт smmsfera.ru' }
-        }
-      ]
-    },
-    {
-      type: 'case', id: 'orbita', anchor: 'smm-orbita', decor: 'tape', tapeRows: 1,
-      tape: ['контент в систему', 'аудиторию в клиентов'],   // лента на smmorbita.ru, projects.md стр. 228
-      theme: { bgA: '#1f2a3d', bgB: '#161a21', bgC: '#121212', ink: '#f4f4eb', muted: '#b4b4ad', accent: '#f4d970', band: '#5395e9',
-               chrome: '#f4f4eb', chromeBg: 'rgba(20,20,20,.6)', screenBg: '#141414',
-               fontTitle: "'Unbounded'", fontText: "'Inter'", titleWeight: 800, titleSize: 116, titleTracking: '-0.03em', tape1: '#f4d970', tapeInk1: '#141414' },
-      logo: { src: '../assets/img/logo-orbita.webp', alt: 'СММ Школа', height: 100 },
-      title: ['СММ Орбита'],
-      what: 'Закрытая онлайн-школа агентства: уроки и материалы для учеников',
-      rows: [
-        ['Задача', 'Ученикам нужен один вход ко всем урокам. Преподавателю нужно решать, кто какие уроки видит'],
-        ['Решение', 'Кабинет ученика: презентация, лекция, видео и методичка к уроку. Кабинет преподавателя с ролями'],
-        ['Результат', 'Материалы открываются только по личному входу. Учеников и уроки преподаватель добавляет сам']
-      ],
-      who: 'Для учеников и преподавателей школы',
-      url: 'smmorbita.ru',                                 // projects.md, стр. 206
-      device: { laptop: { video: '../assets/video/orbita.mp4', poster: '../assets/video/orbita.jpg', label: 'Урок в СММ Школе' } }
-    },
-    {
-      type: 'case', id: 'crm', anchor: 'smm-crm',
-      theme: { bgA: '#ffffff', bgB: '#f5f6f5', bgC: '#e6ebe7', ink: '#23332f', muted: '#59635e', accent: '#204f42', band: '#133e35',
-               chrome: '#23332f', chromeBg: 'rgba(255,255,255,.8)', screenBg: '#f5f6f5',
-               fontTitle: "'Onest'", fontText: "'Onest'", titleWeight: 700, titleSize: 124, frame: 'light' },
-      logo: { src: '../assets/img/icon-crm-192.png', alt: '', height: 56, text: 'СММ CRM' },
-      title: ['CRM СММ'],
-      what: 'Рабочая платформа агентства: проекты, контент-план, задачи и команда в одном месте',
-      rows: [
-        ['Задача', 'Публикации для многих клиентов нужно планировать и согласовывать, ничего не упуская'],
-        ['Решение', 'Контент-план по месяцам, неделям и дням, два согласования, задачи, аналитика и роли команды'],
-        ['Результат', 'Правка после проверки сама сбрасывает согласование, и непроверенный текст не уходит в работу']
-      ],
-      who: 'Для владельца, руководителей и SMM-специалистов',
-      url: 'crm-smmsfera.ru',                              // projects.md, стр. 238
-      device: { laptop: { video: '../assets/video/crm.mp4', poster: '../assets/video/crm.jpg', label: 'Контент-план в CRM' } }
     },
     {
       type: 'contacts', id: 'contacts', anchor: 'contacts',
@@ -469,15 +469,15 @@ window.DECK = {
   /* Разделы общего портфолио по структуре резюме. Группа или раздел без слайдов заложены на будущее и в интерфейсе не показываются. */
   sections: [
     { title: 'StP', groups: [
-      { title: 'Выставки и мерч', slides: ['exhibitions', 'stp-conf25'] },
-      { title: 'Демо-стенды и приложения', slides: ['stand-multiframe', 'silence-cabin', 'silence-labyrinth', 'aerocell-stand'] },
-      { title: 'Инструменты продаж MultiFrame', slides: ['calculator', 'problemomer', 'partner', 'design'] },
+      { title: 'Выставки и мерч', slides: ['div-exhibitions', 'exhibitions', 'stp-conf25'] },
+      { title: 'Демо-стенды и приложения', slides: ['div-stands', 'stand-multiframe', 'silence-cabin', 'silence-labyrinth', 'aerocell-stand'] },
+      { title: 'Инструменты продаж MultiFrame', slides: ['div-sales', 'calculator', 'problemomer', 'partner', 'design'] },
       { title: 'Направление ЦИА', slides: ['cia'], tocHeading: 'Другие проекты StP' },
-      { title: 'ИИ и автоматизация', slides: ['chatbot-stp', 'ai-automation', 'ai-ambassador'] }
+      { title: 'ИИ и автоматизация', slides: ['div-ai', 'chatbot-stp', 'ai-automation', 'ai-ambassador'] }
     ] },
     { title: 'СП Комплект', groups: [
-      { title: 'Запуск ковриков на Wildberries', slides: ['wildberries'] }
+      { title: 'Запуск ковриков на Wildberries', slides: ['div-wildberries', 'wildberries'] }
     ] },
-    { title: 'Личные и сторонние проекты', slides: ['aktuality', 'side-projects', 'orbita', 'crm'] }
+    { title: 'Личные и сторонние проекты', slides: ['div-aktuality', 'aktuality'] }
   ]
 };
