@@ -1183,3 +1183,7 @@ a.ex-tile:focus-visible{outline:2px solid rgba(255,255,255,.7);outline-offset:3p
 #s-silence-labyrinth .stand-visual.has-photo{top:128px;bottom:28px;gap:14px}
 #s-silence-labyrinth .stand-photo{width:860px;height:539px}
 #s-silence-labyrinth .stand-visual.has-photo .tablet{width:470px}
+
+/* Слайд чат-бота: телефон целиком ниже верхней навигации */
+#s-chatbot-stp .chatbot-visual.is-brand{top:136px;bottom:32px}
+#s-chatbot-stp .cb-device.is-shot .cb-device-body{width:364px}
