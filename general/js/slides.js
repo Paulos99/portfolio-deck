@@ -1,7 +1,7 @@
 /*
  * Данные презентации. Слайд кейса = объект type: 'case' со своей темой.
  * Движок (js/deck.js) строит все слайды по единой структуре.
- * Факты (facts) берутся только из /workspace/portfolio/projects.md — источник указан в комментарии.
+ * Слотовые поля для живых фото (photo.src, slots.*) заполняются одним путём к файлу.
  */
 window.DECK = {
   title: 'Павел Анцибор. Портфолио',
@@ -14,7 +14,7 @@ window.DECK = {
       name: ['Павел', 'Анцибор'],
       role: 'Маркетолог технологических продуктов',
       about: [
-        'В StP упаковываю инженерные продукты для B2B-клиентов и дилеров: выставки, мерч и цифровые инструменты.'
+        'В StP работаю в B2B-маркетинге: настраиваю ИИ-агентов и оркестрацию, сам делаю веб-приложения, сайты и приложения для демо-стендов, веду выставки и мерч.'
       ],
       hint: 'Листайте стрелками, кликом или свайпом',
       columns: [
@@ -24,14 +24,29 @@ window.DECK = {
       ]
     },
     {
-      type: 'case', id: 'exhibitions', anchor: 'exhibitions', placeholder: true,
-      theme: { bgA: '#f0f2ef', bgB: '#e5e9e5', bgC: '#dde3de', ink: '#0f1d18', muted: '#4f5e58', accent: '#01644f', band: '#0f1d18',
-               chrome: '#0f1d18', chromeBg: 'rgba(240,242,239,.82)', fontTitle: "'Golos Text'", fontText: "'Golos Text'", titleWeight: 800 },
-      logo: { src: 'assets/img/logo-stp-dark.png', alt: 'StP', height: 64, text: 'Standartplast' },
-      title: ['Выставки', 'в России и Узбекистане'],
-      what: 'Подготовка участия в UzBuild, Automechanika Tashkent и отраслевых форумах: концепция и застройка стендов, выставочные интерактивы, работа на стенде и выступления',
-      rows: [],
-      placeholderNote: 'Здесь будут фотографии выставочных стендов'
+      type: 'case', id: 'exhibitions', anchor: 'exhibitions',
+      theme: { bgA: '#1c262e', bgB: '#12191f', bgC: '#0b1014', ink: '#f3f5f7', muted: '#a8b5bf', accent: '#ff5247', band: '#d92b24',
+               chrome: '#f3f5f7', chromeBg: 'rgba(11,16,20,.68)', fontTitle: "'Golos Text'", fontText: "'Golos Text'", titleWeight: 800, titleSize: 88 },
+      logo: { src: 'assets/img/logo-stp.png', alt: 'StP', height: 58, text: 'Standartplast' },
+      title: ['Выставки', 'и конференции'],
+      what: 'Профессиональные выставки в России и Узбекистане и конференции MultiFrame',
+      rows: [
+        ['География', 'Выставки в России и Узбекистане. Конференции MultiFrame: Москва, Санкт-Петербург, Ярославль, Иваново и Кострома'],
+        ['Роль', 'Организация участия, презентации и печатные материалы, работа на стендах'],
+        ['Выступления', 'Выступил с презентацией на конференции MultiFrame в Ярославле']
+      ],
+      photo: { src: '', alt: 'Живое фото с выставок StP', caption: 'Живое фото с выставок и конференций' },
+      exhibitions: {
+        logos: [
+          { src: 'assets/exhibitions/uzbuild.webp', alt: 'UzBuild' },
+          { src: 'assets/exhibitions/automechanika.webp', alt: 'Automechanika Tashkent' },
+          { src: 'assets/exhibitions/stykovka.webp', alt: 'Стыковка Медиа' },
+          { src: 'assets/exhibitions/stroiteli.webp', alt: 'Строители будущего' },
+          { src: 'assets/exhibitions/potolok-party.webp', alt: 'Потолок Party', label: 'Потолок Party' },
+          { src: 'assets/exhibitions/forum-xix.webp', alt: 'Форум потолочников' }
+        ],
+        cities: ['Москва', 'Санкт-Петербург', 'Ярославль', 'Иваново', 'Кострома']
+      }
     },
     {
       type: 'merch', id: 'stp-conf25', anchor: 'merch',
@@ -64,15 +79,16 @@ window.DECK = {
       type: 'case', id: 'stand-multiframe', anchor: 'stand-multiframe', stand: true,
       theme: { bgA: '#ffffff', bgB: '#f4f7f6', bgC: '#e8eeeb', ink: '#111111', muted: '#4f5b62', accent: '#01644f', band: '#01644f',
                chrome: '#111111', chromeBg: 'rgba(255,255,255,.8)', screenBg: '#f4f7f6',
-               fontTitle: "'Manrope'", fontText: "'Manrope'", titleWeight: 800, frame: 'light' },
-      logo: { src: '../assets/img/logo-multiframe-green.png', alt: 'MultiFrame', height: 44 },
+               fontTitle: "'Manrope'", fontText: "'Manrope'", titleWeight: 800, titleSize: 76, frame: 'light' },
+      logo: { src: '../assets/img/logo-multiframe-green.png', alt: 'MultiFrame', height: 42 },
       title: ['Демо-стенд MultiFrame'],
-      what: 'Приложение для планшета на демо-стенде MultiFrame с микрофоном и динамиком',
+      what: 'Стенд с микрофоном и динамиком у партнёров по всей России — показывает эффект звукоизоляции вживую',
       rows: [
-        ['Задача', 'Посетителю стенда нужно самому посмотреть систему MultiFrame: посчитать панели, сравнить шум до и после шумоизоляции, увидеть объекты, видео и документы'],
-        ['Решение', 'На планшете одно меню с шестью разделами: шумомер, калькулятор, презентации, видео, фото на объекте и сертификаты'],
-        ['Результат', 'Посетитель сам изучает систему на стенде: замеряет шум, считает панели и смотрит фото объектов']
+        ['Зачем стенд', 'Показать покупателю в салоне партнёра, как MultiFrame снижает шум, и дать самому изучить систему'],
+        ['Решение', 'Приложение для планшета с шестью разделами: шумомер до и после, калькулятор панелей, презентации, видео, фото объектов и сертификаты'],
+        ['Результат', 'Посетитель сам замеряет шум, считает панели и смотрит готовые объекты прямо у стенда']
       ],
+      photo: { src: '', alt: 'Внешний вид демо-стенда MultiFrame', caption: 'Внешний вид стенда' },
       tablet: { label: 'с микрофоном и динамиком', screens: [
           { src: 'assets/stands/mf-stand-01-menu.webp', label: 'Меню', alt: 'Главное меню приложения стенда MultiFrame' },
           { src: 'assets/stands/mf-stand-02-noisemeter.webp', label: 'Шумомер', alt: 'Шумомер: сравнение до и после шумоизоляции' },
@@ -85,15 +101,16 @@ window.DECK = {
       type: 'case', id: 'silence-cabin', anchor: 'silence-cabin', stand: true,
       theme: { bgA: '#0f6b55', bgB: '#05382b', bgC: '#03241c', ink: '#ffffff', muted: '#b9d8cb', accent: '#2fd07f', band: '#8be6c6',
                chrome: '#e3f3ec', chromeBg: 'rgba(3,36,28,.55)', screenBg: '#f4f7f6',
-               fontTitle: "'Geometria'", fontText: "'Geometria'", titleWeight: 800 },
-      logo: { src: '../assets/img/logo-multiframe.png', alt: 'MultiFrame', height: 44 },
+               fontTitle: "'Geometria'", fontText: "'Geometria'", titleWeight: 800, titleSize: 76 },
+      logo: { src: '../assets/img/logo-multiframe.png', alt: 'MultiFrame', height: 42 },
       title: ['Кабина тишины', 'MultiFrame'],
-      what: 'Приложение для планшета в кабине тишины MultiFrame',
+      what: 'Выставочная кабина тишины под ключ: приложение для планшета, внешний вид и сборка с дизайнером',
       rows: [
-        ['Задача', 'Показ в кабине тишины должен вовлекать посетителя'],
-        ['Решение', 'Видео о MultiFrame останавливается, и на экране появляются интерактивные блоки и мини-игры'],
-        ['Результат', 'Посетитель отмечает знакомые источники шума, слушает разные частоты и собирает капсулу тишины из потолка и стен']
+        ['Зачем стенд', 'Дать посетителю выставки зайти в изолированное пространство и спокойно познакомиться с MultiFrame'],
+        ['Под ключ', 'Разработал приложение для планшета, а внешний вид и сборку кабины сделал вместе с дизайнером'],
+        ['Внутри', 'Видео останавливается на интерактивах и мини-играх: источники шума, частоты и сборка капсулы тишины']
       ],
+      photo: { src: '', alt: 'Внешний вид кабины тишины MultiFrame', caption: 'Внешний вид кабины' },
       tablet: { label: 'MultiFrame', screens: [
           { src: 'assets/stands/mf-cabin-01-start.webp', label: 'Старт', alt: 'Стартовый экран с кнопкой «Запустить»' },
           { src: 'assets/stands/mf-cabin-02-video.webp', label: 'Видео', alt: 'Кадр видео о MultiFrame' },
@@ -106,15 +123,16 @@ window.DECK = {
       type: 'case', id: 'silence-labyrinth', anchor: 'silence-labyrinth', stand: true,
       theme: { bgA: '#01644f', bgB: '#032e25', bgC: '#021f19', ink: '#ffffff', muted: '#b7d6cb', accent: '#8be6c6', band: '#8be6c6',
                chrome: '#d8efe6', chromeBg: 'rgba(2,31,25,.55)', screenBg: '#f4f7f6',
-               fontTitle: "'Geometria'", fontText: "'Geometria'", titleWeight: 800 },
-      logo: { src: '../assets/img/logo-multiframe.png', alt: 'MultiFrame', height: 44 },
+               fontTitle: "'Geometria'", fontText: "'Geometria'", titleWeight: 800, titleSize: 76 },
+      logo: { src: '../assets/img/logo-multiframe.png', alt: 'MultiFrame', height: 42 },
       title: ['Лабиринт тишины', 'MultiFrame'],
-      what: 'Приложение для планшета в «Лабиринте тишины»',
+      what: 'Выставочный лабиринт тишины под ключ: конструктив, схемы, расчёты, закупка материалов и приложение',
       rows: [
-        ['Задача', 'В лабиринте нужно показать, насколько внутри тише, чем снаружи'],
-        ['Решение', 'К планшету по Bluetooth подключены два шумомера: один внутри лабиринта, другой снаружи'],
-        ['Результат', 'На экране два столбца уровня шума, «Снаружи» и «Внутри», и разница между ними']
+        ['Зачем стенд', 'Показать на выставке реальную разницу в уровне шума снаружи и внутри лабиринта'],
+        ['Под ключ', 'Сделал конструктив, схемы, расчёты, закупку материалов и приложение. Оформление и застройку на площадке — с дизайнером и маркетологом'],
+        ['Как работает', 'К планшету по Bluetooth подключены два шумомера: на экране столбцы «Снаружи» и «Внутри» и разница между ними']
       ],
+      photo: { src: '', alt: 'Внешний вид лабиринта тишины MultiFrame', caption: 'Внешний вид лабиринта' },
       tablet: { label: 'MultiFrame', screens: [
           { src: 'assets/stands/labyrinth-01.webp', label: 'Уровни шума', alt: 'Главный экран: столбцы «Снаружи» и «Внутри» и строка снижения, значения примерные из деморежима' }
       ] }
@@ -123,15 +141,16 @@ window.DECK = {
       type: 'case', id: 'aerocell-stand', anchor: 'aerocell-stand', stand: true,
       theme: { bgA: '#1c1c1c', bgB: '#111111', bgC: '#070707', ink: '#ffffff', muted: '#c4c4c4', accent: '#ff3b3b', band: '#ff1a1a',
                chrome: '#f2f2f2', chromeBg: 'rgba(7,7,7,.6)', screenBg: '#0b0b0b',
-               fontTitle: "'Golos Text'", fontText: "'Golos Text'", titleWeight: 800 },
-      logo: { src: 'assets/img/logo-aerocell.webp', alt: 'AEROCELL QP', height: 132 },
+               fontTitle: "'Golos Text'", fontText: "'Golos Text'", titleWeight: 800, titleSize: 76 },
+      logo: { src: 'assets/img/logo-aerocell.webp', alt: 'AEROCELL QP', height: 112 },
       title: ['Стенд Car Audio', 'AEROCELL'],
-      what: 'Приложение для планшета на стенде AEROCELL в точках продаж',
+      what: 'Демо-стенд в точках продаж — даёт вживую сравнить обработанный и необработанный короб',
       rows: [
-        ['Задача', 'В точке продаж покупателю нужно услышать, как звучит короб после обработки шумоизоляцией AEROCELL'],
-        ['Решение', 'На планшете сравниваются обработанный короб и необработанный, трек выбирается из жанров. Ещё есть калькулятор AEROCELL и каталог продуктов'],
-        ['Результат', 'Сравнение включается с планшета, и звук переключается между коробами. Новые заставки для стенда загружаются удалённо через кабинет обновления']
+        ['Зачем стенд', 'В точке продаж покупателю нужно услышать разницу в звучании короба после обработки шумоизоляцией AEROCELL'],
+        ['Решение', 'На планшете переключение между двумя коробами и выбор жанра, а также калькулятор AEROCELL и каталог продуктов'],
+        ['Результат', 'Звук переключается одним нажатием, а новые заставки загружаются на стенды удалённо через кабинет обновления']
       ],
+      photo: { src: '', alt: 'Внешний вид стенда AEROCELL', caption: 'Внешний вид стенда' },
       tablet: { label: 'AEROCELL', screens: [
           { src: 'assets/stands/aero-01-menu.webp', label: 'Меню', alt: 'Главное меню стенда AEROCELL, версия 1.10.5' },
           { src: 'assets/stands/aero-02-comparison.webp', label: 'Сравнение', alt: 'Сравнение короба с обработкой AEROCELL и короба без обработки' },
@@ -146,14 +165,14 @@ window.DECK = {
                fontTitle: "'Manrope'", fontText: "'Manrope'", titleWeight: 800, frame: 'light' },
       logo: { src: '../assets/img/logo-multiframe-green.png', alt: 'MultiFrame', height: 44 },
       title: ['Калькулятор', 'MultiFrame'],
-      what: 'Онлайн-калькулятор: сколько панелей MultiFrame нужно на потолок или стены и как их уложить',
+      what: 'Инструмент продаж и посадочная страница для покупателей, дизайнеров и частных мастеров',
       rows: [
-        ['Задача', 'Посчитать панели вручную для комнаты сложной формы, с окнами и дверями, долго и легко ошибиться'],
-        ['Решение', 'Мастер из пяти шагов: форма комнаты, высота, окна и двери. Схема укладки с подрезками строится сама'],
-        ['Результат', 'Число панелей, смета и схема в PDF за один заход. Расчётом можно поделиться ссылкой']
+        ['Задача', 'Изучил потребности клиентов и продумал сценарии, чтобы без ошибок считать панели и смету для комнат сложной формы'],
+        ['Решение', 'Мастер из пяти шагов с формой комнаты, окнами и дверями — схема укладки с подрезками строится сама'],
+        ['Результат', 'Смета и схема в PDF за один заход, расчётом можно поделиться ссылкой. Встроен в кабинет партнёра']
       ],
-      who: 'Для клиентов и партнёров StP',
-      url: 'stp-multiframe.ru/calc',                                       // projects.md, стр. 15
+      who: 'Для покупателей, дизайнеров и частных мастеров',
+      url: 'stp-multiframe.ru/calc',
       device: { laptop: { video: '../assets/video/calculator.mp4', poster: '../assets/video/calculator.jpg', label: 'Калькулятор MultiFrame' } }
     },
     {
@@ -163,14 +182,14 @@ window.DECK = {
                fontTitle: "'Geometria'", fontText: "'Geometria'", titleWeight: 800 },
       logo: { src: '../assets/img/logo-multiframe.png', alt: 'MultiFrame', height: 44 },
       title: ['Проблемомер', 'MultiFrame'],
-      what: 'Онлайн-тест: насколько тише станет комната после звукоизоляции потолка',
+      what: 'Инструмент консультации и посадочная страница: показывает эффект звукоизоляции до монтажа',
       rows: [
-        ['Задача', 'Выбирая натяжной потолок, о шуме сверху почти не думают. А эффект звукоизоляции до монтажа не увидеть'],
-        ['Решение', 'Семь простых вопросов о комнате. В ответ «на сколько процентов тише» и звук «до» и «после»'],
-        ['Результат', 'Клиент сам слышит разницу и с PDF-отчётом идёт в калькулятор или на консультацию']
+        ['Задача', 'Изучил запросы клиентов и собрал удобный сценарий, чтобы наглядно показать эффект звукоизоляции до покупки'],
+        ['Решение', 'Семь вопросов о комнате — в ответ расчёт снижения шума и сравнение звука «до» и «после»'],
+        ['Результат', 'Клиент слышит разницу и с PDF-отчётом идёт в калькулятор или на консультацию. Встроен в кабинет партнёра']
       ],
-      who: 'Для покупателей натяжных потолков, без регистрации',
-      url: 'stp-multiframe.ru/problemomer',                // projects.md, стр. 98
+      who: 'Для покупателей, дизайнеров и частных мастеров',
+      url: 'stp-multiframe.ru/problemomer',
       device: {
         laptop: { video: '../assets/video/problemomer.mp4', poster: '../assets/video/problemomer.jpg', label: 'Проблемомер на компьютере' },
         phone:  { video: '../assets/video/problemomer-phone.mp4', poster: '../assets/video/problemomer-phone.jpg', label: 'Проблемомер на телефоне' }
@@ -183,14 +202,14 @@ window.DECK = {
                fontTitle: "'Geometria'", fontText: "'Geometria'", titleWeight: 800 },
       logo: { src: '../assets/img/logo-multiframe.png', alt: 'MultiFrame', height: 44 },
       title: ['Кабинет партнёра', 'MultiFrame'],
-      what: 'Рабочий кабинет для компаний, которые продают и монтируют MultiFrame',
+      what: 'Работающая единая платформа для компаний, которые продают и монтируют MultiFrame',
       rows: [
-        ['Задача', 'Владелец, менеджер, замерщик и монтажник работают с одним проектом, а StP видит всю сеть'],
-        ['Решение', 'Свой экран для каждой роли. В проекте комнаты, Проблемомер, калькулятор и календарь замеров'],
-        ['Результат', 'Смета и КП собираются автоматически. Есть обучение с тренажёром и воронка продаж']
+        ['Задача', 'Объединить в одной системе владельца, менеджера, замерщика и монтажника, а StP дать прозрачность по всей сети'],
+        ['Решение', 'Свой экран для каждой роли. В проекты встроены калькулятор MultiFrame, Проблемомер и календарь замеров'],
+        ['Результат', 'Смета и КП собираются автоматически. Внутри работают воронка продаж и обучение с тренажёром']
       ],
-      who: 'Для партнёров StP и их команд',
-      url: 'partner.stp-multiframe.ru/cabinet',                             // projects.md, стр. 14
+      who: 'Для партнёров StP и их команд · закрытая система',
+      url: 'partner.stp-multiframe.ru/cabinet',
       device: { laptop: { video: '../assets/video/partner.mp4', poster: '../assets/video/partner.jpg', label: 'Кабинет партнёра, демо-данные' } }
     },
     {
@@ -211,34 +230,137 @@ window.DECK = {
       device: { laptop: { video: 'assets/video/design.mp4?v=2', poster: 'assets/video/design.jpg?v=2', label: 'Лендинг MultiFrame для дизайнеров' } }
     },
     {
-      type: 'case', id: 'cia', anchor: 'cia', placeholder: true,
-      theme: { bgA: '#16302a', bgB: '#0f1f1b', bgC: '#0a1512', ink: '#f0f2ef', muted: '#a9bab3', accent: '#8be6c6', band: '#f0f2ef',
-               chrome: '#f0f2ef', chromeBg: 'rgba(10,21,18,.6)', fontTitle: "'Golos Text'", fontText: "'Golos Text'", titleWeight: 800 },
-      logo: { src: 'assets/img/logo-stp.png', alt: 'StP', height: 64, text: 'Standartplast' },
-      title: ['Запуск направления', 'CIA'],
-      what: 'Менеджер проекта: вместе с ведущим акустиком компании сформулировал услуги, позиционирование и подготовил прототип презентации и подбора услуг',
-      rows: [],
-      placeholderNote: 'Здесь будут материалы проекта CIA'
+      type: 'case', id: 'cia', anchor: 'cia', decor: 'cia-grid',
+      theme: { bgA: '#0a162b', bgB: '#060c18', bgC: '#030610', ink: '#edf2fa', muted: '#94a5be', accent: '#3b8cff', band: '#3b8cff',
+               chrome: '#edf2fa', chromeBg: 'rgba(3,6,16,.74)', screenBg: '#030610',
+               fontTitle: "'Space Grotesk', 'Inter'", fontText: "'Inter'", titleWeight: 700, titleSize: 74 },
+      logo: { src: 'assets/cia/logo-cia.svg', alt: 'ЦИА', height: 46, text: 'ЦИА · Помещения' },
+      title: ['Центр', 'инновационной', 'акустики'],
+      what: 'Менеджер проекта нового инженерного направления StP: услуги, позиционирование и сайт с подбором формата работы',
+      rows: [
+        ['Задача', 'Сформулировать продуктовую линейку и упаковать инженерное направление по диагностике и проектированию акустики помещений'],
+        ['Решение', 'Вместе с ведущим акустиком компании (автор методики замеров) описал услуги и позиционирование, собрал сайт и Проблемомер подбора услуг'],
+        ['Результат', 'Сайт готов и передан дизайнеру на редизайн перед запуском']
+      ],
+      who: 'Статус: готов, не запущен · на редизайне',
+      browser: {
+        address: 'cia / помещения · прототип сайта',
+        screens: [
+          { src: 'assets/cia/cia-01-hero.webp', label: 'Главная', alt: 'Главный экран сайта ЦИА / Помещения' },
+          { src: 'assets/cia/cia-02-problemometer.webp', label: 'Проблемомер', alt: 'Проблемомер ЦИА для подбора формата работы' },
+          { src: 'assets/cia/cia-03-services.webp', label: 'Услуги', alt: 'Пять форматов работы ЦИА' },
+          { src: 'assets/cia/cia-04-result.webp', label: 'Подбор услуги', alt: 'Результат подбора услуги в Проблемомере ЦИА' }
+        ]
+      }
     },
     {
-      type: 'case', id: 'ai-automation', anchor: 'ai-automation', placeholder: true,
-      theme: { bgA: '#f0f2ef', bgB: '#e5e9e5', bgC: '#dde3de', ink: '#0f1d18', muted: '#4f5e58', accent: '#01644f', band: '#0f1d18',
-               chrome: '#0f1d18', chromeBg: 'rgba(240,242,239,.82)', fontTitle: "'Golos Text'", fontText: "'Golos Text'", titleWeight: 800 },
-      logo: { src: 'assets/img/logo-stp-dark.png', alt: 'StP', height: 64, text: 'Standartplast' },
-      title: ['Автоматизация', 'обращений и ИИ'],
-      what: 'Единый контур приёма обращений в Битрикс24: чат-боты VK и Telegram и AI-агент разбора почты, подготовлено к запуску в начале 2027 года. Официальный «Амбассадор нейросетей» в отделе маркетинга',
-      rows: [],
-      placeholderNote: 'Здесь будут схемы и скриншоты автоматизации'
+      type: 'case', id: 'chatbot-stp', anchor: 'chatbot-stp',
+      theme: { bgA: '#19254d', bgB: '#0f1630', bgC: '#080c1c', ink: '#f2f5ff', muted: '#a3b0d1', accent: '#6b86ff', band: '#4462ff',
+               chrome: '#f2f5ff', chromeBg: 'rgba(8,12,28,.72)', fontTitle: "'Golos Text'", fontText: "'Golos Text'", titleWeight: 800, titleSize: 80 },
+      logo: { src: 'assets/img/logo-stp.png', alt: 'StP', height: 54, text: 'Standartplast' },
+      partnerLogo: { src: 'assets/img/logo-smartbotpro.svg', alt: 'SmartBot Pro', height: 42, text: 'SmartBot Pro' },
+      title: ['Чат-бот StP', 'в VK и Telegram'],
+      what: 'Единый бот на SmartBot Pro: входящие обращения, отзывы, подбор материалов и рассылки',
+      rows: [
+        ['Задача', 'Отвечать на частые вопросы в VK и Telegram, помогать подобрать материалы, собирать отзывы и передавать обращения в CRM'],
+        ['Решение', 'Один сценарий на 283 блока обслуживает обе площадки: 5 разделов меню, калькуляторы авто и дома, Проблемомер MultiFrame, приём заявок с телефоном и фото, рассылки и отзывы в Google Таблицу'],
+        ['Результат', 'Бот работает в обеих сетях, уведомляет чаты отделов и напрямую создаёт сделки в воронке «Горячая линия» Битрикс24']
+      ],
+      chatbot: {
+        screens: [
+          { src: 'assets/chatbot/sbp-main-menu.webp', label: 'Главное меню', alt: 'Главное меню рабочего сценария чат-бота StP в SmartBot Pro' },
+          { src: 'assets/chatbot/sbp-overview.webp', label: 'Вся схема · 283 блока', alt: 'Вся схема основного сценария чат-бота StP в редакторе SmartBot Pro' },
+          { src: 'assets/chatbot/sbp-bitrix.webp', label: 'Связь с Битрикс24', alt: 'Фрагмент сценария: передача обращения в Битрикс24' }
+        ],
+        slots: {
+          vk: { src: '', alt: 'Скриншот чат-бота StP во ВКонтакте', label: 'vk.me/stp_russia' },
+          tg: { src: '', alt: 'Скриншот чат-бота StP в Telegram', label: '@StP_russia_bot' }
+        }
+      }
     },
     {
-      type: 'case', id: 'wildberries', anchor: 'wildberries', placeholder: true,
-      theme: { bgA: '#16302a', bgB: '#0f1f1b', bgC: '#0a1512', ink: '#f0f2ef', muted: '#a9bab3', accent: '#8be6c6', band: '#f0f2ef',
-               chrome: '#f0f2ef', chromeBg: 'rgba(10,21,18,.6)', fontTitle: "'Golos Text'", fontText: "'Golos Text'", titleWeight: 800 },
-      logo: { text: 'СП Комплект', height: 64 },
+      type: 'case', id: 'ai-automation', anchor: 'ai-automation',
+      theme: { bgA: '#f6fbff', bgB: '#eaf2fa', bgC: '#dde8f4', ink: '#0d1b2a', muted: '#4c6075', accent: '#007bc7', band: '#00aeef',
+               chrome: '#0d1b2a', chromeBg: 'rgba(246,251,255,.86)', fontTitle: "'Golos Text'", fontText: "'Golos Text'", titleWeight: 800, titleSize: 80 },
+      logo: { src: 'assets/img/logo-stp-dark.png', alt: 'StP', height: 54 },
+      partnerLogo: { src: 'assets/img/logo-bitrix24.svg', alt: 'Битрикс24', height: 34 },
+      title: ['Единый контур', 'в Битрикс24'],
+      what: 'Автоматический приём и распределение обращений из почты, форм сайтов, ВКонтакте и Telegram',
+      rows: [
+        ['Задача', 'Свести обращения из всех каналов в одну очередь «Горячей линии», чтобы они не терялись и сразу попадали нужному отделу'],
+        ['Решение', 'ИИ-агент в Yandex Cloud разбирает почту и формы, отсеивает спам, определяет тему (19 тем), город и регион и создаёт сделки. Роботов настраивает администратор Битрикс24'],
+        ['Статус', 'Почтовый агент проверен на тестах, чат-боты уже создают сделки напрямую. Полный запуск — начало 2027 года']
+      ],
+      flowchart: {
+        legend: [
+          { kind: 'live', label: 'Работает' },
+          { kind: 'test', label: 'Проверен на тестах' },
+          { kind: 'plan', label: 'Запуск · нач. 2027' }
+        ],
+        sources: [
+          { title: 'Почта и формы сайтов', sub: 'корпоративная почта и веб-формы', status: 'test', badge: 'Тест' },
+          { title: 'ВКонтакте и Telegram', sub: 'чат-боты SmartBot Pro → сделки в CRM', status: 'live', badge: 'Работает' }
+        ],
+        steps: [
+          { title: 'ИИ-агент в Yandex Cloud', sub: 'отсеивает спам · 19 тем · город и регион · вложения · склейка повторов', status: 'test', badge: 'Проверен на тестах' },
+          { title: 'Битрикс24 · воронка «Горячая линия»', sub: 'создаёт сделку и контакт, прикладывает сводку, полный текст и файлы', status: 'plan', badge: 'Боевой запуск · нач. 2027' },
+          { title: 'Роботы → задачи ответственным', sub: 'распределение по таблице 19 тем · настраивает администратор Битрикс24', status: 'plan', badge: 'В работе' },
+          { title: 'Ответ в канал клиента', sub: 'письменный ответ ответственного или автоответ в почту, Telegram или VK', status: 'plan', badge: 'В планах' }
+        ]
+      }
+    },
+    {
+      type: 'case', id: 'ai-ambassador', anchor: 'ai-ambassador',
+      theme: { bgA: '#1d1918', bgB: '#121010', bgC: '#0a0909', ink: '#f6f4f0', muted: '#b3aba2', accent: '#ff483b', band: '#d92b24',
+               chrome: '#f6f4f0', chromeBg: 'rgba(10,9,9,.7)', fontTitle: "'Unbounded', 'Golos Text'", fontText: "'Golos Text'", titleWeight: 800, titleSize: 76 },
+      logo: { src: 'assets/img/logo-stp.png', alt: 'StP', height: 56, text: 'Standartplast' },
+      title: ['Амбассадор', 'нейросетей'],
+      what: 'Внедрение ИИ в отделе маркетинга StP и собственная практика ИИ-агентов и оркестрации',
+      rows: [
+        ['В отделе', 'Следил за новинками ИИ, обучал коллег и показывал практическую пользу на своих рабочих проектах'],
+        ['В компании', 'Участвовал во встречах амбассадоров ИИ внутри StP и обменивался кейсами с другими подразделениями'],
+        ['Своя практика', 'Настраиваю ИИ-агентов, автоматизации и оркестрацию — сам собираю с ними сайты, веб-приложения и приложения для стендов']
+      ],
+      ambassador: {
+        from: '10%',
+        to: '90%',
+        caption: 'сотрудников отдела маркетинга используют ИИ в работе',
+        pillars: ['Обучение коллег', 'ИИ-агенты и автоматизации', 'Оркестрация связок']
+      }
+    },
+    {
+      type: 'case', id: 'wildberries', anchor: 'wildberries',
+      theme: { bgA: '#4e0f54', bgB: '#2b0833', bgC: '#17041c', ink: '#ffffff', muted: '#dbc2e3', accent: '#ff5ce1', band: '#cb11ab',
+               chrome: '#ffffff', chromeBg: 'rgba(23,4,28,.72)', fontTitle: "'Golos Text'", fontText: "'Golos Text'", titleWeight: 800, titleSize: 78 },
+      logo: { src: 'assets/wildberries/wildberries-logo-white.svg', alt: 'Wildberries', height: 42, text: 'ПластикСтарс' },
       title: ['Запуск ковриков', 'на Wildberries'],
-      what: 'За 4 месяца с нуля вывел на Wildberries защитные пластиковые коврики на стол: от юнит-экономики и упаковки до запуска нового цеха. Результат: более 4 000 шт. и 2 700 000 ₽ в месяц.',
-      rows: [],
-      placeholderNote: 'Здесь будут материалы запуска на Wildberries'
+      what: 'За 4 месяца с нуля вывел защитные пластиковые коврики на стол — более 4 000 шт. и 2,7 млн ₽ в месяц',
+      rows: [
+        ['Запуск с нуля', 'Посчитал юнит-экономику, открыл магазин «ПластикСтарс», разработал карточки и инфографику'],
+        ['Операционка', 'Заказывал сырьё, организовывал упаковку и отгрузки на склады маркетплейса'],
+        ['Команда и цех', 'Передал работу нанятым сотрудникам и организовал отдельный цех для маркетплейсов']
+      ],
+      wildberries: {
+        metrics: [
+          { value: '4 000+', label: 'шт. в месяц' },
+          { value: '2,7 млн ₽', label: 'оборот в месяц' },
+          { value: '4 мес.', label: 'с нуля до результата' }
+        ],
+        store: { src: 'assets/wildberries/store-seller.webp', alt: 'Магазин ПластикСтарс на Wildberries', caption: 'Магазин «ПластикСтарс» на Wildberries' },
+        carousel: [
+          { src: 'assets/wildberries/card-01.webp', alt: 'Карточка коврика ПластикСтарс — слайд 1' },
+          { src: 'assets/wildberries/card-02.webp', alt: 'Карточка коврика ПластикСтарс — слайд 2' },
+          { src: 'assets/wildberries/card-03.webp', alt: 'Карточка коврика ПластикСтарс — слайд 3' },
+          { src: 'assets/wildberries/card-04.webp', alt: 'Карточка коврика ПластикСтарс — слайд 4' },
+          { src: 'assets/wildberries/card-05.webp', alt: 'Карточка коврика ПластикСтарс — слайд 5' },
+          { src: 'assets/wildberries/card-06.webp', alt: 'Карточка коврика ПластикСтарс — слайд 6' },
+          { src: 'assets/wildberries/card-07.webp', alt: 'Карточка коврика ПластикСтарс — слайд 7' },
+          { src: 'assets/wildberries/card-08.webp', alt: 'Карточка коврика ПластикСтарс — слайд 8' },
+          { src: 'assets/wildberries/card-09.webp', alt: 'Карточка коврика ПластикСтарс — слайд 9' },
+          { src: 'assets/wildberries/card-10.webp', alt: 'Карточка коврика ПластикСтарс — слайд 10' },
+          { src: 'assets/wildberries/card-11.webp', alt: 'Карточка коврика ПластикСтарс — слайд 11' }
+        ]
+      }
     },
     {
       type: 'case', id: 'aktuality', anchor: 'aktuality',
@@ -352,10 +474,10 @@ window.DECK = {
   sections: [
     { title: 'StP', groups: [
       { title: 'Выставки и мерч', slides: ['exhibitions', 'stp-conf25'] },
-      { title: 'Приложения для демо-стендов', slides: ['stand-multiframe', 'silence-cabin', 'silence-labyrinth', 'aerocell-stand'] },
+      { title: 'Демо-стенды и приложения', slides: ['stand-multiframe', 'silence-cabin', 'silence-labyrinth', 'aerocell-stand'] },
       { title: 'Инструменты продаж MultiFrame', slides: ['calculator', 'problemomer', 'partner', 'design'] },
-      { title: 'Запуск направления CIA', slides: ['cia'], tocHeading: 'Другие проекты StP' },
-      { title: 'Автоматизация обращений и ИИ', slides: ['ai-automation'] }
+      { title: 'Направление ЦИА', slides: ['cia'], tocHeading: 'Другие проекты StP' },
+      { title: 'ИИ и автоматизация', slides: ['chatbot-stp', 'ai-automation', 'ai-ambassador'] }
     ] },
     { title: 'СП Комплект', groups: [
       { title: 'Запуск ковриков на Wildberries', slides: ['wildberries'] }
