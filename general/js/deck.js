@@ -86,14 +86,14 @@
         </div>` };
   }
 
-  /* Выставки и конференции: слот под живое фото + сетка логотипов 3×2. */
+  /* Выставки и конференции: коллаж живых фото + сетка логотипов 3×2. */
   function exhibitionsCase(s) {
     const ex = s.exhibitions;
     const tiles = ex.logos.map(l => `<div class="ex-tile${l.label ? ' has-label' : ''}${l.big ? ' is-big' : ''}"><img src="${l.src}" alt="${esc(l.alt)}" decoding="async">${l.label ? `<span>${esc(l.label)}</span>` : ''}</div>`).join('');
     return { bg: `<div class="glow"></div>`, body: `
         ${renderCopy(s)}
         <div class="ex-visual">
-          <div class="ex-photo el" style="--i:2">${renderPhotoSlot(s.photo, 'slot-wide', 'Живое фото с выставок')}</div>
+          <div class="ex-photo el" style="--i:2">${s.photos ? `<div class="ex-gallery">${s.photos.map(p => `<figure class="ex-shot ${p.cls || ''}"><img src="${p.src}" alt="${esc(p.alt || '')}" decoding="async"${p.pos ? ` style="object-position:${p.pos}"` : ''}></figure>`).join('')}</div>` : renderPhotoSlot(s.photo, 'slot-wide', 'Живое фото с выставок')}</div>
           <div class="ex-logos-head el" style="--i:3">Выставки в России и Узбекистане</div>
           <div class="ex-logos el" style="--i:3">${tiles}</div>
         </div>` };
