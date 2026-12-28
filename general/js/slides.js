@@ -5,7 +5,7 @@
  */
 window.DECK = {
   title: 'Павел Анцибор. Портфолио',
-  glimpses: ['problemomer', 'calculator', 'partner', 'eslavia-site', 'sfera', 'orbita', 'crm'],
+  glimpses: ['calculator', 'problemomer', 'partner', 'design', 'stand-multiframe', 'silence-cabin', 'labyrinth', 'aerocell', 'cia', 'chatbot', 'merch'],
   slides: [
     {
       type: 'cover', id: 'cover', anchor: 'cover',
@@ -18,9 +18,9 @@ window.DECK = {
       ],
       hint: 'Листайте стрелками, кликом или свайпом',
       columns: [
-        ['problemomer', 'eslavia-site', 'crm', 'calculator'],
-        ['partner', 'sfera', 'orbita', 'eslavia-app'],
-        ['calculator', 'crm', 'problemomer', 'sfera']
+        ['calculator', 'silence-cabin', 'chatbot', 'partner'],
+        ['problemomer', 'labyrinth', 'merch', 'design'],
+        ['stand-multiframe', 'aerocell', 'cia', 'calculator']
       ]
     },
     {
@@ -372,43 +372,33 @@ window.DECK = {
       url: 'aktuality.ru',
       device: { laptop: { video: 'assets/video/aktuality.mp4', poster: 'assets/video/aktuality.jpg', label: 'Сайт студии Актуалити' } }
     },
+    /* Сторонние проекты: один слайд на несколько проектов. Новый проект добавляется объектом в projects. */
     {
-      type: 'case', id: 'eslavia', anchor: 'eslavia',
-      theme: { bgA: '#fffcfa', bgB: '#f8efeb', bgC: '#efe3de', ink: '#3d2f2c', muted: '#7a6662', accent: '#60413d', band: '#60413d',
-               chrome: '#3d2f2c', chromeBg: 'rgba(255,252,250,.82)', screenBg: '#faf8f6',
-               fontTitle: "'Cormorant Garamond'", fontText: "'Manrope'", titleWeight: 500, titleSize: 150, titleTracking: '-0.02em', frame: 'light' },
-      logo: { src: '../assets/img/logo-eslavia.svg', alt: 'Эславия', height: 52 },
-      title: ['Эславия'],
-      what: 'Сайт-каталог женского трикотажа для оптовых и розничных покупателей',
-      rows: [
-        ['Задача', 'Покупателю нужно быстро найти модели своего размера и понять цену'],
-        ['Решение', 'Каталог на 98 моделей с фильтрами по категориям и размерам, удобный и с телефона'],
-        ['Результат', 'Розничные цены видны сразу, оптовый прайс по запросу, заказ прямо из карточки модели']
-      ],
-      who: 'Самовывоз: Иваново и Кохма',
-      url: 'eslavia.ru',                                   // projects.md, стр. 137
-      device: {
-        laptop: { video: '../assets/video/eslavia-site.mp4', poster: '../assets/video/eslavia-site.jpg', label: 'Сайт eslavia.ru' },
-        phone:  { video: '../assets/video/eslavia-app.mp4', poster: '../assets/video/eslavia-app.jpg', label: 'Каталог на телефоне' }
-      }
-    },
-    {
-      type: 'case', id: 'sfera', anchor: 'smm-sfera', decor: 'tape',
-      tape: ['контент', 'продакшн', 'трафик', 'спецпроекты', 'стратегия'],   // слова с ленты на smmsfera.ru
-      theme: { bgA: '#c22b36', bgB: '#8a1b23', bgC: '#4a0d12', ink: '#ffffff', muted: '#f3c9cc', accent: '#ffdc7e', band: '#ffdc7e',
-               chrome: '#fff1f1', chromeBg: 'rgba(74,13,18,.55)', screenBg: '#f4efe9',
-               fontTitle: "'Unbounded'", fontText: "'Inter'", titleWeight: 800, titleSize: 116, titleTracking: '-0.03em' },
-      logo: { src: '../assets/img/logo-sfera.webp', alt: 'СММ Сфера', height: 92 },
-      title: ['СММ Сфера'],
-      what: 'Сайт агентства, которое ведёт соцсети бизнеса',
-      rows: [
-        ['Задача', 'По сайту должно быть сразу понятно, что агентство делает, сколько это стоит и как оставить заявку'],
-        ['Решение', 'Яркий сайт в духе «секретных операций»: услуги, цены, кейсы и форма заявки'],
-        ['Результат', 'Сайт работает на своём домене с сентября 2026, заявки приходят агентству на почту']
-      ],
-      who: 'ВКонтакте, Telegram, съёмка, таргет, отчёты',
-      url: 'smmsfera.ru',                                                  // projects.md, стр. 175
-      device: { laptop: { video: '../assets/video/sfera.mp4', poster: '../assets/video/sfera.jpg', label: 'Сайт smmsfera.ru' } }
+      type: 'side', id: 'side-projects', anchor: 'side-projects',
+      aliases: ['eslavia', 'smm-sfera'],          // старые адреса отдельных слайдов ведут сюда
+      theme: { bgA: '#f0f2ef', bgB: '#e5e9e5', bgC: '#dde3de', ink: '#0f1d18', muted: '#4f5e58', accent: '#01644f', band: '#0f1d18',
+               chrome: '#0f1d18', chromeBg: 'rgba(240,242,239,.82)' },
+      title: 'Сторонние проекты',
+      projects: [
+        {
+          id: 'eslavia', name: 'Эславия',
+          logo: { src: '../assets/img/logo-eslavia.svg', alt: 'Эславия', height: 40 },
+          desc: 'Сайт-каталог женского трикотажа для оптовых и розничных покупателей',
+          url: 'eslavia.ru',
+          tone: { bg: '#f8efeb', ink: '#3d2f2c', muted: '#6f5b57', line: '#60413d', font: "'Cormorant Garamond'", weight: 600 },
+          frame: 'light',
+          laptop: { video: '../assets/video/eslavia-site.mp4', poster: '../assets/video/eslavia-site.jpg', label: 'Сайт eslavia.ru' },
+          phone:  { video: '../assets/video/eslavia-app.mp4', poster: '../assets/video/eslavia-app.jpg', label: 'Каталог на телефоне' }
+        },
+        {
+          id: 'sfera', name: 'СММ Сфера',
+          logo: { src: '../assets/img/logo-sfera.webp', alt: 'СММ Сфера', height: 76 },
+          desc: 'Сайт агентства, которое ведёт соцсети бизнеса',
+          url: 'smmsfera.ru',
+          tone: { bg: '#8f1d26', ink: '#ffffff', muted: '#f3c9cc', line: '#ffdc7e', font: "'Unbounded'", weight: 700 },
+          laptop: { video: '../assets/video/sfera.mp4', poster: '../assets/video/sfera.jpg', label: 'Сайт smmsfera.ru' }
+        }
+      ]
     },
     {
       type: 'case', id: 'orbita', anchor: 'smm-orbita', decor: 'tape', tapeRows: 1,
@@ -457,9 +447,9 @@ window.DECK = {
         { label: 'Город', value: 'Иваново' }
       ],
       columns: [
-        ['crm', 'orbita', 'partner', 'eslavia-site'],
-        ['sfera', 'calculator', 'problemomer', 'crm'],
-        ['eslavia-app', 'partner', 'sfera', 'orbita']
+        ['partner', 'aerocell', 'design', 'cia'],
+        ['silence-cabin', 'calculator', 'merch', 'problemomer'],
+        ['chatbot', 'stand-multiframe', 'labyrinth', 'partner']
       ]
     }
   ],
@@ -475,6 +465,6 @@ window.DECK = {
     { title: 'СП Комплект', groups: [
       { title: 'Запуск ковриков на Wildberries', slides: ['wildberries'] }
     ] },
-    { title: 'Личные и сторонние проекты', slides: ['aktuality', 'eslavia', 'sfera', 'orbita', 'crm'] }
+    { title: 'Личные и сторонние проекты', slides: ['aktuality', 'side-projects', 'orbita', 'crm'] }
   ]
 };
