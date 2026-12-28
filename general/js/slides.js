@@ -78,7 +78,6 @@ window.DECK = {
         { key: 'pen', src: 'assets/merch/item-pen.webp', alt: 'Бумажная ручка', rot: 3.5 },
         { key: 'zip-silver', src: 'assets/merch/item-zip-silver.webp', alt: 'Серебристый зип-лок', rot: 4.5 },
         { key: 'zip-black', src: 'assets/merch/item-zip-black.webp', alt: 'Чёрный матовый зип-лок', rot: -6 },
-        { key: 'keychain', src: 'assets/merch/item-keychain.webp', alt: 'Брелок из оргстекла с карабином', rot: -13 },
         // Макеты брелков Павла: прозрачное оргстекло с чёрной печатью, вырезаны по контуру реза.
         { key: 'keychain-hex', src: 'assets/merch/item-keychain-stp-hex.webp', alt: 'Макет шестиугольного брелока StP из прозрачного оргстекла с чёрной печатью', rot: -7 },
         { key: 'keychain-aero', src: 'assets/merch/item-keychain-aerocell.webp', alt: 'Макет брелока aerocell QP «Больше чем шумоизоляция» из прозрачного оргстекла с чёрной печатью', rot: 3 }

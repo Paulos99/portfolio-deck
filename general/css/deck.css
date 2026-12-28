@@ -424,29 +424,22 @@ html.fs-ios #rotate .ios-hint{display:block}
   z-index: 8;
   filter: drop-shadow(0 16px 24px rgba(20, 18, 15, 0.32)) drop-shadow(0 4px 8px rgba(20, 18, 15, 0.18));
 }
-.merch .item-keychain {
-  height: 98px;
-  width: auto;
-  left: 1024px;
-  top: 768px;
-  transform: rotate(var(--rot));
-  z-index: 9;
-  filter: drop-shadow(0 12px 18px rgba(20, 18, 15, 0.30));
-}
 .merch .item-keychain-hex {
-  height: 158px;
+  /* 50 мм высоты при масштабе блокнота A6: 181 px = 148 мм */
+  height: 61px;
   width: auto;
-  left: 812px;
-  top: 898px;
+  left: 944px;
+  top: 884px;
   transform: rotate(var(--rot));
   z-index: 9;
   filter: drop-shadow(0 12px 16px rgba(20, 18, 15, 0.22)) drop-shadow(0 2px 4px rgba(20, 18, 15, 0.14));
 }
 .merch .item-keychain-aero {
-  width: 292px;
+  /* 85 мм ширины при масштабе блокнота A6: 181 px = 148 мм */
+  width: 104px;
   height: auto;
-  left: 952px;
-  top: 930px;
+  left: 1016px;
+  top: 896px;
   transform: rotate(var(--rot));
   z-index: 9;
   filter: drop-shadow(0 12px 16px rgba(20, 18, 15, 0.22)) drop-shadow(0 2px 4px rgba(20, 18, 15, 0.14));
