@@ -708,6 +708,13 @@ html.fs-ios #rotate .ios-hint{display:block}
 .stand-visual.has-photo .tablet-screen{border-radius:22px}
 .stand-photo{width:340px;height:340px;flex:none}
 .stand-photo .photo-slot{width:100%;height:100%;border-radius:26px}
+/* Слайд 4: рендер стенда MultiFrame без фона вместо квадратного слота */
+#s-stand-multiframe .stand-visual.has-photo .tablet{width:640px}
+#s-stand-multiframe .stand-photo{width:372px;height:560px}
+#s-stand-multiframe .stand-photo .photo-slot.is-filled{border:0;background:none;border-radius:0;overflow:visible;padding:6px}
+#s-stand-multiframe .stand-photo .photo-slot.is-filled img{object-fit:contain;object-position:center;
+  filter:drop-shadow(0 26px 30px rgba(10,40,30,.22)) drop-shadow(0 6px 10px rgba(10,40,30,.12))}
+#s-stand-multiframe .stand-photo .photo-slot.is-filled figcaption{display:none}
 
 /* Выставки и конференции (#exhibitions) */
 #s-exhibitions .copy{left:108px;width:660px}
