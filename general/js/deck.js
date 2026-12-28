@@ -81,6 +81,7 @@
           <div class="stand-stage">
             <div class="tablet el" style="--i:2"><div class="tablet-screen">${imgs}</div></div>
             ${hasPhoto ? `<div class="stand-photo el" style="--i:3">${renderPhotoSlot(s.photo, 'slot-square', 'Внешний вид стенда')}</div>` : ''}
+            ${s.meters ? s.meters.map(m => `<img class="lab-meter lab-meter-${m.side} el" style="--i:3" src="${m.src}" alt="${esc(m.alt)}" decoding="async">`).join('') : ''}
           </div>
           ${picks}
         </div>` };

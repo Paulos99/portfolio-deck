@@ -142,6 +142,10 @@ window.DECK = {
         ['Как работает', 'К планшету по Bluetooth подключены два шумомера: на экране столбцы «Снаружи» и «Внутри» и разница между ними']
       ],
       photo: { src: 'assets/stands/stand-silence-labyrinth-crop.webp', alt: 'Лабиринт тишины MultiFrame на выставке', caption: '' },
+      meters: [
+        { side: 'left', src: 'assets/stands/meter-rgk-78.webp', alt: 'Шумомер RGK SM-20 снаружи лабиринта, 78 дБ' },
+        { side: 'right', src: 'assets/stands/meter-rgk-40.webp', alt: 'Шумомер RGK SM-20 внутри лабиринта, 40 дБ' }
+      ],
       tablet: { label: 'MultiFrame', screens: [
           { src: 'assets/stands/labyrinth-01.webp', label: 'Уровни шума', alt: 'Главный экран: столбцы «Снаружи» и «Внутри» и строка снижения, значения примерные из деморежима' }
       ] }

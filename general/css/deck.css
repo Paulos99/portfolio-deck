@@ -1187,3 +1187,11 @@ a.ex-tile:focus-visible{outline:2px solid rgba(255,255,255,.7);outline-offset:3p
 /* Слайд чат-бота: телефон целиком ниже верхней навигации */
 #s-chatbot-stp .chatbot-visual.is-brand{top:136px;bottom:32px}
 #s-chatbot-stp .cb-device.is-shot .cb-device-body{width:364px}
+
+
+/* Слайд 6: два шумомера RGK SM-20 по бокам планшета */
+#s-silence-labyrinth .stand-stage{position:relative}
+#s-silence-labyrinth .lab-meter{position:absolute;height:300px;width:auto;pointer-events:none;
+  filter:drop-shadow(0 18px 22px rgba(0,0,0,.38))}
+#s-silence-labyrinth .lab-meter-left{right:calc(50% + 235px + 42px);top:558px}
+#s-silence-labyrinth .lab-meter-right{left:calc(50% + 235px + 42px);top:558px}
