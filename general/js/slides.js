@@ -141,7 +141,7 @@ window.DECK = {
         ['Под ключ', 'Сделал конструктив, схемы, расчёты, закупку материалов и приложение. Оформление и застройку на площадке делал вместе с дизайнером и маркетологом'],
         ['Как работает', 'К планшету по Bluetooth подключены два шумомера: на экране столбцы «Снаружи» и «Внутри» и разница между ними']
       ],
-      photo: { src: 'assets/stands/stand-silence-labyrinth.webp', alt: 'Лабиринт тишины MultiFrame на выставке', caption: '' },
+      photo: { src: 'assets/stands/stand-silence-labyrinth-crop.webp', alt: 'Лабиринт тишины MultiFrame на выставке', caption: '' },
       tablet: { label: 'MultiFrame', screens: [
           { src: 'assets/stands/labyrinth-01.webp', label: 'Уровни шума', alt: 'Главный экран: столбцы «Снаружи» и «Внутри» и строка снижения, значения примерные из деморежима' }
       ] }

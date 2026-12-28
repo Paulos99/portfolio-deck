@@ -1157,5 +1157,29 @@ a.ex-tile:focus-visible{outline:2px solid rgba(255,255,255,.7);outline-offset:3p
 #s-chatbot-stp .cb-input{flex:none;margin:0 10px 10px;height:32px;border-radius:16px;background:#1c1c1c;display:flex;align-items:center;justify-content:space-between;padding:0 12px;color:#8d8d8d;font-size:12px}
 #s-chatbot-stp .cb-input i{width:16px;height:16px;border-radius:50%;background:#e10600}
 #s-chatbot-stp .row dt,#s-chatbot-stp .story dt{color:#ff3b3b}
-#s-aerocell-stand .stand-visual.has-photo .tablet{margin-left:-78px}
-#s-aerocell-stand .stand-visual.has-photo .tb-pick{margin-left:-78px}
+
+/* Слайд чат-бота: один настоящий экран Telegram в рамке телефона, логотип рядом */
+#s-chatbot-stp .chatbot-visual.is-brand{left:790px;top:72px;width:1040px;bottom:36px;grid-template-columns:400px 440px;justify-content:center;gap:56px;align-items:center}
+#s-chatbot-stp .cb-poster{width:400px;border-radius:22px}
+#s-chatbot-stp .cb-phones{justify-content:center}
+#s-chatbot-stp .cb-device.is-shot{gap:14px}
+#s-chatbot-stp .cb-device.is-shot .cb-device-body{width:392px;aspect-ratio:1320/2868;padding:9px;border-radius:48px}
+#s-chatbot-stp .cb-device.is-shot .cb-screen{border-radius:40px;background:#0e0e0e}
+#s-chatbot-stp .cb-device.is-shot .cb-screen>img{width:100%;height:100%;object-fit:contain;object-position:center;display:block}
+#s-chatbot-stp .cb-device.is-shot .cb-device-cap{row-gap:4px}
+#s-chatbot-stp .cb-vk-link{color:#9a9a9a;font-size:14px;font-weight:500}
+
+/* Слайд 7: крупная визуализация стенда, кнопки по центру планшета */
+#s-aerocell-stand .stand-stage{justify-content:flex-start;align-items:center;padding-right:0;padding-left:18px}
+#s-aerocell-stand .stand-visual.has-photo .tablet{width:600px;margin-left:0}
+#s-aerocell-stand .stand-photo{position:absolute;right:6px;top:8px;width:436px;height:842px}
+#s-aerocell-stand .tb-pick{align-self:flex-start;margin-left:18px;width:600px;justify-content:center}
+
+/* Слайд 6: прямоугольный кадр исходного фото, скругление как у планшета */
+#s-silence-labyrinth .stand-photo{width:980px;height:612px}
+#s-silence-labyrinth .stand-photo .photo-slot.is-filled{border-radius:36px;overflow:hidden;background:none}
+#s-silence-labyrinth .stand-photo .photo-slot.is-filled img{object-fit:cover;object-position:center;border-radius:36px;filter:none}
+#s-silence-labyrinth .stand-visual.has-photo .tablet{width:500px}
+#s-silence-labyrinth .stand-visual.has-photo{top:128px;bottom:28px;gap:14px}
+#s-silence-labyrinth .stand-photo{width:860px;height:539px}
+#s-silence-labyrinth .stand-visual.has-photo .tablet{width:470px}

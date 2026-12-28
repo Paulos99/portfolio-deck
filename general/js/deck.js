@@ -180,8 +180,12 @@
             <img src="assets/chatbot/stp-chatbot-logo.webp" alt="Логотип чат-бота StP: красный робот на чёрном фоне">
           </div>
           <div class="cb-phones el" style="--i:3">
-            ${phoneMock('vk', 'ВКонтакте', sl.vk && sl.vk.label)}
-            ${phoneMock('tg', 'Telegram', sl.tg && sl.tg.label)}
+            <figure class="cb-device is-shot">
+              <div class="cb-device-body">
+                <div class="cb-screen"><img src="assets/chatbot/tg-mobile.webp" alt="Стартовый экран чат-бота StP в Telegram" decoding="async"></div>
+              </div>
+              <figcaption class="cb-device-cap"><span class="cb-badge is-tg">${cbIcon.tg}</span><span>Telegram</span><small>${esc((sl.tg && sl.tg.label) || '@StP_russia_bot')}</small>${sl.vk && sl.vk.label ? `<small class="cb-vk-link">ВКонтакте · ${esc(sl.vk.label)}</small>` : ''}</figcaption>
+            </figure>
           </div>
         </div>` };
   }
