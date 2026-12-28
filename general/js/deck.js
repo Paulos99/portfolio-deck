@@ -81,6 +81,7 @@
           <div class="stand-stage">
             <div class="tablet el" style="--i:2"><div class="tablet-screen">${imgs}</div></div>
             ${hasPhoto ? `<div class="stand-photo el" style="--i:3">${renderPhotoSlot(s.photo, 'slot-square', 'Внешний вид стенда')}</div>` : ''}
+            ${s.meters ? s.meters.map(m => `<img class="lab-meter lab-meter-${m.side} el" style="--i:3" src="${m.src}" alt="${esc(m.alt)}" decoding="async">`).join('') : ''}
           </div>
           ${picks}
         </div>` };
@@ -122,42 +123,70 @@
         </div>` };
   }
 
-  /* Чат-бот StP: схема SmartBot Pro слева, справа два вертикальных телефона (9:19) под скриншоты VK и Telegram. */
-  function phoneSlot(slot, kind, name) {
-    const label = (slot && slot.label) || '';
-    const screen = slot && slot.src
-      ? `<img src="${slot.src}" alt="${esc(slot.alt || name)}" decoding="async">`
-      : `<div class="ph-empty" role="img" aria-label="${esc((slot && slot.alt) || name)}">
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="4"/><circle cx="18" cy="21" r="3.5"/><path d="M9 34l10-9 7 6 5-4 8 7"/></svg>
-          <span class="ph-empty-title">Скриншот<br>скоро появится</span>
-        </div>`;
+  /* Чат-бот StP: визуализация стартовых экранов VK и Telegram в бело-чёрно-красной гамме. */
+  const cbButtons = ['Рассчитать материал', 'Посмотреть каталог', 'Узнать, где купить / установить', 'Изучить полезные материалы', 'Связаться с нами'];
+  const cbTgList = ['Каталоги', 'Расчёт', 'Инструкции', 'Адреса магазинов', 'Акции, новинки', 'Оценка качества', 'Связь с экспертами'];
+  const cbIcon = {
+    vk: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.8 17.5h1.2s.4 0 .6-.3c.2-.2.2-.6.2-.6s0-1.8.8-2.1c.8-.3 1.9 1.7 3 2.5.9.6 1.5.5 1.5.5l3-.1s1.6-.1.8-1.3c-.1-.1-.5-1-2.4-2.7-2-1.8-1.7-1.5.7-4.6 1.5-2 2.1-3.2 1.9-3.7-.2-.5-1.3-.4-1.3-.4h-3.4s-.3 0-.4.2c-.2.2-.3.6-.3.6s-.5 1.4-1.2 2.6c-1.5 2.5-2.1 2.6-2.3 2.5-.6-.4-.4-1.5-.4-2.3 0-2.5.4-3.5-.7-3.8-.4-.1-.6-.2-1.6-.2-1.2 0-2.2 0-2.8.3-.4.2-.7.6-.5.6.2 0 .8.1 1.1.5.4.5.4 1.6.4 1.6s.2 3.1-.5 3.5c-.5.3-1.2-.3-2.6-2.6-.7-1.3-1.3-2.7-1.3-2.7s-.1-.3-.3-.4c-.2-.2-.6-.2-.6-.2H3.2s-.5 0-.6.2c-.2.2 0 .6 0 .6s2.6 6.1 5.6 9.2c2.7 2.8 5.8 2.6 5.8 2.6z"/></svg>',
+    tg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.5 4.3 2.9 11.4c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.5-1.4zM8.7 13.9l9.7-6.1c.5-.3.9-.1.6.2l-8.3 7.5-.3 3.4-1.7-5z"/></svg>'
+  };
+
+  function cbMenu(extra) {
+    return `<div class="cb-keys${extra || ''}">${cbButtons.map(t => `<span>${esc(t)}</span>`).join('')}</div>`;
+  }
+
+  function phoneMock(kind, name, label) {
+    const avatar = '<img class="cb-ava" src="assets/chatbot/stp-chatbot-logo.webp" alt="">';
+    let inner = '';
+    if (kind === 'tg') {
+      inner = `<div class="cb-app is-tg">
+        <div class="cb-top">${avatar}<div><b>Чат-бот StP</b><small>бот</small></div><i class="cb-msgr">${cbIcon.tg}</i></div>
+        <div class="cb-chat">
+          <div class="cb-card">
+            <img class="cb-card-img" src="assets/chatbot/stp-chatbot-logo.webp" alt="Красный робот StP, стартовая карточка чат-бота">
+            <p class="cb-card-title">Чат-бот StP: тишина и комфорт в пару кликов!</p>
+            <ul class="cb-card-list">${cbTgList.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+          </div>
+          ${cbMenu(' is-tg')}
+        </div>
+        <div class="cb-input"><span>Сообщение</span><i></i></div>
+      </div>`;
+    } else {
+      inner = `<div class="cb-app is-vk">
+        <div class="cb-top">${avatar}<div><b>Чат-бот StP</b><small>ВКонтакте</small></div><i class="cb-msgr">${cbIcon.vk}</i></div>
+        <div class="cb-chat">
+          <div class="cb-msg">
+            <p>Привет! Я чат-бот StP, твой персональный консультант по тишине и акустическому комфорту</p>
+          </div>
+          ${cbMenu(' is-vk')}
+        </div>
+        <div class="cb-input"><span>Сообщение</span><i></i></div>
+      </div>`;
+    }
     return `<figure class="cb-device">
       <div class="cb-device-body">
-        <div class="cb-screen"><i class="cb-speaker" aria-hidden="true"></i>${screen}</div>
+        <div class="cb-screen"><i class="cb-speaker" aria-hidden="true"></i>${inner}</div>
       </div>
-      <figcaption class="cb-device-cap"><span class="cb-badge is-${kind}">${kind === 'vk' ? 'VK' : 'TG'}</span><span>${esc(name)}</span>${label ? `<small>${esc(label)}</small>` : ''}</figcaption>
+      <figcaption class="cb-device-cap"><span class="cb-badge is-${kind}">${cbIcon[kind]}</span><span>${esc(name)}</span>${label ? `<small>${esc(label)}</small>` : ''}</figcaption>
     </figure>`;
   }
 
   function chatbotCase(s) {
     const sl = s.chatbot.slots;
-    const scr = s.chatbot.screens || [];
-    const imgs = scr.map((m, i) => `<img class="tb-shot${i === 0 ? ' is-on' : ''}" src="${m.src}" alt="${esc(m.alt || m.label)}" decoding="async"${i ? ' loading="lazy"' : ''}>`).join('');
-    const picks = scr.length > 1 ? `<div class="tb-pick el" style="--i:3" role="tablist" aria-label="Схемы SmartBot Pro">${scr.map((m, i) =>
-      `<button type="button" class="tb-dot${i === 0 ? ' is-on' : ''}" role="tab" aria-selected="${i === 0}" data-i="${i}"><span>${esc(m.label)}</span></button>`).join('')}</div>` : '';
-    return { bg: `<div class="glow"></div>`, body: `
+    const motif = Array.from({ length: 8 }, (_, r) => `<span>${Array.from({ length: 4 }, () => 'ЧАТ-БОТ').join('&nbsp;&nbsp;')}</span>`).join('');
+    return { bg: `<div class="cb-motif" aria-hidden="true">${motif}</div><div class="glow"></div>`, body: `
         ${renderCopy(s)}
-        <div class="chatbot-visual">
-          <div class="cb-scheme-wrap el" style="--i:2">
-            <div class="browser-frame cb-scheme-frame">
-              <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>SmartBot Pro · Основной сценарий (283 блока)</span></div>
-              <div class="cb-scheme-screen">${imgs}</div>
-            </div>
-            ${picks}
+        <div class="chatbot-visual is-brand">
+          <div class="cb-poster el" style="--i:2">
+            <img src="assets/chatbot/stp-chatbot-logo.webp" alt="Логотип чат-бота StP: красный робот на чёрном фоне">
           </div>
           <div class="cb-phones el" style="--i:3">
-            ${phoneSlot(sl.vk, 'vk', 'ВКонтакте')}
-            ${phoneSlot(sl.tg, 'tg', 'Telegram')}
+            <figure class="cb-device is-shot">
+              <div class="cb-device-body">
+                <div class="cb-screen"><img src="assets/chatbot/tg-mobile.webp" alt="Стартовый экран чат-бота StP в Telegram" decoding="async"></div>
+              </div>
+              <figcaption class="cb-device-cap"><span class="cb-badge is-tg">${cbIcon.tg}</span><span>Telegram</span><small>${esc((sl.tg && sl.tg.label) || '@StP_russia_bot')}</small>${sl.vk && sl.vk.label ? `<small class="cb-vk-link">ВКонтакте · ${esc(sl.vk.label)}</small>` : ''}</figcaption>
+            </figure>
           </div>
         </div>` };
   }
