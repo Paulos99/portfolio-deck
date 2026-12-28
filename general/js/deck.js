@@ -291,7 +291,7 @@
   }
 
   function dividerCase(s) {
-    const brand = s.stp ? `<div class="divider-brand el" style="--i:0"><img src="assets/img/logo-stp.png" alt="StP"></div>` : '';
+    const brand = s.stp ? `<div class="divider-brand el" style="--i:0"><img src="assets/img/logo-stp.png" alt="StP"></div>` : s.brand ? `<div class="divider-brand divider-brand-text el" style="--i:0">${esc(s.brand)}</div>` : '';
     return { bg: `<div class="glow"></div>`, body: `
       <div class="divider">
         ${brand}

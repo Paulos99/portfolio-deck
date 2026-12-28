@@ -385,9 +385,10 @@ window.DECK = {
     {
       type: 'divider', id: 'div-wildberries', anchor: 'div-wildberries',
       theme: { bgA: '#4e0f54', bgB: '#2b0833', bgC: '#17041c', ink: '#ffffff', muted: '#dbc2e3', accent: '#ff5ce1', band: '#cb11ab', chrome: '#ffffff', chromeBg: 'rgba(23,4,28,.72)', fontTitle: "'Golos Text'" },
+      brand: 'ООО «СП КОМПЛЕКТ»',
       num: '05',
-      title: 'Wildberries',
-      toc: 'Wildberries',
+      title: 'Производство пластиковых изделий',
+      toc: 'Производство пластиковых изделий',
       inside: 'Запуск ковриков на Wildberries'
     },
     {
@@ -476,7 +477,7 @@ window.DECK = {
       { title: 'ИИ и автоматизация', slides: ['div-ai', 'chatbot-stp', 'ai-automation', 'ai-ambassador'] }
     ] },
     { title: 'СП Комплект', groups: [
-      { title: 'Запуск ковриков на Wildberries', slides: ['div-wildberries', 'wildberries'] }
+      { title: 'Производство пластиковых изделий', slides: ['div-wildberries', 'wildberries'] }
     ] },
     { title: 'Личные и сторонние проекты', slides: ['div-aktuality', 'aktuality'] }
   ]
