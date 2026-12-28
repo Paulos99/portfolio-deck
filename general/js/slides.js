@@ -141,7 +141,7 @@ window.DECK = {
         ['Под ключ', 'Сделал конструктив, схемы, расчёты, закупку материалов и приложение. Оформление и застройку на площадке делал вместе с дизайнером и маркетологом'],
         ['Как работает', 'К планшету по Bluetooth подключены два шумомера: на экране столбцы «Снаружи» и «Внутри» и разница между ними']
       ],
-      photo: { src: '', alt: 'Внешний вид лабиринта тишины MultiFrame', caption: 'Внешний вид лабиринта' },
+      photo: { src: 'assets/stands/stand-silence-labyrinth.webp', alt: 'Лабиринт тишины MultiFrame на выставке', caption: '' },
       tablet: { label: 'MultiFrame', screens: [
           { src: 'assets/stands/labyrinth-01.webp', label: 'Уровни шума', alt: 'Главный экран: столбцы «Снаружи» и «Внутри» и строка снижения, значения примерные из деморежима' }
       ] }
@@ -159,7 +159,7 @@ window.DECK = {
         ['Решение', 'На планшете переключение между двумя коробами и выбор жанра, а также калькулятор AEROCELL и каталог продуктов'],
         ['Результат', 'Звук переключается одним нажатием, а новые заставки загружаются на стенды удалённо через кабинет обновления']
       ],
-      photo: { src: '', alt: 'Внешний вид стенда AEROCELL', caption: 'Внешний вид стенда' },
+      photo: { src: 'assets/stands/stand-aerocell.webp', alt: 'Визуализация стенда AEROCELL', caption: 'Визуализация стенда' },
       tablet: { label: 'AEROCELL', screens: [
           { src: 'assets/stands/aero-01-menu.webp', label: 'Меню', alt: 'Главное меню стенда AEROCELL, версия 1.10.5' },
           { src: 'assets/stands/aero-02-comparison.webp', label: 'Сравнение', alt: 'Сравнение короба с обработкой AEROCELL и короба без обработки' },
@@ -262,10 +262,10 @@ window.DECK = {
     },
     {
       type: 'case', id: 'chatbot-stp', anchor: 'chatbot-stp',
-      theme: { bgA: '#19254d', bgB: '#0f1630', bgC: '#080c1c', ink: '#f2f5ff', muted: '#a3b0d1', accent: '#6b86ff', band: '#4462ff',
-               chrome: '#f2f5ff', chromeBg: 'rgba(8,12,28,.72)', fontTitle: "'Golos Text'", fontText: "'Golos Text'", titleWeight: 800, titleSize: 80 },
+      theme: { bgA: '#141414', bgB: '#0a0a0a', bgC: '#050505', ink: '#f7f7f7', muted: '#b7b7b7', accent: '#ff2a2a', band: '#e10600',
+               chrome: '#f7f7f7', chromeBg: 'rgba(8,8,8,.78)', fontTitle: "'Golos Text'", fontText: "'Golos Text'", titleWeight: 800, titleSize: 80 },
       logo: { src: 'assets/img/logo-stp.png', alt: 'StP', height: 54, text: 'Standartplast' },
-      partnerLogo: { src: 'assets/img/logo-smartbotpro.svg', alt: 'SmartBot Pro', height: 42, text: 'SmartBot Pro' },
+      partnerLogo: { src: 'assets/chatbot/stp-chatbot-logo.webp', alt: 'Чат-бот StP', height: 54 },
       title: ['Чат‑бот StP', 'в VK и Telegram'],
       what: 'Разработал вместе с подрядчиком SmartBot Pro единого бота для обращений, отзывов, подбора материалов и рассылок',
       rows: [

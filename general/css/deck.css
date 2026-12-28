@@ -1089,3 +1089,73 @@ a.ex-tile:focus-visible{outline:2px solid rgba(255,255,255,.7);outline-offset:3p
   .side .sp-devices .phone{width:150px;top:90px}
   .side .sp-col.has-phone .sp-devices .laptop{width:min(760px,calc(100% - 110px))}
 }
+
+/* ЦИА: «Подбор услуги» шире 16:10, cover обрезал края */
+#s-cia .browser-screen .tb-shot{object-fit:contain;object-position:center;background:#f4f6f8}
+
+/* Слайд 6: широкий лабиринт без фона над планшетом */
+#s-silence-labyrinth .stand-visual.has-photo{justify-content:center;gap:18px;top:96px;bottom:48px}
+#s-silence-labyrinth .stand-stage{flex-direction:column;align-items:center;justify-content:center;gap:16px}
+#s-silence-labyrinth .stand-photo{order:-1;width:980px;height:430px}
+#s-silence-labyrinth .stand-visual.has-photo .tablet{width:560px}
+#s-silence-labyrinth .stand-photo .photo-slot.is-filled{border:0;background:none;border-radius:0;overflow:visible;padding:0}
+#s-silence-labyrinth .stand-photo .photo-slot.is-filled img{object-fit:contain;object-position:center;
+  filter:drop-shadow(0 22px 28px rgba(0,0,0,.38)) drop-shadow(0 4px 8px rgba(0,0,0,.22))}
+#s-silence-labyrinth .stand-photo .photo-slot.is-filled figcaption{display:none}
+
+/* Слайд 7: визуализация стенда AEROCELL без фона рядом с планшетом */
+#s-aerocell-stand .stand-visual.has-photo{justify-content:center}
+#s-aerocell-stand .stand-stage{justify-content:flex-start;align-items:center;padding-right:340px}
+#s-aerocell-stand .stand-visual.has-photo .tablet{width:520px}
+#s-aerocell-stand .stand-photo{position:absolute;right:4px;top:90px;width:248px;height:700px}
+#s-aerocell-stand .stand-photo .photo-slot.is-filled{border:0;background:none;border-radius:0;overflow:visible;padding:0}
+#s-aerocell-stand .stand-photo .photo-slot.is-filled img{object-fit:contain;object-position:center;
+  filter:drop-shadow(0 28px 36px rgba(0,0,0,.62)) drop-shadow(0 0 28px rgba(255,26,26,.18))}
+#s-aerocell-stand .stand-photo .photo-slot.is-filled figcaption{display:none}
+
+/* Слайд чат-бота StP: бело-чёрно-красная гамма, мотив «ЧАТ-БОТ», экраны VK и Telegram */
+#s-chatbot-stp{background:#070707;color:#f7f7f7}
+#s-chatbot-stp .glow{background:radial-gradient(ellipse at 78% 42%, rgba(225,6,0,.28), transparent 46%), radial-gradient(ellipse at 12% 88%, rgba(255,255,255,.05), transparent 40%)}
+#s-chatbot-stp .cb-motif{position:absolute;inset:-40px -20px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;opacity:.07;transform:rotate(-8deg) scale(1.12);overflow:hidden}
+#s-chatbot-stp .cb-motif span{display:block;white-space:nowrap;font-family:'Golos Text',sans-serif;font-weight:800;font-style:italic;font-size:78px;letter-spacing:.04em;line-height:1;color:transparent;-webkit-text-stroke:1.5px #fff}
+#s-chatbot-stp .cb-motif span:nth-child(even){color:#fff;-webkit-text-stroke:0;opacity:.55;transform:translateX(-80px)}
+#s-chatbot-stp .brand img[alt="Чат-бот StP"]{border-radius:8px}
+#s-chatbot-stp .chatbot-visual.is-brand{left:760px;top:108px;width:1088px;bottom:48px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;align-items:center}
+#s-chatbot-stp .cb-poster{width:250px;aspect-ratio:1;border-radius:18px;overflow:hidden;box-shadow:0 28px 60px -24px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08)}
+#s-chatbot-stp .cb-poster img{width:100%;height:100%;object-fit:cover;display:block}
+#s-chatbot-stp .cb-phones{display:flex;flex-direction:row;align-items:flex-end;justify-content:center;gap:22px}
+#s-chatbot-stp .cb-device{flex-direction:column;gap:12px;align-items:center}
+#s-chatbot-stp .cb-device-body{width:318px;aspect-ratio:9/19.2;padding:8px;border-radius:42px;background:linear-gradient(160deg,#2a2a2a,#0d0d0d 55%,#1a1a1a);box-shadow:0 30px 50px -22px rgba(0,0,0,.8), inset 0 0 0 1px rgba(255,255,255,.12)}
+#s-chatbot-stp .cb-device-body::before,#s-chatbot-stp .cb-device-body::after{background:#3a3a3a}
+#s-chatbot-stp .cb-device-body::before{box-shadow:0 70px 0 #3a3a3a}
+#s-chatbot-stp .cb-screen{border-radius:34px;background:#0b0b0b}
+#s-chatbot-stp .cb-speaker{background:#050505;width:68px;height:16px;top:10px}
+#s-chatbot-stp .cb-device-cap{color:#f7f7f7;grid-template-columns:auto auto;justify-items:center;width:auto;font-size:18px}
+#s-chatbot-stp .cb-device-cap small{grid-column:1 / -1;text-align:center;color:#bdbdbd}
+#s-chatbot-stp .cb-badge{width:28px;height:28px;padding:0;border-radius:50%;background:#e10600;color:#fff}
+#s-chatbot-stp .cb-badge svg{width:16px;height:16px;display:block}
+#s-chatbot-stp .cb-app{position:absolute;inset:0;display:flex;flex-direction:column;background:#101010;color:#fff;font-family:'Golos Text',sans-serif;padding-top:28px}
+#s-chatbot-stp .cb-top{display:flex;align-items:center;gap:8px;padding:8px 12px 8px;border-bottom:1px solid rgba(255,255,255,.08);flex:none}
+#s-chatbot-stp .cb-ava{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none}
+#s-chatbot-stp .cb-top b{display:block;font-size:13px;font-weight:700;line-height:1.1}
+#s-chatbot-stp .cb-top small{display:block;font-size:11px;color:#b5b5b5;margin-top:1px}
+#s-chatbot-stp .cb-msgr{margin-left:auto;width:22px;height:22px;color:#ff2a2a;display:flex}
+#s-chatbot-stp .cb-msgr svg{width:22px;height:22px}
+#s-chatbot-stp .cb-chat{flex:1 1 auto;min-height:0;padding:10px 10px 8px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+#s-chatbot-stp .cb-card{background:#1a1a1a;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.06)}
+#s-chatbot-stp .cb-card-img{width:100%;aspect-ratio:1.35/1;object-fit:cover;object-position:center 42%;display:block;background:#000}
+#s-chatbot-stp .cb-card-title{margin:0;padding:8px 10px 4px;font-size:13px;font-weight:700;line-height:1.25}
+#s-chatbot-stp .cb-card-list{margin:0;padding:2px 10px 8px 24px;font-size:11.5px;line-height:1.35;color:#f2f2f2}
+#s-chatbot-stp .cb-card-list li{margin:0}
+#s-chatbot-stp .cb-msg{align-self:flex-start;max-width:94%;background:#1c1c1c;border-radius:14px 14px 14px 4px;padding:10px 11px;border-left:3px solid #e10600}
+#s-chatbot-stp .cb-msg p{margin:0;font-size:13.5px;line-height:1.35;font-weight:500}
+#s-chatbot-stp .cb-keys{display:flex;flex-direction:column;gap:5px;margin-top:auto}
+#s-chatbot-stp .cb-keys span{display:block;text-align:center;background:#fff;color:#111;border-radius:9px;padding:6px 6px;font-size:11.5px;font-weight:700;line-height:1.2}
+#s-chatbot-stp .cb-keys.is-tg span{background:#1f1f1f;color:#fff;border:1px solid rgba(255,42,42,.55)}
+#s-chatbot-stp .cb-keys.is-vk span:last-child{background:#e10600;color:#fff}
+#s-chatbot-stp .cb-keys.is-tg span:last-child{background:#e10600;border-color:#e10600;color:#fff}
+#s-chatbot-stp .cb-input{flex:none;margin:0 10px 10px;height:32px;border-radius:16px;background:#1c1c1c;display:flex;align-items:center;justify-content:space-between;padding:0 12px;color:#8d8d8d;font-size:12px}
+#s-chatbot-stp .cb-input i{width:16px;height:16px;border-radius:50%;background:#e10600}
+#s-chatbot-stp .row dt,#s-chatbot-stp .story dt{color:#ff3b3b}
+#s-aerocell-stand .stand-visual.has-photo .tablet{margin-left:-78px}
+#s-aerocell-stand .stand-visual.has-photo .tb-pick{margin-left:-78px}
