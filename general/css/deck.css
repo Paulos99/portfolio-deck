@@ -1195,3 +1195,31 @@ a.ex-tile:focus-visible{outline:2px solid rgba(255,255,255,.7);outline-offset:3p
   filter:drop-shadow(0 18px 22px rgba(0,0,0,.38))}
 #s-silence-labyrinth .lab-meter-left{right:calc(50% + 235px + 42px);top:558px}
 #s-silence-labyrinth .lab-meter-right{left:calc(50% + 235px + 42px);top:558px}
+
+
+/* Кнопка содержания: только значок, как остальные кнопки панели */
+#chrome #toc-btn{width:52px;height:52px;padding:0;gap:0;border-radius:50%}
+
+/* Амбассадор нейросетей: инструменты и облако возможностей */
+#s-ai-ambassador .amb-visual{flex-direction:column;align-items:stretch;justify-content:center;gap:54px;top:148px;bottom:64px}
+#s-ai-ambassador .amb-tools{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;padding:0 8px 36px;border-bottom:1px solid rgba(255,255,255,.12)}
+#s-ai-ambassador .amb-tool{display:flex;flex-direction:column;align-items:center;gap:16px;flex:1;min-width:0}
+#s-ai-ambassador .amb-tool img{width:78px;height:78px;object-fit:contain;display:block}
+#s-ai-ambassador .amb-tool span{font-family:'Golos Text',sans-serif;font-size:24px;font-weight:600;color:#f6f4f0;letter-spacing:-.01em}
+#s-ai-ambassador .amb-cloud{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:6px 34px;padding:8px 12px 0;line-height:.92}
+#s-ai-ambassador .amb-word{font-family:'Unbounded','Golos Text',sans-serif;color:#f6f4f0;letter-spacing:-.04em;white-space:nowrap}
+#s-ai-ambassador .amb-word.is-accent{color:#ff483b}
+#s-ai-ambassador .amb-word:nth-child(2){transform:translateY(10px)}
+#s-ai-ambassador .amb-word:nth-child(3){transform:translateY(-8px)}
+#s-ai-ambassador .amb-word:nth-child(4){transform:translateY(16px)}
+#s-ai-ambassador .amb-word:nth-child(5){transform:translateY(-4px)}
+#s-ai-ambassador .amb-word:nth-child(6){transform:translateY(12px)}
+#s-ai-ambassador .amb-word:nth-child(7){transform:translateY(-10px)}
+
+/* Разделители блоков */
+.divider{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 120px}
+.divider-brand{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.divider-brand img{height:42px;width:auto;display:block}
+.divider-num{font-family:'Unbounded','Golos Text',sans-serif;font-weight:700;font-size:168px;line-height:.8;letter-spacing:-.06em;color:var(--accent)}
+.divider-title{margin-top:28px;font-family:var(--fontTitle,'Golos Text'),sans-serif;font-weight:800;font-size:92px;line-height:.95;letter-spacing:-.04em;color:var(--ink);max-width:1400px}
+.divider-list{margin-top:28px;font-size:32px;line-height:1.3;font-weight:500;color:var(--muted);max-width:1200px}

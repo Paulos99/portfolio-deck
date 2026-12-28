@@ -231,23 +231,16 @@
         </div>` };
   }
 
-  /* Амбассадор нейросетей: крупная типографическая композиция 10 → 90%. */
+  /* Амбассадор нейросетей: инструменты и облако того, что с ними делается. */
   function ambassadorCase(s) {
     const a = s.ambassador;
+    const tools = a.tools.map(t => `<div class="amb-tool"><img src="${t.src}" alt="" decoding="async"><span>${esc(t.name)}</span></div>`).join('');
+    const cloud = a.cloud.map(w => `<span class="amb-word${w.accent ? ' is-accent' : ''}" style="font-size:${w.size}px;font-weight:${w.weight}">${esc(w.text)}</span>`).join('');
     return { bg: `<div class="glow"></div>`, body: `
         ${renderCopy(s)}
         <div class="amb-visual el" style="--i:2">
-          <div class="amb-card">
-            <div class="amb-kicker">Результат в отделе маркетинга StP</div>
-            <div class="amb-nums" aria-label="С 10 до 90 процентов">
-              <span class="amb-from">${esc(a.from)}</span>
-              <svg class="amb-arrow" viewBox="0 0 80 48" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 24h64M50 8l20 16-20 16"/></svg>
-              <span class="amb-to">${esc(a.to)}</span>
-            </div>
-            <div class="amb-bar" aria-hidden="true"><span class="amb-bar-from"></span><span class="amb-bar-to"></span></div>
-            <p class="amb-cap">${esc(a.caption)}</p>
-            <div class="amb-tags">${a.pillars.map(p => `<span>${esc(p)}</span>`).join('')}</div>
-          </div>
+          <div class="amb-tools">${tools}</div>
+          <div class="amb-cloud">${cloud}</div>
         </div>` };
   }
 
@@ -297,7 +290,19 @@
         </div>` };
   }
 
+  function dividerCase(s) {
+    const brand = s.stp ? `<div class="divider-brand el" style="--i:0"><img src="assets/img/logo-stp.png" alt="StP"></div>` : '';
+    return { bg: `<div class="glow"></div>`, body: `
+      <div class="divider">
+        ${brand}
+        <div class="divider-num el" style="--i:1">${esc(s.num)}</div>
+        <h2 class="divider-title el" style="--i:2">${esc(s.title)}</h2>
+        <p class="divider-list el" style="--i:3">${esc(s.inside)}</p>
+      </div>` };
+  }
+
   const builders = {
+    divider: dividerCase,
     merch(s) {
       // Постер мерча: разметка повторяет утверждённый moodboard-v5.html.
       const items = s.items.map(it => `<img class="item item-${it.key}" src="${it.src}" alt="${esc(it.alt)}" tabindex="0" role="button" aria-pressed="false" draggable="false" style="--rot:${it.rot}deg">`).join('');
