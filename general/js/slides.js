@@ -45,12 +45,12 @@ window.DECK = {
       ],
       exhibitions: {
         logos: [
-          { src: 'assets/exhibitions/uzbuild.webp', alt: 'UzBuild' },
-          { src: 'assets/exhibitions/automechanika.webp', alt: 'Automechanika Tashkent' },
-          { src: 'assets/exhibitions/stykovka.webp', alt: 'Стыковка Медиа', big: true },
-          { src: 'assets/exhibitions/stroiteli.webp', alt: 'Строители будущего' },
-          { src: 'assets/exhibitions/potolok-party.webp', alt: 'Потолок Party', label: 'Потолок Party' },
-          { src: 'assets/exhibitions/forum-xix.webp', alt: 'Форум потолочников' }
+          { src: 'assets/exhibitions/uzbuild.webp', alt: 'UzBuild', href: 'https://uzbuild.uz/ru' },
+          { src: 'assets/exhibitions/automechanika.webp', alt: 'Automechanika Tashkent', href: 'https://automechanika.uz/' },
+          { src: 'assets/exhibitions/stykovka.webp', alt: 'Стыковка Медиа', big: true, href: 'https://stykovka-media.ru/' },
+          { src: 'assets/exhibitions/stroiteli.webp', alt: 'Строители будущего', href: 'https://ds-fest.ru/' },
+          { src: 'assets/exhibitions/potolok-party.webp', alt: 'Потолок Party', label: 'Потолок Party', href: 'https://potolok-party.ru/' },
+          { src: 'assets/exhibitions/forum-xix.webp', alt: 'Форум потолочников', href: 'https://forum2026.naporpotolki.ru/' }
         ],
         cities: ['Москва', 'Санкт‑Петербург', 'Ярославль', 'Иваново', 'Кострома']
       }

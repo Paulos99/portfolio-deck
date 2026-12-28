@@ -89,7 +89,13 @@
   /* Выставки и конференции: коллаж живых фото + сетка логотипов 3×2. */
   function exhibitionsCase(s) {
     const ex = s.exhibitions;
-    const tiles = ex.logos.map(l => `<div class="ex-tile${l.label ? ' has-label' : ''}${l.big ? ' is-big' : ''}"><img src="${l.src}" alt="${esc(l.alt)}" decoding="async">${l.label ? `<span>${esc(l.label)}</span>` : ''}</div>`).join('');
+    const tiles = ex.logos.map(l => {
+      const cls = `ex-tile${l.label ? ' has-label' : ''}${l.big ? ' is-big' : ''}`;
+      const inner = `<img src="${l.src}" alt="${esc(l.alt)}" decoding="async">${l.label ? `<span>${esc(l.label)}</span>` : ''}`;
+      return l.href
+        ? `<a class="${cls}" href="${esc(l.href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(l.label || l.alt)}: официальный сайт">${inner}</a>`
+        : `<div class="${cls}">${inner}</div>`;
+    }).join('');
     return { bg: `<div class="glow"></div>`, body: `
         ${renderCopy(s)}
         <div class="ex-visual">
