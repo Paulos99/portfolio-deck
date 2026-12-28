@@ -716,6 +716,17 @@ html.fs-ios #rotate .ios-hint{display:block}
   filter:drop-shadow(0 26px 30px rgba(10,40,30,.22)) drop-shadow(0 6px 10px rgba(10,40,30,.12))}
 #s-stand-multiframe .stand-photo .photo-slot.is-filled figcaption{display:none}
 
+/* Слайд 5: кабина тишины без фона рядом с планшетом */
+#s-silence-cabin .stand-stage{justify-content:flex-start}
+#s-silence-cabin .stand-visual.has-photo .tablet{width:620px}
+#s-silence-cabin .stand-photo{position:absolute;right:14px;top:22px;width:348px;height:800px}
+#s-silence-cabin .stand-photo .photo-slot.is-filled{border:0;background:none;border-radius:0;overflow:visible;padding:2px}
+#s-silence-cabin .stand-photo .photo-slot.is-filled img{object-fit:contain;object-position:center;
+  filter:drop-shadow(0 28px 34px rgba(0,0,0,.5)) drop-shadow(0 6px 12px rgba(0,0,0,.32))}
+#s-silence-cabin .stand-photo .photo-slot.is-filled figcaption{display:none}
+#s-silence-cabin .tb-pick{align-self:flex-start;gap:8px}
+#s-silence-cabin .tb-dot{padding:11px 15px;font-size:18px}
+
 /* Выставки и конференции (#exhibitions) */
 #s-exhibitions .copy{left:108px;width:660px}
 #s-exhibitions .what,#s-exhibitions .story{width:620px}
