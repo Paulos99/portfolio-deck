@@ -119,7 +119,7 @@ window.DECK = {
         ['Под ключ', 'Разработал приложение для планшета, а внешний вид и сборку кабины сделал вместе с дизайнером'],
         ['Внутри', 'Видео останавливается на интерактивах и мини‑играх: источники шума, частоты и сборка капсулы тишины']
       ],
-      photo: { src: '', alt: 'Внешний вид кабины тишины MultiFrame', caption: 'Внешний вид кабины' },
+      photo: { src: 'assets/stands/stand-silence-cabin.webp', alt: 'Внешний вид кабины тишины MultiFrame', caption: 'Внешний вид кабины' },
       tablet: { label: 'MultiFrame', screens: [
           { src: 'assets/stands/mf-cabin-01-start.webp', label: 'Старт', alt: 'Стартовый экран с кнопкой «Запустить»' },
           { src: 'assets/stands/mf-cabin-02-video.webp', label: 'Видео', alt: 'Кадр видео о MultiFrame' },
