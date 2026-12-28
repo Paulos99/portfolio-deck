@@ -161,8 +161,8 @@
     const f = s.flowchart;
     const [mail, chat] = f.sources;
     const [agent, b24, robots, reply] = f.steps;
-    const node = (n, cls, extra) => `<div class="fg-node is-${n.status} ${cls}"><div class="fc-top"><strong>${esc(n.title)}</strong><em class="fc-pill is-${n.status}">${esc(n.badge)}</em></div><p>${esc(n.sub)}</p>${extra || ''}</div>`;
-    const legend = `<div class="fc-legend el" style="--i:2">${f.legend.map(l => `<span class="fc-leg is-${l.kind}"><i></i>${esc(l.label)}</span>`).join('')}</div>`;
+    const node = (n, cls, extra) => `<div class="fg-node is-${n.status} ${cls}"><div class="fc-top"><strong>${esc(n.title)}</strong>${n.badge ? `<em class="fc-pill is-${n.status}">${esc(n.badge)}</em>` : ''}</div><p>${esc(n.sub)}</p>${extra || ''}</div>`;
+    const legend = f.legend ? `<div class="fc-legend el" style="--i:2">${f.legend.map(l => `<span class="fc-leg is-${l.kind}"><i></i>${esc(l.label)}</span>`).join('')}</div>` : '';
     // Координаты в системе 1024×880.
     const links = `<svg class="fg-links" viewBox="0 0 1024 880" aria-hidden="true">
       <defs>
@@ -173,7 +173,7 @@
       </defs>
       <path class="fg-l" d="M239 182V234" marker-end="url(#fg-a)"/>
       <path class="fg-l is-live" d="M755 182V484H722" marker-end="url(#fg-ag)"/>
-      <path class="fg-l is-test is-dash" d="M540 126H506V302H476" marker-end="url(#fg-ad)"/>
+      <path class="fg-l is-test is-dash" d="M540 126H506V302H476" marker-end="url(#fg-a)"/>
       <path class="fg-l" d="M249 368V400H485V428" marker-end="url(#fg-a)"/>
       <path class="fg-l" d="M485 548V582" marker-end="url(#fg-a)"/>
       <path class="fg-l" d="M485 684V718" marker-end="url(#fg-a)"/>
@@ -192,8 +192,6 @@
             ${node(b24, 'fg-b24')}
             ${node(robots, 'fg-robots')}
             ${node(reply, 'fg-reply')}
-            <span class="fg-tag is-live fg-tag-direct">сейчас напрямую</span>
-            <span class="fg-tag is-test fg-tag-test">через агента: в&nbsp;тесте</span>
             <span class="fg-tag is-return fg-tag-return">ответ возвращается в канал клиента</span>
           </div>
         </div>` };

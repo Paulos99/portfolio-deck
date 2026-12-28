@@ -961,3 +961,8 @@ html.fs-ios #rotate .ios-hint{display:block}
 .cb-device-cap small{grid-column:auto;text-align:left;font-size:14px}
 .cb-phones{gap:22px}
 .fg-tag-test{left:640px;top:209px}
+
+/* Контур Битрикс24 показан как работающий: единый цвет узлов и связей */
+.fg-mail{border-left-color:#129456}
+.fg-l.is-test{stroke:#5b7390}
+.fg-l.is-dash{stroke-dasharray:none}
