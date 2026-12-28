@@ -35,7 +35,13 @@ window.DECK = {
         ['Роль', 'Организация участия, монтаж и демонтаж стендов, презентации и печатные материалы, работа на стендах'],
         ['Выступления', 'В Ярославле выступил с презентацией продукта']
       ],
-      photo: { src: '', alt: 'Живое фото с выставок StP', caption: 'Живое фото с выставок и конференций' },
+      // Живые фото с выставок: слева и справа вертикальные кадры во всю высоту, в центре горизонтальный кадр и вертикальный под ним.
+      photos: [
+        { src: 'assets/exhibitions/exhibition-1-ecosystem.webp', alt: 'Команда StP у стенда MultiFrame «Экосистема»', cls: 'is-left' },
+        { src: 'assets/exhibitions/exhibition-2-labyrinth.webp', alt: '«Лабиринт тишины» MultiFrame и команда у брендированного автомобиля', cls: 'is-top' },
+        { src: 'assets/exhibitions/exhibition-4-automechanika.webp', alt: 'Стенд StP «Автомобильная шумоизоляция Стандартпласт» на Automechanika Tashkent', cls: 'is-bottom' },
+        { src: 'assets/exhibitions/exhibition-3-cabin.webp', alt: 'Команда MultiFrame у кабины тишины «Открой дверь в тишину»', cls: 'is-right' }
+      ],
       exhibitions: {
         logos: [
           { src: 'assets/exhibitions/uzbuild.webp', alt: 'UzBuild' },
@@ -72,7 +78,10 @@ window.DECK = {
         { key: 'pen', src: 'assets/merch/item-pen.webp', alt: 'Бумажная ручка', rot: 3.5 },
         { key: 'zip-silver', src: 'assets/merch/item-zip-silver.webp', alt: 'Серебристый зип-лок', rot: 4.5 },
         { key: 'zip-black', src: 'assets/merch/item-zip-black.webp', alt: 'Чёрный матовый зип-лок', rot: -6 },
-        { key: 'keychain', src: 'assets/merch/item-keychain.webp', alt: 'Брелок из оргстекла с карабином', rot: -13 }
+        { key: 'keychain', src: 'assets/merch/item-keychain.webp', alt: 'Брелок из оргстекла с карабином', rot: -13 },
+        // Макеты брелков Павла: прозрачное оргстекло с чёрной печатью, вырезаны по контуру реза.
+        { key: 'keychain-hex', src: 'assets/merch/item-keychain-stp-hex.webp', alt: 'Макет шестиугольного брелока StP из прозрачного оргстекла с чёрной печатью', rot: -7 },
+        { key: 'keychain-aero', src: 'assets/merch/item-keychain-aerocell.webp', alt: 'Макет брелока aerocell QP «Больше чем шумоизоляция» из прозрачного оргстекла с чёрной печатью', rot: 3 }
       ]
     },
     {
