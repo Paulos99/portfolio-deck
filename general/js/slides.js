@@ -35,12 +35,13 @@ window.DECK = {
         ['Роль', 'Организация участия, монтаж и демонтаж стендов, презентации и печатные материалы, работа на стендах'],
         ['Выступления', 'В Ярославле выступил с презентацией продукта']
       ],
-      // Живые фото с выставок: слева и справа вертикальные кадры во всю высоту, в центре горизонтальный кадр и вертикальный под ним.
+      // Живые фото с выставок: слева во всю высоту «Экосистема», справа сверху крупно «Лабиринт тишины»,
+      // под ним компактно кабина тишины и стенд на Automechanika. В ячейках миниатюры, в просмотре полные файлы.
       photos: [
-        { src: 'assets/exhibitions/exhibition-1-ecosystem.webp', alt: 'Команда StP у стенда MultiFrame «Экосистема»', cls: 'is-left' },
-        { src: 'assets/exhibitions/exhibition-2-labyrinth.webp', alt: '«Лабиринт тишины» MultiFrame и команда у брендированного автомобиля', cls: 'is-top' },
-        { src: 'assets/exhibitions/exhibition-4-automechanika.webp', alt: 'Стенд StP «Автомобильная шумоизоляция Стандартпласт» на Automechanika Tashkent', cls: 'is-bottom' },
-        { src: 'assets/exhibitions/exhibition-3-cabin.webp', alt: 'Команда MultiFrame у кабины тишины «Открой дверь в тишину»', cls: 'is-right' }
+        { src: 'assets/exhibitions/exhibition-1-ecosystem-thumb.webp', full: 'assets/exhibitions/exhibition-1-ecosystem.webp', alt: 'Команда StP у стенда MultiFrame «Экосистема»', cls: 'is-left', pos: '50% 62%' },
+        { src: 'assets/exhibitions/exhibition-2-labyrinth-thumb.webp', full: 'assets/exhibitions/exhibition-2-labyrinth.webp', alt: '«Лабиринт тишины» MultiFrame и команда у брендированного автомобиля', cls: 'is-top', pos: '50% 55%' },
+        { src: 'assets/exhibitions/exhibition-3-cabin-thumb.webp', full: 'assets/exhibitions/exhibition-3-cabin.webp', alt: 'Команда MultiFrame у кабины тишины «Открой дверь в тишину»', cls: 'is-cabin', pos: '50% 30%' },
+        { src: 'assets/exhibitions/exhibition-4-automechanika-thumb.webp', full: 'assets/exhibitions/exhibition-4-automechanika.webp', alt: 'Стенд StP «Автомобильная шумоизоляция Стандартпласт» на Automechanika Tashkent', cls: 'is-auto', pos: '50% 32%' }
       ],
       exhibitions: {
         logos: [
