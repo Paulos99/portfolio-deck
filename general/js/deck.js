@@ -37,24 +37,211 @@
       const tiles = c.map(g => `<div class="tile"><img src="../assets/glimpse/${g}.jpg" alt="" decoding="async"></div>`).join('');
       return `<div class="col"><div class="track">${tiles}${tiles}</div></div>`; }).join('')}</div><div class="veil"></div>`;
 
-  /* Слайд приложения для демо-стенда: та же структура кейса, справа планшет с экранами приложения. */
+  function renderBrand(s) {
+    const main = `${s.logo.src ? `<img src="${s.logo.src}" alt="${esc(s.logo.alt || '')}" style="height:${s.logo.height}px">` : ''}${s.logo.text ? `<span>${esc(s.logo.text)}</span>` : ''}`;
+    if (!s.partnerLogo) return main;
+    const p = s.partnerLogo;
+    const partner = `${p.src ? `<img src="${p.src}" alt="${esc(p.alt || '')}" style="height:${p.height}px">` : ''}${p.text ? `<span>${esc(p.text)}</span>` : ''}`;
+    return `${main}<i class="brand-sep" aria-hidden="true"></i>${partner}`;
+  }
+
+  function renderPhotoSlot(slot, extraCls, emptySub) {
+    const label = (slot && (slot.caption || slot.label)) || emptySub || '';
+    if (slot && slot.src) {
+      return `<figure class="photo-slot is-filled ${extraCls || ''}"><img src="${slot.src}" alt="${esc(slot.alt || label)}" decoding="async">${label ? `<figcaption>${esc(label)}</figcaption>` : ''}</figure>`;
+    }
+    return `<div class="photo-slot is-empty ${extraCls || ''}" role="img" aria-label="${esc((slot && slot.alt) || 'Фото скоро появится')}">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="4"/><circle cx="18" cy="21" r="3.5"/><path d="M9 34l10-9 7 6 5-4 8 7"/></svg>
+      <span class="slot-title">Фото скоро появится</span>
+      ${label ? `<span class="slot-sub">${esc(label)}</span>` : ''}
+    </div>`;
+  }
+
+  function renderCopy(s) {
+    return `<div class="copy">
+      <div class="brand el" style="--i:0">${renderBrand(s)}</div>
+      <h2 class="title el" style="--i:1">${s.title.map(t => `<span>${esc(t)}</span>`).join('')}${s.titleSub ? `<span class="title-sub">${esc(s.titleSub)}</span>` : ''}</h2>
+      <p class="what el" style="--i:2">${esc(s.what)}</p>
+      ${s.rows && s.rows.length ? `<dl class="story el" style="--i:3">${s.rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
+      ${s.who ? `<p class="who el" style="--i:4">${esc(s.who)}</p>` : ''}
+      ${s.url ? `<a class="url el" style="--i:4" href="https://${s.url}" target="_blank" rel="noopener">${esc(s.url)}</a>` : ''}
+    </div>`;
+  }
+
+  /* Слайд приложения для демо-стенда: планшет с экранами + квадратный слот под живое фото стенда. */
   function tabletCase(s) {
-    const logo = `<img src="${s.logo.src}" alt="${esc(s.logo.alt)}" style="height:${s.logo.height}px">${s.logo.text ? `<span>${esc(s.logo.text)}</span>` : ''}`;
     const scr = s.tablet.screens;
     const imgs = scr.map((m, i) => `<img class="tb-shot${i === 0 ? ' is-on' : ''}" src="${m.src}" alt="${esc(m.alt || m.label)}" decoding="async"${i ? ' loading="lazy"' : ''}>`).join('');
     const picks = scr.length > 1 ? `<div class="tb-pick el" style="--i:3" role="tablist" aria-label="Экраны приложения">${scr.map((m, i) =>
       `<button type="button" class="tb-dot${i === 0 ? ' is-on' : ''}" role="tab" aria-selected="${i === 0}" data-i="${i}"><span>${esc(m.label)}</span></button>`).join('')}</div>` : '';
+    const hasPhoto = Boolean(s.photo);
     return { bg: `<div class="glow"></div>`, body: `
-        <div class="copy">
-          <div class="brand el" style="--i:0">${logo}</div>
-          <h2 class="title el" style="--i:1">${s.title.map(t => `<span>${esc(t)}</span>`).join('')}</h2>
-          <p class="what el" style="--i:2">${esc(s.what)}</p>
-          <dl class="story el" style="--i:3">${s.rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-          ${s.who ? `<p class="who el" style="--i:4">${esc(s.who)}</p>` : ''}
-        </div>
-        <div class="stand-visual">
-          <div class="tablet el" style="--i:2"><div class="tablet-screen">${imgs}</div></div>
+        ${renderCopy(s)}
+        <div class="stand-visual${hasPhoto ? ' has-photo' : ''}">
+          <div class="stand-stage">
+            <div class="tablet el" style="--i:2"><div class="tablet-screen">${imgs}</div></div>
+            ${hasPhoto ? `<div class="stand-photo el" style="--i:3">${renderPhotoSlot(s.photo, 'slot-square', 'Внешний вид стенда')}</div>` : ''}
+          </div>
           ${picks}
+        </div>` };
+  }
+
+  /* Выставки и конференции: слот под живое фото + сетка логотипов 3×2. */
+  function exhibitionsCase(s) {
+    const ex = s.exhibitions;
+    const tiles = ex.logos.map(l => `<div class="ex-tile${l.label ? ' has-label' : ''}${l.big ? ' is-big' : ''}"><img src="${l.src}" alt="${esc(l.alt)}" decoding="async">${l.label ? `<span>${esc(l.label)}</span>` : ''}</div>`).join('');
+    return { bg: `<div class="glow"></div>`, body: `
+        ${renderCopy(s)}
+        <div class="ex-visual">
+          <div class="ex-photo el" style="--i:2">${renderPhotoSlot(s.photo, 'slot-wide', 'Живое фото с выставок')}</div>
+          <div class="ex-logos-head el" style="--i:3">Выставки в России и Узбекистане</div>
+          <div class="ex-logos el" style="--i:3">${tiles}</div>
+        </div>` };
+  }
+
+  /* Браузерная рамка с переключаемыми экранами (например, ЦИА). */
+  function browserCase(s) {
+    const scr = s.browser.screens;
+    const imgs = scr.map((m, i) => `<img class="tb-shot${i === 0 ? ' is-on' : ''}" src="${m.src}" alt="${esc(m.alt || m.label)}" decoding="async"${i ? ' loading="lazy"' : ''}>`).join('');
+    const picks = scr.length > 1 ? `<div class="tb-pick el" style="--i:3" role="tablist" aria-label="Экраны сайта">${scr.map((m, i) =>
+      `<button type="button" class="tb-dot${i === 0 ? ' is-on' : ''}" role="tab" aria-selected="${i === 0}" data-i="${i}"><span>${esc(m.label)}</span></button>`).join('')}</div>` : '';
+    return { bg: `<div class="glow"></div>`, body: `
+        ${renderCopy(s)}
+        <div class="browser-visual">
+          <div class="browser-frame el" style="--i:2">
+            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>${esc(s.browser.address || '')}</span></div>
+            <div class="browser-screen">${imgs}</div>
+          </div>
+          ${picks}
+        </div>` };
+  }
+
+  /* Чат-бот StP: схема SmartBot Pro слева, справа два вертикальных телефона (9:19) под скриншоты VK и Telegram. */
+  function phoneSlot(slot, kind, name) {
+    const label = (slot && slot.label) || '';
+    const screen = slot && slot.src
+      ? `<img src="${slot.src}" alt="${esc(slot.alt || name)}" decoding="async">`
+      : `<div class="ph-empty" role="img" aria-label="${esc((slot && slot.alt) || name)}">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="4"/><circle cx="18" cy="21" r="3.5"/><path d="M9 34l10-9 7 6 5-4 8 7"/></svg>
+          <span class="ph-empty-title">Скриншот<br>скоро появится</span>
+        </div>`;
+    return `<figure class="cb-device">
+      <div class="cb-device-body">
+        <div class="cb-screen"><i class="cb-speaker" aria-hidden="true"></i>${screen}</div>
+      </div>
+      <figcaption class="cb-device-cap"><span class="cb-badge is-${kind}">${kind === 'vk' ? 'VK' : 'TG'}</span><span>${esc(name)}</span>${label ? `<small>${esc(label)}</small>` : ''}</figcaption>
+    </figure>`;
+  }
+
+  function chatbotCase(s) {
+    const sl = s.chatbot.slots;
+    const scr = s.chatbot.screens || [];
+    const imgs = scr.map((m, i) => `<img class="tb-shot${i === 0 ? ' is-on' : ''}" src="${m.src}" alt="${esc(m.alt || m.label)}" decoding="async"${i ? ' loading="lazy"' : ''}>`).join('');
+    const picks = scr.length > 1 ? `<div class="tb-pick el" style="--i:3" role="tablist" aria-label="Схемы SmartBot Pro">${scr.map((m, i) =>
+      `<button type="button" class="tb-dot${i === 0 ? ' is-on' : ''}" role="tab" aria-selected="${i === 0}" data-i="${i}"><span>${esc(m.label)}</span></button>`).join('')}</div>` : '';
+    return { bg: `<div class="glow"></div>`, body: `
+        ${renderCopy(s)}
+        <div class="chatbot-visual">
+          <div class="cb-scheme-wrap el" style="--i:2">
+            <div class="browser-frame cb-scheme-frame">
+              <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>SmartBot Pro · Основной сценарий (283 блока)</span></div>
+              <div class="cb-scheme-screen">${imgs}</div>
+            </div>
+            ${picks}
+          </div>
+          <div class="cb-phones el" style="--i:3">
+            ${phoneSlot(sl.vk, 'vk', 'ВКонтакте')}
+            ${phoneSlot(sl.tg, 'tg', 'Telegram')}
+          </div>
+        </div>` };
+  }
+
+  /* Блок-схема единого контура Битрикс24: узлы и связи со стрелками, обратный путь ответа в каналы клиента. */
+  function flowchartCase(s) {
+    const f = s.flowchart;
+    const [mail, chat] = f.sources;
+    const [agent, b24, robots, reply] = f.steps;
+    const node = (n, cls, extra) => `<div class="fg-node is-${n.status} ${cls}"><div class="fc-top"><strong>${esc(n.title)}</strong>${n.badge ? `<em class="fc-pill is-${n.status}">${esc(n.badge)}</em>` : ''}</div><p>${esc(n.sub)}</p>${extra || ''}</div>`;
+    const legend = f.legend ? `<div class="fc-legend el" style="--i:2">${f.legend.map(l => `<span class="fc-leg is-${l.kind}"><i></i>${esc(l.label)}</span>`).join('')}</div>` : '';
+    // Координаты в системе 1024×880.
+    const links = `<svg class="fg-links" viewBox="0 0 1024 880" aria-hidden="true">
+      <defs>
+        <marker id="fg-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b7390"/></marker>
+        <marker id="fg-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#129456"/></marker>
+        <marker id="fg-ad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c27a08"/></marker>
+        <marker id="fg-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#007bc7"/></marker>
+      </defs>
+      <path class="fg-l" d="M239 182V208H400V234" marker-end="url(#fg-a)"/>
+      <path class="fg-l" d="M755 182V208H570V234" marker-end="url(#fg-a)"/>
+      <path class="fg-l" d="M485 368V428" marker-end="url(#fg-a)"/>
+      <path class="fg-l" d="M485 548V582" marker-end="url(#fg-a)"/>
+      <path class="fg-l" d="M485 684V718" marker-end="url(#fg-a)"/>
+      <path class="fg-l is-return" d="M720 776H990V36H755V68" marker-end="url(#fg-ar)"/>
+      <path class="fg-l is-return" d="M990 36H239V68" marker-end="url(#fg-ar)"/>
+    </svg>`;
+    return { bg: `<div class="glow"></div>`, body: `
+        ${renderCopy(s)}
+        <div class="fg-visual el" style="--i:2">
+          ${legend}
+          <div class="fg-canvas">
+            ${links}
+            ${node(mail, 'fg-mail')}
+            ${node(chat, 'fg-chat')}
+            ${node(agent, 'fg-agent')}
+            ${node(b24, 'fg-b24')}
+            ${node(robots, 'fg-robots')}
+            ${node(reply, 'fg-reply')}
+            <span class="fg-tag is-return fg-tag-return">ответ возвращается в канал клиента</span>
+          </div>
+        </div>` };
+  }
+
+  /* Амбассадор нейросетей: крупная типографическая композиция 10 → 90%. */
+  function ambassadorCase(s) {
+    const a = s.ambassador;
+    return { bg: `<div class="glow"></div>`, body: `
+        ${renderCopy(s)}
+        <div class="amb-visual el" style="--i:2">
+          <div class="amb-card">
+            <div class="amb-kicker">Результат в отделе маркетинга StP</div>
+            <div class="amb-nums" aria-label="С 10 до 90 процентов">
+              <span class="amb-from">${esc(a.from)}</span>
+              <svg class="amb-arrow" viewBox="0 0 80 48" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 24h64M50 8l20 16-20 16"/></svg>
+              <span class="amb-to">${esc(a.to)}</span>
+            </div>
+            <div class="amb-bar" aria-hidden="true"><span class="amb-bar-from"></span><span class="amb-bar-to"></span></div>
+            <p class="amb-cap">${esc(a.caption)}</p>
+            <div class="amb-tags">${a.pillars.map(p => `<span>${esc(p)}</span>`).join('')}</div>
+          </div>
+        </div>` };
+  }
+
+  /* Wildberries: интерактивная карусель 11 карточек + витрина магазина + метрики. */
+  function wildberriesCase(s) {
+    const wb = s.wildberries;
+    const slides = wb.carousel.map((c, i) => `<img class="wb-shot${i === 0 ? ' is-on' : ''}" src="${c.src}" alt="${esc(c.alt)}" decoding="async"${i ? ' loading="lazy"' : ''}>`).join('');
+    const dots = wb.carousel.map((_, i) => `<button type="button" class="wb-dot${i === 0 ? ' is-on' : ''}" aria-label="Карточка ${i + 1} из ${wb.carousel.length}" aria-selected="${i === 0}" data-i="${i}"></button>`).join('');
+    const metrics = wb.metrics.map(m => `<div class="wb-kpi"><strong>${esc(m.value)}</strong><span>${esc(m.label)}</span></div>`).join('');
+    return { bg: `<div class="glow"></div>`, body: `
+        ${renderCopy(s)}
+        <div class="wb-visual">
+          <div class="wb-carousel el" style="--i:2">
+            <div class="wb-card-frame">
+              <div class="wb-card-stage">${slides}</div>
+              <button type="button" class="wb-nav wb-prev" aria-label="Предыдущая карточка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button type="button" class="wb-nav wb-next" aria-label="Следующая карточка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+              <span class="wb-count">01 / ${pad(wb.carousel.length)}</span>
+            </div>
+            <div class="wb-dots" role="tablist" aria-label="Слайды карусели карточки">${dots}</div>
+          </div>
+          <div class="wb-side el" style="--i:3">
+            <div class="wb-kpis">${metrics}</div>
+            <figure class="wb-store">
+              <div class="wb-store-bar" aria-hidden="true"><i></i><i></i><i></i><span>wildberries.ru · ПластикСтарс</span></div>
+              <img src="${wb.store.src}" alt="${esc(wb.store.alt)}" decoding="async">
+              <figcaption>${esc(wb.store.caption)}</figcaption>
+            </figure>
+          </div>
         </div>` };
   }
 
@@ -63,7 +250,7 @@
     return { bg: `<div class="glow"></div>`, body: `
         <div class="copy">
           <div class="brand el" style="--i:0">${logo}</div>
-          <h2 class="title el" style="--i:1">${s.title.map(t => `<span>${esc(t)}</span>`).join('')}</h2>
+          <h2 class="title el" style="--i:1">${s.title.map(t => `<span>${esc(t)}</span>`).join('')}${s.titleSub ? `<span class="title-sub">${esc(s.titleSub)}</span>` : ''}</h2>
           <p class="what el" style="--i:2">${esc(s.what)}</p>
         </div>
         <div class="ph-visual el" style="--i:2" role="img" aria-label="Место для материалов кейса">
@@ -136,6 +323,12 @@
     case(s) {
       const d = s.device || {};
       if (s.tablet) return tabletCase(s);
+      if (s.exhibitions) return exhibitionsCase(s);
+      if (s.browser) return browserCase(s);
+      if (s.chatbot) return chatbotCase(s);
+      if (s.flowchart) return flowchartCase(s);
+      if (s.ambassador) return ambassadorCase(s);
+      if (s.wildberries) return wildberriesCase(s);
       const logo = `${s.logo.src ? `<img src="${s.logo.src}" alt="${esc(s.logo.alt)}" style="height:${s.logo.height}px">` : ''}${s.logo.text ? `<span>${esc(s.logo.text)}</span>` : ''}`;
       if (s.placeholder) return placeholderCase(s, logo);
       const tape = s.decor === 'tape' ? (() => {
@@ -144,7 +337,7 @@
       return { bg: `<div class="glow"></div>${tape}`, body: `
         <div class="copy">
           <div class="brand el" style="--i:0">${logo}</div>
-          <h2 class="title el" style="--i:1">${s.title.map(t => `<span>${esc(t)}</span>`).join('')}</h2>
+          <h2 class="title el" style="--i:1">${s.title.map(t => `<span>${esc(t)}</span>`).join('')}${s.titleSub ? `<span class="title-sub">${esc(s.titleSub)}</span>` : ''}</h2>
           <p class="what el" style="--i:2">${esc(s.what)}</p>
           <dl class="story el" style="--i:3">${s.rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
           ${s.who ? `<p class="who el" style="--i:4">${esc(s.who)}</p>` : ''}
@@ -453,7 +646,7 @@
   /* ----- экраны планшета на слайдах стендов ----- */
   (() => {
     const DELAY = 4200;
-    const tabs = S.filter(sl => sl.data.tablet).map(sl => {
+    const tabs = S.filter(sl => sl.data.tablet || sl.data.browser || sl.data.chatbot).map(sl => {
       const shots = [...sl.node.querySelectorAll('.tb-shot')];
       const dots = [...sl.node.querySelectorAll('.tb-dot')];
       return { sl, shots, dots, i: 0, timer: 0 };
@@ -478,6 +671,43 @@
       }));
     });
     const sync = () => tabs.forEach(t => { if (S[cur] === t.sl) plan(t); else stop(t); });
+    document.addEventListener('deck:settled', sync);
+    document.addEventListener('visibilitychange', sync);
+    RM.addEventListener?.('change', sync);
+    sync();
+  })();
+
+
+  /* ----- автопереключение карусели Wildberries ----- */
+  (() => {
+    const DELAY = 3200;
+    const cars = S.filter(sl => sl.data.wildberries).map(sl => {
+      const shots = [...sl.node.querySelectorAll('.wb-shot')];
+      const dots = [...sl.node.querySelectorAll('.wb-dot')];
+      const count = sl.node.querySelector('.wb-count');
+      const prevBtn = sl.node.querySelector('.wb-prev');
+      const nextBtn = sl.node.querySelector('.wb-next');
+      return { sl, shots, dots, count, prevBtn, nextBtn, i: 0, timer: 0 };
+    });
+    if (!cars.length) return;
+    const show = (c, n) => {
+      c.i = (n + c.shots.length) % c.shots.length;
+      c.shots.forEach((im, k) => im.classList.toggle('is-on', k === c.i));
+      c.dots.forEach((b, k) => { b.classList.toggle('is-on', k === c.i); b.setAttribute('aria-selected', String(k === c.i)); });
+      if (c.count) c.count.textContent = `${pad(c.i + 1)} / ${pad(c.shots.length)}`;
+    };
+    const stop = c => { clearTimeout(c.timer); c.timer = 0; };
+    const plan = c => {
+      stop(c);
+      if (RM.matches || c.shots.length < 2 || document.hidden || S[cur] !== c.sl) return;
+      c.timer = setTimeout(() => { show(c, c.i + 1); plan(c); }, DELAY);
+    };
+    cars.forEach(c => {
+      c.dots.forEach(b => b.addEventListener('click', e => { e.stopPropagation(); show(c, parseInt(b.dataset.i, 10)); plan(c); }));
+      c.prevBtn?.addEventListener('click', e => { e.stopPropagation(); show(c, c.i - 1); plan(c); });
+      c.nextBtn?.addEventListener('click', e => { e.stopPropagation(); show(c, c.i + 1); plan(c); });
+    });
+    const sync = () => cars.forEach(c => { if (S[cur] === c.sl) plan(c); else stop(c); });
     document.addEventListener('deck:settled', sync);
     document.addEventListener('visibilitychange', sync);
     RM.addEventListener?.('change', sync);
