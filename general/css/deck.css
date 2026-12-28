@@ -970,3 +970,36 @@ html.fs-ios #rotate .ios-hint{display:block}
 .fg-agent{left:250px;width:470px}
 .fg-node.is-live::before{background:#007bc7}
 .fg-mail,.fg-chat{border-left-color:#007bc7}
+
+/* ================= Сторонние проекты: колонка на каждый проект из projects ================= */
+.side>.bg{background:var(--bgA)}
+.side .sp-top{position:absolute;left:0;right:0;top:0;height:150px;display:flex;align-items:flex-end;padding:0 0 26px 120px}
+.side .sp-title{font-family:'Golos Text',sans-serif;font-weight:800;font-size:64px;line-height:1;letter-spacing:-.035em;color:var(--ink)}
+.side .sp-grid{position:absolute;left:0;right:0;top:150px;bottom:0;display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr))}
+.side .sp-col{position:relative;overflow:hidden;container-type:inline-size;background:radial-gradient(120% 110% at 70% 100%,color-mix(in srgb,var(--pbg) 82%,#000) 0%,var(--pbg) 70%);color:var(--pink)}
+.side .sp-col+.sp-col{box-shadow:-1px 0 0 color-mix(in srgb,var(--ink) 14%,transparent)}
+.side .sp-head{position:absolute;left:64px;right:56px;top:44px;display:grid;grid-template-columns:auto 1fr;column-gap:26px;align-items:center}
+.side .sp-brand{grid-row:1;display:flex;align-items:center;height:80px}
+.side .sp-brand img{display:block;width:auto}
+.side .sp-name{grid-row:1;font-family:var(--pfont,'Golos Text');font-weight:var(--pweight,700);font-size:60px;line-height:1;letter-spacing:-.02em}
+.side .sp-desc{grid-column:1/-1;margin-top:22px;max-width:760px;font-size:29px;line-height:1.24;font-weight:600;text-wrap:balance}
+.side .sp-url{position:absolute;right:0;top:22px;font-size:24px;font-weight:500;color:var(--pmuted);text-decoration:none;
+  border-bottom:2px solid color-mix(in srgb,var(--pline) 70%,transparent);padding-bottom:3px}
+.side .sp-url:hover{color:var(--pink);border-color:var(--pline)}
+.side .sp-devices{position:absolute;left:64px;right:40px;top:262px;bottom:0}
+.side .sp-devices .laptop{position:absolute;left:24px;top:0;width:min(760px,calc(100% - 48px))}
+.side .sp-col.has-phone .sp-devices .laptop{width:min(760px,calc(100% - 150px))}
+/* Три и больше проектов: колонки уже, поэтому текст уменьшается вместе с колонкой */
+@container (max-width: 700px){
+  .side .sp-name{font-size:44px}
+  .side .sp-desc{font-size:24px}
+  .side .sp-url{position:static;grid-column:1/-1;justify-self:start;margin-top:12px;font-size:21px}
+}
+@container (max-width: 700px){
+  .side .sp-devices{top:318px}
+}
+.side .sp-devices .phone{left:auto;right:8px;top:120px;width:214px}
+@container (max-width: 700px){
+  .side .sp-devices .phone{width:150px;top:90px}
+  .side .sp-col.has-phone .sp-devices .laptop{width:min(760px,calc(100% - 110px))}
+}

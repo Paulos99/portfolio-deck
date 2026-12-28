@@ -34,7 +34,7 @@
       <video muted loop playsinline preload="metadata" poster="${m.poster}" aria-label="${esc(m.label || '')}" src="${m.video}"></video>
     </div></div>`;
   const wall = cols => `<div class="wall" aria-hidden="true">${cols.map(c => {
-      const tiles = c.map(g => `<div class="tile"><img src="../assets/glimpse/${g}.jpg" alt="" decoding="async"></div>`).join('');
+      const tiles = c.map(g => `<div class="tile"><img src="assets/glimpse/${g}.jpg" alt="" decoding="async"></div>`).join('');
       return `<div class="col"><div class="track">${tiles}${tiles}</div></div>`; }).join('')}</div><div class="veil"></div>`;
 
   function renderBrand(s) {
@@ -347,6 +347,29 @@
           ${d.laptop ? laptop(d.laptop) : ''}${d.phone ? phone(d.phone) : ''}
         </div></div></div>` };
     },
+    /* Сторонние проекты: колонки строятся по массиву projects, число колонок = числу проектов. */
+    side(s) {
+      const logo = l => `${l && l.src ? `<img src="${l.src}" alt="${esc(l.alt || '')}" style="height:${l.height}px">` : ''}`;
+      const cols = s.projects.map((p, i) => {
+        const t = p.tone || {};
+        const vars = [t.bg && `--pbg:${t.bg}`, t.ink && `--pink:${t.ink}`, t.muted && `--pmuted:${t.muted}`, t.line && `--pline:${t.line}`,
+          t.font && `--pfont:${t.font}`, t.weight && `--pweight:${t.weight}`].filter(Boolean).join(';');
+        return `<article class="sp-col el${p.phone ? ' has-phone' : ''}" id="sp-${esc(p.id)}" style="--i:${i + 1};${vars}"${p.frame ? ` data-frame="${p.frame}"` : ''}>
+          <div class="sp-head">
+            <div class="sp-brand">${logo(p.logo)}</div>
+            <h3 class="sp-name">${esc(p.name)}</h3>
+            <p class="sp-desc">${esc(p.desc)}</p>
+            ${p.url ? `<a class="sp-url" href="https://${p.url}" target="_blank" rel="noopener">${esc(p.url)}</a>` : ''}
+          </div>
+          <div class="sp-devices">
+            ${p.laptop ? laptop(p.laptop) : ''}${p.phone ? phone(p.phone) : ''}
+          </div>
+        </article>`;
+      }).join('');
+      return { bg: '', body: `
+        <header class="sp-top el" style="--i:0"><h2 class="sp-title">${esc(s.title)}</h2></header>
+        <div class="sp-grid" style="--n:${s.projects.length}">${cols}</div>` };
+    },
     contacts(s) {
       const rows = s.rows.map(r => `<li><span class="k">${esc(r.label)}</span>${r.href
         ? `<a class="v" href="${r.href}"${/^https?:/.test(r.href) ? ' target="_blank" rel="noopener"' : ''}>${esc(r.value)}</a>`
@@ -538,7 +561,8 @@
     if (!key) return 0;
     if (/^\d+$/.test(key)) { const n = parseInt(key, 10); return n >= 1 && n <= N ? n - 1 : -1; }
     const k = key.toLowerCase();
-    return S.findIndex(sl => anchorOf(sl.data).toLowerCase() === k || sl.data.id.toLowerCase() === k);
+    return S.findIndex(sl => anchorOf(sl.data).toLowerCase() === k || sl.data.id.toLowerCase() === k
+      || (sl.data.aliases || []).some(a => a.toLowerCase() === k));
   }
   addEventListener('hashchange', () => { const i = resolveHash(); if (i >= 0) go(i, { fromHash: true }); });
 
