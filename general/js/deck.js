@@ -330,22 +330,6 @@
       </div>` };
     },
     cover(s) {
-      const visible = id => D.slides.some(x => x.id === id);
-      const arrow = `<svg class="cover-sec-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
-      const link = (id, label, cls, count) => `<button type="button" class="cover-sec ${cls}" data-goto="${id}"><span>${esc(label)}</span>${count != null ? `<small>${count}</small>` : ''}${arrow}</button>`;
-      const nav = !D.sections ? '' : `<nav class="cover-sections cover-tree el" style="--i:4" aria-label="Разделы портфолио">${D.sections.map(sec => {
-        const groups = sec.groups
-          ? sec.groups.map(g => ({ title: g.title, ids: g.slides.filter(visible) })).filter(g => g.ids.length)
-          : null;
-        const own = (sec.slides || []).filter(visible);
-        const total = groups ? groups.reduce((n, g) => n + g.ids.length, 0) : own.length;
-        if (!total) return '';
-        const first = groups ? groups[0].ids[0] : own[0];
-        let html = `<div class="cover-group"><div class="cover-group-head">${link(first, sec.title, 'is-head', total)}</div>`;
-        /* На обложке подразделы показываем только у StP. У остальных разделов остаётся ссылка на раздел и число слайдов. */
-        if (groups && sec.title === 'StP') html += `<ul class="cover-sub">${groups.map(g => `<li>${link(g.ids[0], g.title, 'is-sub', g.ids.length)}</li>`).join('')}</ul>`;
-        return html + '</div>';
-      }).join('')}</nav>`;
       const about = s.about ? `<div class="about el" style="--i:3">${s.about.map(p => `<p>${esc(p)}</p>`).join('')}</div>`
         : `<p class="sub el" style="--i:2">${esc(s.sub)}</p>`;
       return { bg: wall(s.columns), body: `
@@ -354,7 +338,7 @@
         ${about}
         <div class="foot el" style="--i:3">${s.link ? `<a href="${s.link.href}" target="_blank" rel="noopener">${esc(s.link.text)}</a>` : ''}<button type="button" class="fs-cta" data-fs><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>На весь экран</span></button><span class="ios-hint">Полный экран: «Поделиться» → «На экран „Домой“»</span></div>
         <p class="hint el" style="--i:3">${esc(s.hint)}</p>
-        ${nav}` };
+      ` };
     },
     case(s) {
       const d = s.device || {};

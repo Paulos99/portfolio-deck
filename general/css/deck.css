@@ -1224,3 +1224,8 @@ a.ex-tile:focus-visible{outline:2px solid rgba(255,255,255,.7);outline-offset:3p
 .divider-num{font-family:'Unbounded','Golos Text',sans-serif;font-weight:700;font-size:168px;line-height:.8;letter-spacing:-.06em;color:var(--accent)}
 .divider-title{margin-top:28px;font-family:var(--fontTitle,'Golos Text'),sans-serif;font-weight:800;font-size:92px;line-height:.95;letter-spacing:-.04em;color:var(--ink);max-width:1400px}
 .divider-list{margin-top:28px;font-size:32px;line-height:1.3;font-weight:500;color:var(--muted);max-width:1200px}
+
+/* Обложка без оглавления: имя ниже, подзаголовок вместе с текстом обо мне */
+.cover .name{top:290px}
+.cover .role{top:720px}
+.cover .about{top:786px;font-size:28px;line-height:1.36;width:860px}
